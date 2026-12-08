@@ -2,7 +2,7 @@ const contentRoot = document.querySelector('main');
 const contentStatus = document.querySelector('#content-status');
 const accordionLabels = [
   null,
-  ['전체 포트폴리오', '핵심 역량 · 제작 프로젝트 · 콘텐츠 기획 · 창작'],
+  null,
   ['Who Am I', '정보 공개 · 감정선 · 조사 반응 · 엔딩 분기'],
   ['야옹이는 못말려!', '비대칭 추격 · 전리품 · 3개 게임 모드'],
   ['왜 게임 기획자인가', '지원 동기 · 네 가지 기획 관점'],
@@ -83,6 +83,7 @@ async function loadPortfolio() {
     slot.append(copy);
   });
   fillQuickProfile(source);
+  fillCompetencies(source);
   const originalBlocks = Array.from(document.querySelectorAll('[data-v1-block]'), slot => [
     slot, source.querySelector(slot.dataset.v1Block),
   ]);
@@ -145,6 +146,38 @@ function fillQuickProfile(source) {
   ]);
 }
 
+function fillCompetencies(source) {
+  const targets = new Map([
+    ['Who Am I', '#who'],
+    ['황금의 유산', '#ff14'],
+    ['자모타로', '#p2-tarot'],
+    ['콘셉트 봇', '#p2-bot'],
+    ['야옹이는 못말려!', '#cats'],
+  ]);
+  const grid = document.getElementById('competency-grid');
+  for (const item of source.querySelectorAll('#p2 .compet28-grid > div')) {
+    const card = document.createElement('article');
+    const heading = document.createElement('h3');
+    heading.textContent = item.querySelector('b').textContent;
+    const examples = document.createElement('ul');
+    for (const label of item.querySelector('small').textContent.split('·').map(text => text.trim())) {
+      const entry = document.createElement('li');
+      const target = targets.get(label);
+      if (target) {
+        const link = document.createElement('a');
+        link.href = target;
+        link.textContent = label;
+        entry.append(link);
+      } else {
+        entry.textContent = label;
+      }
+      examples.append(entry);
+    }
+    card.append(heading, examples);
+    grid.append(card);
+  }
+}
+
 function formatArchive() {
   const grid = document.querySelector('#archive [data-v1-block] .archive-grid');
   if (!grid) return;
@@ -156,7 +189,7 @@ function formatArchive() {
     const overview = document.createElement('div');
     overview.className = 'archive-overview';
     overview.append(copy.querySelector('small'), copy.querySelector('h3'));
-    const description = copy.querySelector('p:not(.skills)');
+    const description = copy.querySelector(':scope > p:not(.skills)');
     if (description) overview.append(description);
 
     copy.classList.add('archive-content');
