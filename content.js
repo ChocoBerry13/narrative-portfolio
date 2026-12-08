@@ -1,4 +1,4 @@
-const contentRoot = document.querySelector('#portfolio-content');
+const contentRoot = document.querySelector('main');
 const contentStatus = document.querySelector('#content-status');
 const accordionLabels = [
   ['프로필', '내러티브 기획 · 경력과 경험'],
@@ -14,17 +14,7 @@ const accordionLabels = [
   ['게임 플레이 경험 및 내러티브 분석', 'TRPG · 48인 레이드 운영 · 게임 플레이 기록'],
 ];
 
-function makeAccordion(section, index) {
-  const [title, keywords] = accordionLabels[index];
-  const details = document.createElement('details');
-  details.className = 'content-disclosure';
-  const summary = document.createElement('summary');
-  const heading = document.createElement('strong');
-  const keywordsLabel = document.createElement('span');
-  heading.textContent = title;
-  keywordsLabel.textContent = keywords;
-  summary.append(heading, keywordsLabel);
-
+function resetSourceStyles(section) {
   section.querySelectorAll('h1').forEach(heading => {
     const replacement = document.createElement('h3');
     replacement.className = heading.className;
@@ -37,6 +27,18 @@ function makeAccordion(section, index) {
     if (background) node.style.backgroundImage = background;
   });
   section.querySelectorAll('img').forEach(image => { image.loading = 'lazy'; });
+}
+
+function makeAccordion(section, index) {
+  const [title, keywords] = accordionLabels[index];
+  const details = document.createElement('details');
+  details.className = 'content-disclosure';
+  const summary = document.createElement('summary');
+  const heading = document.createElement('strong');
+  const keywordsLabel = document.createElement('span');
+  heading.textContent = title;
+  keywordsLabel.textContent = keywords;
+  summary.append(heading, keywordsLabel);
   section.classList.add('content-body');
   details.append(summary, section);
   return details;
@@ -46,42 +48,67 @@ function revealDestination(scroll = true) {
   const id = location.hash.slice(1);
   const target = document.getElementById(id);
   if (!target || !contentRoot.contains(target)) return;
-  for (let parent = target.parentElement; parent && parent !== contentRoot; parent = parent.parentElement) {
+  for (let parent = target.parentElement; parent && parent !== document.querySelector('main'); parent = parent.parentElement) {
     if (parent instanceof HTMLDetailsElement) parent.open = true;
   }
   if (scroll) target.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 
 async function loadPortfolio() {
-  try {
-    const embedded = document.querySelector('#portfolio-source');
-    let source;
-    if (embedded) {
-      source = embedded.content;
-    } else {
-      const response = await fetch('./v1/index.html');
-      if (!response.ok) throw new Error('Portfolio source unavailable');
-      source = new DOMParser().parseFromString(await response.text(), 'text/html');
-    }
-    const sections = [...source.querySelectorAll('main > section.page')];
-    if (sections.length !== accordionLabels.length) throw new Error('Incomplete portfolio source');
-    contentRoot.replaceChildren(...sections.map(makeAccordion));
-    initGameLog();
-    initGallery();
-    contentStatus.hidden = true;
-    revealDestination();
-  } catch {
-    contentStatus.textContent = '상세 콘텐츠를 불러오지 못했습니다. ';
-    const retry = document.createElement('button');
-    retry.type = 'button';
-    retry.textContent = '다시 불러오기';
-    retry.addEventListener('click', loadPortfolio);
-    contentStatus.append(retry);
+
+  const embeddedSource = document.getElementById('portfolio-source');
+  let source = embeddedSource?.content;
+  if (!source) {
+    const response = await fetch('./v1/index.html');
+    if (!response.ok) throw new Error('V1 source unavailable');
+    source = new DOMParser().parseFromString(await response.text(), 'text/html');
   }
+  resetSourceStyles(source.querySelector('main'));
+  document.querySelectorAll('[data-image]').forEach(slot => {
+    const image = source.querySelectorAll(slot.dataset.image)[Number(slot.dataset.imageIndex || 0)];
+    if (!image) return;
+    const copy = image.cloneNode();
+    copy.removeAttribute('id');
+    copy.loading = 'lazy';
+    if (slot.dataset.imageAlt) copy.alt = slot.dataset.imageAlt;
+    slot.append(copy);
+  });
+
+  document.querySelectorAll('[data-diagram]').forEach(slot => {
+    const original = source.querySelectorAll(slot.dataset.diagram)[Number(slot.dataset.diagramIndex)];
+    if (!original) return;
+    const copy = original.cloneNode(true);
+    copy.setAttribute('role', 'img');
+    copy.setAttribute('aria-label', slot.nextElementSibling.textContent);
+    slot.append(copy);
+  });
+  for (const slot of document.querySelectorAll('[data-v1-block]')) {
+    const block = source.querySelector(slot.dataset.v1Block);
+    if (block) slot.append(block);
+  }
+  const sections = [...source.querySelectorAll('main > section.page')];
+  for (const [id, chapter] of [['p2-who','who'],['p2-cats','cats'],['p2-ff14','ff14']]) {
+    const work = source.getElementById(id);
+    const details = document.createElement('details');
+    details.className = 'content-disclosure';
+    const summary = document.createElement('summary');
+    summary.textContent = chapter === 'ff14' ? '기획안 설명 및 원본 자료' : '작업 요약 및 원본 자료';
+    work.classList.add('content-body');
+    details.append(summary, work);
+    document.querySelector('[data-details="'+chapter+'"]').append(details);
+  }
+  const destinations = ['about','archive','who','cats','about','about','about','about','experience','experience','play'];
+  sections.forEach((section, index) => {
+    const accordion = makeAccordion(section, index);
+    document.querySelector('[data-details="'+destinations[index]+'"]').append(accordion);
+  });
+  initGameLog();
+  initGallery();
+  revealDestination();
 }
 
 window.addEventListener('hashchange', () => revealDestination());
-contentRoot.closest('main').addEventListener('click', event => {
+contentRoot.addEventListener('click', event => {
   const anchor = event.target.closest('a[href^="#p"]');
   if (anchor?.hash === location.hash) {
     event.preventDefault();
@@ -140,4 +167,6 @@ function initGallery() {
   });
 }
 
-loadPortfolio();
+loadPortfolio().catch(() => {
+  contentStatus.textContent = '기존 자료를 불러오지 못했습니다. 페이지를 새로고침해 주세요.';
+});

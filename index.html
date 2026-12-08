@@ -5,20 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="조소연의 내러티브 기획 포트폴리오. 팀 게임 제작, 게임 콘텐츠 기획, 창작과 실무 경험을 소개합니다.">
   <title>조소연 | 내러티브 기획 포트폴리오</title>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./home.js" defer></script>
-  <script src="./content.js" defer></script>
-</head>
+
+
+
+<link rel="stylesheet" href="./style.css">
+<script src="./home.js" defer></script>
+<script src="./content.js" defer></script></head>
 <body>
   <a class="skip" href="#main">본문으로 바로가기</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="./">조소연</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>메뉴</button>
-      <nav id="site-nav" aria-label="주 메뉴">
-        <a href="#work">작업</a>
-        <a href="#about">소개</a>
-        <a href="#experience">경력</a>
+      <div class="header-identity">
+        <a class="brand" href="#main">조소연</a>
+        <span class="header-role">내러티브 기획자</span>
+        <span class="header-fields">세계관 · 시나리오 · 캐릭터 · 퀘스트</span>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>목차</button>
+      <nav id="site-nav" aria-label="포트폴리오 목차">
+        <a href="#work">대표작</a>
+        <a href="#who">Who Am I</a>
+        <a href="#cats">야옹이는 못말려!</a>
+        <a href="#ff14">FF14 기획안</a>
+        <a href="#archive">창작</a>
+        <a href="#about">기획 관점</a>
+        <a href="#experience">실무</a>
+        <a href="#play">게임 경험</a>
         <a href="#contact">연락</a>
       </nav>
     </div>
@@ -36,86 +47,30 @@
           <p class="category">팀 게임 제작</p>
           <h3>Who Am I</h3>
           <p>조사와 추론의 구조 · 사건 정보 공개 순서</p>
-          <details class="work-details">
-            <summary><span aria-hidden="true">기획 내용</span><span class="visually-hidden">Who Am I 기획 내용</span></summary>
-            <div class="detail-body">
-              <p>포인트앤클릭 미스터리 비주얼노벨의 메인 시나리오 집필 및 정보·감정·분기 설계.</p>
-              <ul>
-                <li>정보 공개·감정선·분기 구조</li>
-                <li>캐릭터별 대사와 조사 반응, 분기 엔딩 집필</li>
-              </ul>
-              <a href="#p3" aria-label="Who Am I 자세히 보기">상세 섹션 보기 <span aria-hidden="true">→</span></a>
-            </div>
-          </details>
+          <a class="jump" href="#who">작업 보기 <span aria-hidden="true">↓</span></a>
         </article>
         <article class="card produced">
           <p class="category">팀 게임 제작</p>
           <h3>야옹이는 못말려!</h3>
           <p>비대칭 추격 구조 · 게임 모드의 구성</p>
-          <details class="work-details">
-            <summary><span aria-hidden="true">기획 내용</span><span class="visually-hidden">야옹이는 못말려! 기획 내용</span></summary>
-            <div class="detail-body">
-              <p>팀장 및 메인 콘셉트 기획자로 게임 스토리·콘텐츠 기획 및 바이브 코딩 개발 협업 수행.</p>
-              <ul>
-                <li>추격·경쟁 구조, 승패 및 전리품 조건</li>
-                <li>3개 게임 모드, 팀장 및 개발 협업</li>
-              </ul>
-              <a href="#p4" aria-label="야옹이는 못말려! 자세히 보기">상세 섹션 보기 <span aria-hidden="true">→</span></a>
-            </div>
-          </details>
+          <a class="jump" href="#cats">작업 보기 <span aria-hidden="true">↓</span></a>
         </article>
         <article class="card">
           <p class="category">콘텐츠 기획안</p>
           <h3>파이널 판타지 XIV 『황금의 유산』</h3>
-          <p>플레이 경험 보완을 위한 유저 경험 분석<br>캐릭터 및 퀘스트 기획</p>
-          <details class="work-details">
-            <summary><span aria-hidden="true">기획 내용</span><span class="visually-hidden">파이널 판타지 XIV 『황금의 유산』 기획 내용</span></summary>
-            <div class="detail-body">
-              <p>기존 세계관 및 유저 경험 분석을 기반으로 한 신규 캐릭터와 연계 퀘스트 3부작 기획.</p>
-              <ul>
-                <li>유저 경험 분석 · 세계관 정합성</li>
-                <li>NPC 콘셉트 설계 · 연계 퀘스트 기획</li>
-              </ul>
-              <a href="#p2-ff14" aria-label="파이널 판타지 XIV 황금의 유산 기획안 자세히 보기">상세 섹션 보기 <span aria-hidden="true">→</span></a>
-            </div>
-          </details>
+          <p>유저 경험 분석 · 캐릭터 및 퀘스트 기획</p>
+          <a class="jump" href="#ff14">작업 보기 <span aria-hidden="true">↓</span></a>
         </article>
       </div>
-      <ul class="related">
-        <li><a href="#p2">전체 포트폴리오</a></li>
-        <li><a href="#p2-tarot">창작 및 콘텐츠 운영 경험</a></li>
-        <li><a href="#p11">게임 플레이 경험 및 내러티브 분석</a></li>
-      </ul>
+
     </section>
-    <section class="editorial" id="about" aria-labelledby="about-title">
-      <h2 id="about-title">소개</h2>
-      <div>
-        <p>세계를 탐사하는 즐거움에서 출발해, 플레이어가 머물고 싶은 세계를 만듭니다.</p>
-        <details class="about-details">
-          <summary>기획자 소개 더 보기</summary>
-          <div class="detail-body">
-            <p>세계의 구조와 캐릭터의 욕망을 유저의 감정과 선택으로 연결하는 내러티브 기획자입니다.</p>
-            <ul class="related">
-              <li><a href="#p1">프로필</a></li>
-              <li><a href="#p5">왜 게임 기획자인가</a></li>
-            </ul>
-          </div>
-        </details>
-      </div>
-    </section>
-    <section class="editorial" id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title">실무 경험</h2>
-      <ul class="related">
-        <li><a href="#p9">실무 수행 및 협업 프로세스</a></li>
-        <li><a href="#p10">(주)엔가든 실무 프로젝트 상세</a></li>
-      </ul>
-    </section>
-    <section class="content-library" aria-labelledby="content-title">
-      <h2 id="content-title">포트폴리오 상세</h2>
-      <p id="content-status" role="status">상세 콘텐츠를 불러오는 중입니다.</p>
-      <div id="portfolio-content"></div>
-    </section>
-  </main>
+<section class="chapter" id="who"><div class="chapter-intro"><div><p class="eyebrow">팀 게임 제작</p><h2>Who Am I</h2><p class="chapter-lead">단서를 어떤 순서로 보여주느냐에 따라 플레이어의 추론이 달라집니다.</p></div><figure class="chapter-image"><div class="window-crop" data-image="#p2-who figure img" data-image-index="0" data-image-alt="호텔 객실에서 NPC와 대화하는 게임 화면"></div><figcaption>호텔 객실 조사 화면</figcaption></figure></div><div class="reflow-block"><div class="featured-role" data-v1-block="#p3 .meta-grid14 > :last-child"></div></div><div class="case-study-flow"><div class="case-row"><div><h3>사건 정보 공개 순서</h3><p>1단계의 ‘언제·어디서’에서 2단계의 ‘어떻게·무엇을’을 거쳐, 3단계의 ‘누가·왜’로 이어집니다. 플레이어는 앞서 모은 정보를 바탕으로 마지막 판단을 내립니다.</p></div><figure class="v1-diagram dark"><div data-diagram="#p3 svg.who23" data-diagram-index="1"></div><figcaption>사건 정보 공개 순서</figcaption></figure></div><div class="case-row"><div><h3>NPC 반응과 엔딩 분기</h3><p>객실에는 진실·거짓·정체에 관한 아이템이 있습니다. 아이템마다 탐색 난이도와 NPC 반응을 다르게 설계해 플레이어가 단서를 비교하고 해석하도록 했습니다. 이 흐름에 맞춰 메인 시나리오 약 3만 자와 조사·NPC 스크립트, 분기 엔딩을 작성했습니다.</p></div><p class="case-visual">진실 · 거짓 · 정체 → NPC 반응 해석 → 최종 판단</p></div></div><div class="reflow-block"><div class="featured-contribution" data-v1-block="#p3 .contrib-grid14 > :first-child"></div></div><div data-details="who"></div></section>
+<section class="chapter" id="cats"><div class="chapter-intro"><div><p class="eyebrow">팀 게임 제작</p><h2>야옹이는 못말려!</h2><p class="chapter-lead">같은 공간에서 고양이는 목표를 달성하고, 수위는 추격으로 이를 저지합니다.</p></div><figure class="chapter-image"><div class="" data-image="#p4 img" data-image-index="1" data-image-alt="야옹이는 못말려! 실제 추격 플레이 장면"></div><figcaption>실제 게임 프로젝트 화면</figcaption></figure></div><div class="reflow-block"><div class="featured-role" data-v1-block="#p4 .meta-grid14 > :last-child"></div></div><div class="case-study-flow"><div class="case-row"><div><h3>재채기 소리가 양쪽의 판단을 바꿉니다</h3><p>고양이는 재채기 소리로 수위의 위치를 짐작해 추격을 피하며 간식을 모읍니다. 수위는 공간을 순찰하고 고양이를 발견해 검거합니다.</p></div><figure class="v1-diagram "><div data-diagram="#p4 svg.visual20" data-diagram-index="0"></div><figcaption>비대칭 역할 간 상호작용</figcaption></figure></div><div class="case-row"><div><h3>세 가지 모드에서 달라지는 것</h3><p>숨바꼭질에서는 추격과 회피에 집중하고, 클래식은 추격에 경쟁을 더합니다. 아이템전은 경쟁을 중심에 둡니다.</p></div><figure class="v1-diagram "><div data-diagram="#p4 svg.visual20" data-diagram-index="1"></div><figcaption>게임 모드의 구성 관계</figcaption></figure></div></div><div class="reflow-block"><div class="featured-contribution" data-v1-block="#p4 .contrib-grid14 > :first-child"></div></div><div data-details="cats"></div></section>
+<section class="chapter" id="ff14"><div class="chapter-intro"><div><p class="eyebrow">콘텐츠 기획안</p><h2>파이널 판타지 XIV 『황금의 유산』</h2><p class="chapter-lead">플레이 경험에서 찾은 보완점을 신규 캐릭터와 연계 퀘스트로 풀었습니다.</p></div><figure class="chapter-image"><div data-image="#p2-ff14 figure img"></div><figcaption>FF14 툴욜랄 전경</figcaption></figure></div><div class="case-study-flow"><div class="case-row"><div><h3>플레이 경험과 세계관 분석</h3><p>플레이 경험에서 보완할 지점을 찾고, 기존 세계관을 검토해 신규 콘텐츠가 들어갈 맥락을 정리했습니다.</p></div><p class="case-visual">유저 경험 분석 → 세계관 정합성 검토</p></div><div class="case-row"><div><h3>신규 캐릭터에서 연계 퀘스트로</h3><p>분석을 바탕으로 신규 NPC 콘셉트를 설계하고, 캐릭터를 중심으로 이어지는 연계 퀘스트 3부작을 기획했습니다.</p></div><figure class="v1-diagram "><div data-diagram="#p2-ff14 svg.art22" data-diagram-index="0"></div><figcaption>유저 경험 분석과 신규 콘텐츠 기획</figcaption></figure></div></div><div class="reflow-block"><h3>기획서</h3><div data-v1-block="#p2-ff14 .links"></div></div><div data-details="ff14"></div></section>
+<section class="chapter secondary-chapter" id="archive"><div class="chapter-intro"><div><p class="eyebrow">창작 및 콘텐츠 운영</p><h2>캐릭터를 읽고, 서사를 쓰다</h2><p class="chapter-lead">캐릭터 분석에서 출발해 의뢰용 서사와 연재 콘텐츠를 제작했습니다.</p></div><figure class="chapter-image"><div data-image="#p2-tarot figure img"></div><figcaption>실제 창작 의뢰용 안내 웹사이트 · 자모타로</figcaption></figure></div><ul class="secondary-keywords"><li>자모타로 · 창작 의뢰</li><li>캐릭터 콘셉트 봇 · 연재</li><li>FF14 기반 취미 창작</li></ul><details class="secondary-details content-disclosure"><summary>창작 작업 자세히 보기</summary><div class="reflow-block"><h3>창작 작업</h3><div data-v1-block="#p2 .portfolio-category:has(#p2-tarot) .archive-grid"></div></div><div data-details="archive"></div></details></section>
+<section class="chapter secondary-chapter" id="about"><div class="chapter-intro"><div><p class="eyebrow">기획 관점</p><h2>왜 게임 기획자인가</h2><p class="chapter-lead">이야기를 전달하는 것을 넘어, 플레이어가 직접 경험하게 하는 일을 합니다.</p></div></div><p class="secondary-keywords">플레이어 경험 · 정보와 감정 · 세계관과 인물 · 구현과 협업</p><details class="secondary-details content-disclosure"><summary>기획 관점 자세히 보기</summary><div class="diagram-grid"><figure class="v1-diagram "><div data-diagram="#p6 svg.visual20" data-diagram-index="0"></div><figcaption>플레이어 경험</figcaption></figure><figure class="v1-diagram "><div data-diagram="#p7 svg.visual20" data-diagram-index="0"></div><figcaption>정보와 감정</figcaption></figure><figure class="v1-diagram "><div data-diagram="#p8 svg.visual20" data-diagram-index="0"></div><figcaption>세계관과 인물</figcaption></figure></div><div class="reflow-block"><h3>지원 동기</h3><div data-v1-block="#p5 .about-hero"></div></div><div data-details="about"></div></details></section>
+<section class="chapter secondary-chapter" id="experience"><div class="chapter-intro"><div><p class="eyebrow">실무 경험</p><h2>기획을 현실화하는 과정</h2><p class="chapter-lead">엔가든에서 소프트웨어 기획에 참여하며 요구사항을 정리하고 개발팀과 협업했습니다.</p></div></div><p class="secondary-keywords">실무 수행 방식 · 엔가든 프로젝트 7종</p><details class="secondary-details content-disclosure"><summary>엔가든 실무 자세히 보기</summary><div class="diagram-grid"><figure class="v1-diagram "><div data-diagram="#p9 svg.visual20" data-diagram-index="0"></div><figcaption>분석에서 협업·검수까지</figcaption></figure></div><div class="reflow-block"><h3>실무 방식과 게임 기획</h3><div data-v1-block="#p10 .work-pair13"></div></div><div class="reflow-block"><h3>엔가든 프로젝트</h3><div data-v1-block="#p10 .career18-grid"></div></div><div data-details="experience"></div></details></section>
+<section class="chapter secondary-chapter" id="play"><div class="chapter-intro"><div><p class="eyebrow">게임 경험</p><h2>플레이에서 설계의 근거를 찾다</h2><p class="chapter-lead">세계관과 공간, 선택과 분기, 시스템과 서사, 비언어적 스토리텔링을 살펴봅니다.</p></div></div><p class="secondary-keywords">TRPG · 48인 레이드 운영 · 게임 기록 40종</p><details class="secondary-details content-disclosure"><summary>TRPG·레이드·게임 기록 자세히 보기</summary><div class="reflow-block"><h3>플레이로 확인한 네 가지 관점</h3><div data-v1-block="#p11 .views21"></div></div><div class="reflow-block"><h3>TRPG 플레이와 진행</h3><div data-v1-block="#p11 .trpg"></div></div><div class="reflow-block"><h3>48인 레이드 운영</h3><div data-v1-block="#p11 .raid-banner13"></div></div><div data-details="play"></div></details></section><p id="content-status" role="status"></p></main>
   <footer id="contact">
     <div class="wrap editorial">
       <h2>연락</h2>

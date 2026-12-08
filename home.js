@@ -1,4 +1,4 @@
-const mobile = matchMedia('(max-width: 700px)');
+const mobile = matchMedia('(max-width: 950px)');
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#site-nav');
 
@@ -15,9 +15,10 @@ function updateLayout() {
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
 navigation.addEventListener('click', event => {
   const link = event.target.closest('a');
-  if (mobile.matches && link) {
+  if (link) {
     setMenu(false);
-    const section = document.querySelector(link.hash);
+    const section = document.getElementById(link.hash.slice(1));
+    if (!section) return;
     section.setAttribute('tabindex', '-1');
     section.focus({ preventScroll: true });
   }
