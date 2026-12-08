@@ -157,6 +157,15 @@ function initGallery() {
   const preview = document.createElement('img');
   dialog.append(close, preview);
   contentRoot.append(dialog);
+  const whoCover = contentRoot.querySelector('.who-gallery .detail-gallery > img');
+  if (whoCover) {
+    const figure = document.createElement('figure');
+    const caption = document.createElement('figcaption');
+    caption.textContent = '게임 실행 화면';
+    whoCover.alt = caption.textContent;
+    whoCover.replaceWith(figure);
+    figure.append(whoCover, caption);
+  }
   contentRoot.querySelectorAll('.case-study .detail-gallery img').forEach(image => {
     const imageButton = document.createElement('button');
     imageButton.type = 'button';
