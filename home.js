@@ -1,7 +1,12 @@
 const v1Hash = /^#p(?:1[01]|[1-9])(?:-[a-z0-9]+)?$/;
-if (v1Hash.test(location.hash)) {
-  location.replace(new URL('./v1/' + location.hash, location.href));
+function openLegacyLocation() {
+  if (v1Hash.test(location.hash)) {
+    location.replace(new URL('./v1/' + location.hash, location.href));
+  }
 }
+
+window.addEventListener('hashchange', openLegacyLocation);
+openLegacyLocation();
 
 const mobile = matchMedia('(max-width: 700px)');
 const menu = document.querySelector('.menu-toggle');
