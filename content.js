@@ -1,7 +1,7 @@
 const contentRoot = document.querySelector('main');
 const contentStatus = document.querySelector('#content-status');
 const accordionLabels = [
-  ['프로필', '내러티브 기획 · 경력과 경험'],
+  null,
   ['전체 포트폴리오', '핵심 역량 · 제작 프로젝트 · 콘텐츠 기획 · 창작'],
   ['Who Am I', '정보 공개 · 감정선 · 조사 반응 · 엔딩 분기'],
   ['야옹이는 못말려!', '비대칭 추격 · 전리품 · 3개 게임 모드'],
@@ -69,7 +69,7 @@ async function loadPortfolio() {
     if (!image) return;
     const copy = image.cloneNode();
     copy.removeAttribute('id');
-    copy.loading = 'lazy';
+    copy.loading = slot.classList.contains('quick-portrait') ? 'eager' : 'lazy';
     if (slot.dataset.imageAlt) copy.alt = slot.dataset.imageAlt;
     slot.append(copy);
   });
@@ -82,6 +82,7 @@ async function loadPortfolio() {
     copy.setAttribute('aria-label', slot.nextElementSibling.textContent);
     slot.append(copy);
   });
+  fillQuickProfile(source);
   const originalBlocks = Array.from(document.querySelectorAll('[data-v1-block]'), slot => [
     slot, source.querySelector(slot.dataset.v1Block),
   ]);
@@ -93,7 +94,7 @@ async function loadPortfolio() {
   const sections = [...source.querySelectorAll('main > section.page')];
   const destinations = ['about','archive','who','cats','about','about','about','about','experience','experience','play'];
   sections.forEach((section, index) => {
-    if (section.id === 'p3' || section.id === 'p4') return;
+    if (!accordionLabels[index] || section.id === 'p3' || section.id === 'p4') return;
     const accordion = makeAccordion(section, index);
     document.querySelector('[data-details="'+destinations[index]+'"]').append(accordion);
   });
@@ -112,6 +113,37 @@ contentRoot.addEventListener('click', event => {
     revealDestination();
   }
 });
+
+function fillQuickProfile(source) {
+  const profile = source.getElementById('p1');
+  if (!profile) return;
+  const entries = (listId, pairs) => {
+    const list = document.getElementById(listId);
+    for (const [label, text] of pairs) {
+      if (!label || !text) continue;
+      const term = document.createElement('dt');
+      const description = document.createElement('dd');
+      term.textContent = label;
+      description.textContent = text;
+      list.append(term, description);
+    }
+  };
+  const groups = [...profile.querySelectorAll('.bottom11 .bottom-grid')].map(grid =>
+    [...grid.querySelectorAll('.pr-item')].map(item => [
+      item.querySelector('strong')?.textContent.trim(),
+      item.querySelector('p')?.textContent.trim(),
+    ]),
+  );
+  const aiTools = [...profile.querySelectorAll('.ai-tool strong')].map(item => item.textContent.trim());
+  const aiUses = [...profile.querySelectorAll('.ai-skills span')].map(item => item.textContent.trim());
+  entries('profile-tools', [...(groups[0] || []), ['AI 활용', [aiTools.join(' · '), aiUses.join(' · ')].filter(Boolean).join(' / ')]]);
+  entries('profile-education', groups[1] || []);
+  const contact = profile.querySelector('.pr-contact')?.textContent || '';
+  entries('profile-personal', [
+    ['생년월일', contact.match(/\d{4}\.\d{2}\.\d{2}/)?.[0]],
+    ['전화', contact.match(/010-\d{4}-\d{4}/)?.[0]],
+  ]);
+}
 
 function formatArchive() {
   const grid = document.querySelector('#archive [data-v1-block] .archive-grid');

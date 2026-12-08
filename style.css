@@ -349,3 +349,34 @@ ul.secondary-keywords { padding-left: 1.2rem; }
   #archive .archive-display > article { grid-row: auto; grid-template-rows: none; }
   .who-resource .links .resource-link { width: 100%; }
 }
+
+.hero-with-profile {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center; gap: clamp(1rem, 5vw, 4rem);
+}
+.hero-with-profile::after { display: none; }
+.hero-message::after {
+  content: ""; display: block; width: 2.8rem; height: 3px;
+  margin-top: 1.25rem; background: var(--accent);
+}
+.quick-profile { border: 1px solid var(--border); background: white; border-radius: .45rem; padding: .85rem; min-width: 0; }
+.quick-profile-top { display: grid; grid-template-columns: clamp(4rem, 9vw, 6.5rem) minmax(0, 1fr); gap: 1rem; align-items: center; }
+.quick-portrait { aspect-ratio: 3 / 4; overflow: hidden; border-radius: .35rem; background: var(--paper); }
+.quick-portrait img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center top; }
+.quick-tools h2 { font-size: 1rem; }
+.quick-tools ul { display: flex; flex-wrap: wrap; gap: .3rem; margin: .45rem 0 0; padding: 0; list-style: none; }
+.quick-tools li { font-size: .83rem; color: var(--accent); padding: .1rem .45rem; border-radius: .35rem; background: #f6ebe5; }
+.quick-profile-more { border-top: 1px solid var(--border); margin-top: .7rem; }
+.quick-profile-more > summary { font-size: .85rem; min-height: 44px; }
+.profile-facts { display: grid; gap: .7rem; font-size: .86rem; color: var(--body); }
+.profile-facts h3 { font-size: .9rem; color: var(--ink); }
+.profile-facts dl { margin: .3rem 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .2rem .55rem; }
+.profile-facts dt { color: var(--ink); font-weight: 650; }
+.profile-facts dd { margin: 0; }
+.study-project .career18-card { margin: .5rem 0 0; border-top: 1px solid var(--border); padding-top: .4rem; }
+.study-project .university26-grid { display: flex; flex-wrap: wrap; gap: .2rem .65rem; }
+.study-project .edu-note { margin-top: .35rem; }
+@media (max-width: 700px) {
+  .hero-with-profile { grid-template-columns: minmax(0, 1fr); }
+  .quick-profile { padding: .65rem; }
+}
