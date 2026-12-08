@@ -1,19 +1,5 @@
 const contentRoot = document.querySelector('main');
 const contentStatus = document.querySelector('#content-status');
-const accordionLabels = [
-  null,
-  null,
-  ['Who Am I', '정보 공개 · 감정선 · 조사 반응 · 엔딩 분기'],
-  ['야옹이는 못말려!', '비대칭 추격 · 전리품 · 3개 게임 모드'],
-  ['왜 게임 기획자인가', '지원 동기 · 네 가지 기획 관점'],
-  ['기획 철학', '플레이어 경험에 대한 관점'],
-  ['시나리오 설계', '정보와 감정의 설계'],
-  ['캐릭터 창작', '세계관 기반 인물 설계'],
-  ['실무 경험', '실무 수행 및 협업 프로세스'],
-  ['(주)엔가든 실무 프로젝트 상세', '수행 프로젝트 7종 · 실무 수행 방식'],
-  ['게임 플레이 경험 및 내러티브 분석', 'TRPG · 48인 레이드 운영 · 게임 플레이 기록'],
-];
-
 function resetSourceStyles(section) {
   section.querySelectorAll('h1').forEach(heading => {
     const replacement = document.createElement('h3');
@@ -29,26 +15,11 @@ function resetSourceStyles(section) {
   section.querySelectorAll('img').forEach(image => { image.loading = 'lazy'; });
 }
 
-function makeAccordion(section, index) {
-  const [title, keywords] = accordionLabels[index];
-  const details = document.createElement('details');
-  details.className = 'content-disclosure';
-  const summary = document.createElement('summary');
-  const heading = document.createElement('strong');
-  const keywordsLabel = document.createElement('span');
-  heading.textContent = title;
-  keywordsLabel.textContent = keywords;
-  summary.append(heading, keywordsLabel);
-  section.classList.add('content-body');
-  details.append(summary, section);
-  return details;
-}
-
 function revealDestination(scroll = true) {
   const id = location.hash.slice(1);
   const target = document.getElementById(id);
   if (!target || !contentRoot.contains(target)) return;
-  for (let parent = target.parentElement; parent && parent !== document.querySelector('main'); parent = parent.parentElement) {
+  for (let parent = target; parent && parent !== document.querySelector('main'); parent = parent.parentElement) {
     if (parent instanceof HTMLDetailsElement) parent.open = true;
   }
   if (scroll) target.scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -91,14 +62,8 @@ async function loadPortfolio() {
     if (block) slot.append(block);
   }
   contentRoot.querySelector('.who-resource a[href="#p3"]')?.remove();
-  for (const id of ['p2-who', 'p2-cats', 'p2-ff14']) source.getElementById(id)?.remove();
-  const sections = [...source.querySelectorAll('main > section.page')];
-  const destinations = ['about','archive','who','cats','about','about','about','about','experience','experience','play'];
-  sections.forEach((section, index) => {
-    if (!accordionLabels[index] || section.id === 'p3' || section.id === 'p4') return;
-    const accordion = makeAccordion(section, index);
-    document.querySelector('[data-details="'+destinations[index]+'"]').append(accordion);
-  });
+  formatViewpointDetails();
+  formatPlaySections();
   formatArchive();
   formatResourceLinks();
   initGameLog();
@@ -114,6 +79,76 @@ contentRoot.addEventListener('click', event => {
     revealDestination();
   }
 });
+
+function formatViewpointDetails() {
+  for (const view of contentRoot.querySelectorAll('.viewpoint-cards article')) {
+    const link = view.querySelector('a');
+    const label = view.querySelector('small')?.textContent.trim();
+    if (link && label) link.textContent = label + ' 자세히 보기';
+  }
+
+  for (const detail of contentRoot.querySelectorAll('.viewpoint-detail .editorial12')) {
+    const header = detail.querySelector('.essay-head');
+    const paragraphs = detail.querySelectorAll('.essay-body .essay-paragraph');
+    const title = document.createElement('h3');
+    title.textContent = [...header.querySelectorAll('.placed.txt')].slice(1).map(node => node.textContent.trim()).join(' ');
+    header.replaceChildren(title);
+    for (const paragraph of paragraphs) {
+      const body = document.createElement(paragraph.classList.contains('emphasis') ? 'blockquote' : 'p');
+      body.className = paragraph.className;
+      body.textContent = [...paragraph.querySelectorAll('.line')].map(line => line.textContent.trim()).join(' ');
+      paragraph.replaceWith(body);
+    }
+    detail.querySelectorAll('.essay-side12 .related12').forEach(link => {
+      if (link.hash === '#p5') link.textContent = '기획 관점으로 돌아가기';
+      if (link.hash === '#p2') link.textContent = '포트폴리오 핵심 역량';
+    });
+  }
+}
+
+function formatPlaySections() {
+  for (const card of contentRoot.querySelectorAll('.play-lenses .career18-card')) {
+    const covers = card.querySelector('.game-art17');
+    const heading = card.querySelector('h3');
+    const titles = card.querySelector('small');
+    for (const image of covers.querySelectorAll('img')) {
+      const cover = document.createElement('div');
+      cover.className = 'play-cover';
+      image.alt = '';
+      image.replaceWith(cover);
+      cover.append(image);
+    }
+    if (titles) covers.append(titles);
+    card.prepend(heading);
+    card.querySelector('.view-symbol21')?.remove();
+  }
+
+  const trpg = document.querySelector('.trpg-experience .trpg');
+  if (!trpg) return;
+  const stats = trpg.querySelector(':scope > p');
+  const metrics = document.createElement('dl');
+  metrics.className = 'trpg-metrics';
+  const labels = ['Roll20 누적 플레이', '마스터링한 게임', '도전과제'];
+  [...stats.querySelectorAll('b')].forEach((item, index) => {
+    const cell = document.createElement('div');
+    const term = document.createElement('dt');
+    const value = document.createElement('dd');
+    term.textContent = labels[index];
+    value.textContent = item.textContent;
+    cell.append(term, value);
+    metrics.append(cell);
+  });
+  stats.replaceWith(metrics);
+
+  for (const session of trpg.querySelectorAll('.sessions > section')) {
+    const people = session.querySelector('.meta img');
+    if (!people) continue;
+    const count = document.createElement('span');
+    count.className = 'session-people';
+    count.textContent = people.alt;
+    people.replaceWith(count);
+  }
+}
 
 function fillQuickProfile(source) {
   const profile = source.getElementById('p1');
@@ -279,8 +314,7 @@ function initGallery() {
   const preview = document.createElement('img');
   dialog.append(close, preview);
   contentRoot.append(dialog);
-  const whoCover = contentRoot.querySelector('.who-gallery .detail-gallery > img');
-  if (whoCover) {
+  for (const whoCover of contentRoot.querySelectorAll('.who-gallery .detail-gallery > img')) {
     const figure = document.createElement('figure');
     const caption = document.createElement('figcaption');
     caption.textContent = '게임 실행 화면';

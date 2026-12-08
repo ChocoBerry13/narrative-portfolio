@@ -401,3 +401,114 @@ ul.secondary-keywords { padding-left: 1.2rem; }
 @media (max-width: 700px) {
   .competency-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+.secondary-intro h2 { margin-block: .35rem .65rem; }
+.about-motivation { margin-top: 1.25rem; }
+.about-motivation .about-hero { align-items: center; gap: clamp(1rem, 4vw, 3rem); }
+.about-motivation h2 { font-size: clamp(1.15rem, 2.2vw, 1.65rem); margin-bottom: .65rem; }
+.about-map svg { display: block; margin-inline: auto; width: min(100%, 29rem); height: auto; }
+.viewpoint-cards .about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin-block: 1.5rem; }
+.viewpoint-cards .about-grid article { display: grid; grid-template-rows: auto auto auto 1fr auto; align-items: start; gap: .45rem; padding: 1rem; min-width: 0; background: white; border: 1px solid var(--border); border-top: 2px solid var(--accent); }
+.viewpoint-cards article > small { color: var(--accent); font-weight: 700; }
+.viewpoint-cards article h3 { font-size: 1.1rem; }
+.viewpoint-cards article > a { justify-self: start; padding-block: .25rem; font-weight: 650; }
+.about-mini { display: grid; place-items: center; min-height: 9rem; margin-block: .3rem; background: var(--paper); }
+.about-mini svg { width: min(100%, 19rem); max-height: 11rem; height: auto; }
+.viewpoint-detail .editorial12 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: .9rem 1.4rem; padding: 1rem; background: white; }
+.viewpoint-detail .essay-head { grid-column: 1 / -1; padding-bottom: .5rem; border-bottom: 1px solid var(--border); }
+.viewpoint-detail .essay-head h3 { font-size: clamp(1.1rem, 2.4vw, 1.45rem); }
+.viewpoint-detail .essay-side12 { min-width: 0; }
+.viewpoint-detail .essay-side12 > a { display: inline-block; margin: .25rem .45rem 0 0; font-size: .85rem; }
+.viewpoint-detail .essay-quote, .viewpoint-detail .essay-body blockquote { margin: 0 0 .8rem; padding: .65rem .75rem; border-left: 2px solid var(--accent); background: #fcf3ee; color: var(--accent); font-weight: 650; }
+.viewpoint-detail .essay-body p { margin: 0 0 .8rem; max-width: 66ch; }
+.viewpoint-detail .essay-flow12 svg { display: block; width: min(100%, 22rem); height: auto; margin-block: .5rem; }
+
+.experience-details { display: grid; gap: 1rem; padding-bottom: 1rem; }
+.experience-metrics .career18-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .5rem; }
+.experience-metrics .career18-metrics > div { padding: .6rem .7rem; border: 1px solid var(--border); background: white; }
+.experience-metrics b { display: block; color: var(--accent); }
+.experience-work .work-pair13 > section { padding: .85rem; background: white; border: 1px solid var(--border); min-width: 0; }
+.experience-work h2 { font-size: 1.1rem; margin-bottom: .7rem; }
+.work25-process, .work25-transfer { display: grid; gap: .35rem; }
+.work25-input { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .35rem; }
+.work25-merge { height: .45rem; margin-inline: 23%; border: solid var(--border); border-width: 0 1px 1px; }
+.work25-node { display: flex; align-items: center; gap: .35rem; min-height: 36px; padding: .3rem .45rem; border: 1px solid var(--border); border-radius: .25rem; background: var(--paper); font-size: .84rem; line-height: 1.4; }
+.work25-node.accent { background: #f8ebe4; color: var(--accent); }
+.experience-work .work25-node svg { flex: 0 0 1rem; width: 1rem; height: 1rem; color: var(--accent); }
+.work25-down, .work25-feedback { text-align: center; color: var(--accent); font-size: .82rem; }
+.work25-row { display: grid; grid-template-columns: minmax(0,1fr) 1rem minmax(0,1fr); align-items: stretch; gap: .25rem; }
+.work25-arrow { align-self: center; text-align: center; color: var(--accent); }
+.work25-labels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; color: var(--body); font-size: .78rem; font-weight: 700; }
+.experience-projects > h3 { margin-bottom: .55rem; }
+.experience-projects .career18-grid > article { padding: .7rem; border: 1px solid var(--border); background: white; }
+
+.play-sections { display: grid; gap: clamp(1.65rem, 4vw, 3rem); padding-block: 1rem; }
+.play-sections > section > h3, .trpg-experience .trpg > h2 { font-size: clamp(1.15rem, 2.3vw, 1.6rem); margin-bottom: .7rem; }
+.play-lenses .career18-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.play-lenses .career18-grid article { margin: 0; padding: .65rem; min-width: 0; background: white; border: 1px solid var(--border); }
+.play-lenses article > h3 { font-size: 1.06rem; margin-bottom: .45rem; }
+.play-lenses article > p { font-size: .87rem; margin-top: .4rem; }
+.game-art17 { position: relative; isolation: isolate; display: flex; height: clamp(6rem, 12vw, 9.5rem); overflow: hidden; border-radius: .3rem; background: #302925; }
+.game-art17 .play-cover { position: relative; min-width: 0; flex: 1 1 0%; margin-left: -7px; overflow: hidden; transform: skewX(-7deg); }
+.game-art17 .play-cover:first-child { margin-left: -8px; }
+.game-art17 .play-cover img { width: calc(100% + 16px); max-width: none; height: 100%; object-fit: cover; display: block; transform: skewX(7deg); }
+.game-art17 small { position: absolute; inset: auto 0 0; display: block; background: #251a16e8; color: white; padding: .28rem .45rem; font-size: .73rem; font-weight: 650; }
+.trpg-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .45rem; margin-block: 0 .75rem; }
+.trpg-metrics > div { min-width: 0; background: white; border: 1px solid var(--border); border-top: 2px solid var(--accent); padding: .55rem; }
+.trpg-metrics dt { font-size: .74rem; color: var(--body); }
+.trpg-metrics dd { margin: 0; color: var(--accent); font-size: clamp(.92rem,2.7vw,1.55rem); font-weight: 750; }
+.trpg .rules { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem; font-size: .88rem; }
+.trpg .rules span, .cats-team-list li, .cats-milestones li { display: block; padding: .14rem .4rem; background: #f6ebe5; border: 1px solid #ead8ce; border-radius: .3rem; color: var(--accent); }
+.trpg .roles { grid-auto-flow: row; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .6rem; margin: .9rem 0 1.2rem; }
+.trpg .roles > section, .trpg .sessions > section { display: grid; align-content: start; gap: .3rem; padding: .65rem; min-width: 0; background: white; border: 1px solid var(--border); }
+.trpg .roles > section img { display: block; width: min(100%, 7rem); height: auto; margin: .35rem auto; }
+.trpg .roles p { font-size: .85rem; }
+.trpg .roles h3, .trpg .sessions h4 { margin: 0; line-height: 1.4; }
+.trpg .sessions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch; gap: .6rem; margin-top: .55rem; }
+.trpg .sessions .cover img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--paper); margin-bottom: .35rem; }
+.trpg .sessions small, .trpg .sessions .meta { color: var(--body); font-size: .76rem; }
+.trpg .sessions .meta { display: flex; flex-wrap: wrap; gap: .35rem .5rem; }
+.trpg .sessions .meta strong, .trpg .sessions .meta b { margin-left: .25rem; }
+.trpg .session-people { color: var(--accent); font-weight: 650; }
+.ff-time14 { font-size: .87rem; margin-bottom: .65rem; }
+.ff-time14 strong, .ff-time14 b { display: block; font-size: 1.35rem; color: var(--accent); }
+.ff-grid13 { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; }
+.ff-grid13 > div { min-width: 0; padding: .55rem; background: white; border: 1px solid var(--border); font-size: .86rem; }
+.ff-grid13 b { margin-left: .3rem; }
+.ff-grid13 p { margin-top: .2rem; }
+.play-related { display: flex; flex-wrap: wrap; gap: .3rem 1.15rem; margin-block: .65rem 1.1rem; padding: 0; list-style: none; }
+.raid-experience { border-top: 1px solid var(--border); padding-top: .85rem; }
+.raid-experience h4 { margin: 0 0 .55rem; }
+.raid-experience figure { max-width: 40rem; margin-inline: 0; }
+.raid-image img { display: block; max-width: 100%; height: auto; }
+.raid-image figcaption { font-size: .8rem; color: var(--body); }
+.raid-split14 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: .65rem; }
+.raid-split14 section { padding: .7rem; background: white; border: 1px solid var(--border); min-width: 0; }
+.raid-split14 h3 { margin-bottom: .4rem; font-size: 1rem; }
+.leader19 { text-align: center; border-radius: .25rem; background: #f6ebe5; color: var(--accent); padding: .25rem; font-weight: 700; }
+.parties19, .sheetbranches19 { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .28rem; margin-top: .35rem; }
+.parties19 > div, .sheetbranches19 > div { padding: .25rem; background: var(--paper); border: 1px solid var(--border); text-align: center; font-size: .76rem; }
+.raid-split14 .sheet19, .comm24 { margin-top: .5rem; }
+.comm24-apps { display: flex; flex-wrap: wrap; gap: .45rem; font-size: .83rem; }
+.comm24-apps svg { width: 1rem; height: 1rem; vertical-align: middle; }
+.play-library #games21 { max-height: 25rem; overflow: auto; }
+.play-library .game21 { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr); gap: .4rem; padding-block: .35rem; border-bottom: 1px solid var(--border); font-size: .85rem; }
+
+#cats .chapter-image { justify-self: center; width: min(100%, 34rem); }
+#cats .case-editorial-row .v1-diagram { justify-self: center; width: min(100%, 34rem); }
+#cats .case-gallery .detail-gallery { margin-inline: auto; }
+#cats .case-gallery figcaption { text-align: center; }
+.cats-team-list, .cats-milestones { display: flex; flex-wrap: wrap; gap: .35rem; margin: .45rem 0 0; padding: 0; list-style: none; font-size: .83rem; }
+.cats-milestones li { background: white; }
+.cats-milestones li + li::before { content: '→'; padding-right: .35rem; color: var(--body); }
+.cats-dev-response { background: #fcf3ee; border-left: 2px solid var(--accent); padding: .55rem .75rem; }
+.cats-dev-response h4 { margin: 0 0 .35rem; }
+
+@media (max-width: 700px) {
+  .viewpoint-detail .editorial12, .raid-split14 { grid-template-columns: 1fr; }
+  .ff-grid13 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 480px) {
+  .viewpoint-cards .about-grid, .play-lenses .career18-grid, .trpg .sessions { grid-template-columns: 1fr; }
+  .game-art17 { height: 7rem; }
+}
