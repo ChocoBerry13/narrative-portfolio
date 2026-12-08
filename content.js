@@ -82,12 +82,16 @@ async function loadPortfolio() {
     copy.setAttribute('aria-label', slot.nextElementSibling.textContent);
     slot.append(copy);
   });
-  for (const slot of document.querySelectorAll('[data-v1-block]')) {
-    const block = source.querySelector(slot.dataset.v1Block);
+  const originalBlocks = Array.from(document.querySelectorAll('[data-v1-block]'), slot => [
+    slot, source.querySelector(slot.dataset.v1Block),
+  ]);
+  for (const [slot, block] of originalBlocks) {
     if (block) slot.append(block);
   }
+  contentRoot.querySelector('.who-resource a[href="#p3"]')?.remove();
+  source.getElementById('p2-who')?.remove();
   const sections = [...source.querySelectorAll('main > section.page')];
-  for (const [id, chapter] of [['p2-who','who'],['p2-cats','cats'],['p2-ff14','ff14']]) {
+  for (const [id, chapter] of [['p2-cats','cats'],['p2-ff14','ff14']]) {
     const work = source.getElementById(id);
     const details = document.createElement('details');
     details.className = 'content-disclosure';
@@ -99,6 +103,7 @@ async function loadPortfolio() {
   }
   const destinations = ['about','archive','who','cats','about','about','about','about','experience','experience','play'];
   sections.forEach((section, index) => {
+    if (section.id === 'p3') return;
     const accordion = makeAccordion(section, index);
     document.querySelector('[data-details="'+destinations[index]+'"]').append(accordion);
   });

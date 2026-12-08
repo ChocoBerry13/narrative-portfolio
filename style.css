@@ -215,3 +215,24 @@ html { scroll-padding-top: 7rem; }
 .secondary-keywords { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin-top: .75rem; color: var(--body); }
 ul.secondary-keywords { padding-left: 1.2rem; }
 .secondary-details { margin-top: .8rem; }
+.who-disclosure { margin-top: 1.5rem; border-block: 1px solid var(--border); }
+.who-disclosure > summary { color: var(--accent); padding-inline: .65rem; }
+.who-detail { padding: clamp(.8rem, 3vw, 2rem); background: #fff; }
+.who-step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(.7rem, 3vw, 2rem); align-items: start; padding-block: 1.25rem; }
+.who-step + .who-step, .who-support { border-top: 1px solid var(--border); }
+.who-step h3, .who-support h3 { margin-bottom: .55rem; font-size: clamp(1.2rem, 2.5vw, 1.65rem); }
+.who-step strong { color: var(--accent); }
+.who-step p { max-width: 42ch; }
+.who-evidence .d19grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+.who-evidence .d19grid > * { padding: .55rem; border-top: 2px solid var(--accent); background: var(--paper); }
+.who-evidence .d19grid b, .who-evidence .d19grid strong, .who-evidence .d19grid span { display: block; }
+.who-support { padding-block: 1.25rem; }
+.who-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.2rem; }
+.who-facts > :last-child { grid-column: 1 / -1; }
+.who-resource .links { display: flex; flex-wrap: wrap; gap: .6rem 1rem; }
+.who-resource .doclabel28 { display: block; color: var(--body); font-size: .85em; }
+.who-gallery .detail-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .6rem; margin-top: .8rem; }
+.who-gallery img { display: block; width: 100%; height: auto; }
+@media (max-width: 700px) {
+  .who-step, .who-facts { grid-template-columns: minmax(0, 1fr); }
+}
