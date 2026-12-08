@@ -46,3 +46,19 @@
   .point-copy { margin-top: 0; }
   .study-split .stepper { justify-content: center; }
 }
+
+/* Detailed cases are readable in one continuous document. */
+.study-split[data-reading] .section-content { min-width: 0; }
+.study-split[data-reading] .detail-panel + .detail-panel {
+  margin-top: clamp(1.5rem,4vw,3.25rem);
+  padding-top: clamp(1rem,2vw,2rem);
+  border-top: 1px solid var(--line);
+}
+.study-split[data-reading] .detail-panel { scroll-margin-top: calc(var(--header) + 1rem); }
+@media (min-width: 901px) {
+  .study-split[data-reading] > .section-side {
+    position: sticky;
+    top: calc(var(--header) + 1rem);
+    align-self: start;
+  }
+}

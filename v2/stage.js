@@ -16,7 +16,7 @@ let pinnedLayout = false;
 let currentChapter = -1;
 let timeline = [];
 let pending = false;
-const initialChapter = chapterIds.indexOf(location.hash.slice(1));
+const initialChapter = chapterIds.indexOf(chapterForHash(location.hash.slice(1)));
 let manualNavigation = false;
 let userScrolling = false;
 let nativeNavigationUntil = 0;
@@ -37,6 +37,7 @@ dock.append(previousChapter, chapterPosition, nextChapter);
 chapterPosition.setAttribute('aria-live', 'polite');
 
 function updateNavigation(index) {
+  const activeHash = location.hash.slice(1);
   if (index === currentChapter) return;
   currentChapter = index;
   for (const [i, link] of chapterLinks.entries()) {
@@ -56,7 +57,7 @@ function updateNavigation(index) {
       control.textContent = name + ' · ' + labels[i];
     }
   }
-  if (pinnedLayout && userScrolling && location.hash !== '#' + chapterIds[index]) {
+  if (pinnedLayout && userScrolling && chapterForHash(activeHash) !== chapterIds[index]) {
     history.replaceState({ ...history.state, portfolioChapter: chapterIds[index] }, '', '#' + chapterIds[index]);
   }
 }
@@ -83,7 +84,7 @@ function animateChapter(chapter, direction, direct = false) {
   const content = chapter.querySelector('.wrap');
   content.getAnimations().forEach(animation => animation.cancel());
   return content.animate([
-    { opacity: direct ? .65 : .35, transform: 'translateY(' + (direction * (direct ? 12 : 72)) + 'px)' },
+    { opacity: direct ? .65 : .35, transform: direct ? 'none' : 'translateY(' + (direction * 72) + 'px)' },
     { opacity: 1, transform: 'none' }
   ], { duration: direct ? 230 : 440, easing: 'cubic-bezier(.2,.65,.25,1)' });
 }
@@ -147,6 +148,7 @@ function stepChapter(direction) {
   if (!timeline[index]) return;
   const scrollPosition = timeline[index].start;
   scrollToPosition(scrollPosition);
+  showCaseRoute(chapterIds[index]);
   renderFrame(false, index);
   wheelAnimation = animateChapter(chapters[index], direction);
   wheelAnimation.onfinish = () => {
@@ -174,7 +176,7 @@ function handleStageWheel(event) {
   manualNavigation = true;
   userScrolling = true;
 
-  const panel = event.target.closest('.detail-panel');
+  const panel = event.target.closest('.case-view .detail-panel');
   if (panel && panel.scrollHeight - panel.clientHeight > 2
       && (direction < 0 ? panel.scrollTop > 1 : panel.scrollTop + panel.clientHeight < panel.scrollHeight - 1)) {
     wheelHandled = true;
@@ -205,8 +207,7 @@ function handleStageWheel(event) {
     return;
   }
   wheelHandled = true;
-  if (wheelAnimation) queuedDirection = direction;
-  else stepChapter(direction);
+  if (!wheelAnimation) stepChapter(direction);
 }
 
 function moveTo(index, animate = false) {
@@ -242,7 +243,7 @@ function configureStage() {
     measureTimeline();
     return;
   }
-  const requested = chapterIds.indexOf(location.hash.slice(1));
+  const requested = chapterIds.indexOf(chapterForHash(location.hash.slice(1)));
   const retain = requested >= 0 ? requested : Math.max(0, currentChapter);
   pinnedLayout = pinnedMedia.matches;
   history.scrollRestoration = pinnedLayout ? 'manual' : 'auto';
@@ -296,6 +297,7 @@ document.addEventListener('click', event => {
     }
     history.pushState({ portfolioChapter: chapterIds[index] }, '', '#' + chapterIds[index]);
   }
+  showCaseRoute(chapterIds[index]);
   moveTo(index, true);
 });
 window.addEventListener('scroll', queueFrame, { passive: true });
@@ -305,15 +307,13 @@ let lastHistoryRoute = '';
 function restoreChapter(id) {
   manualNavigation = true;
   userScrolling = false;
-  const index = chapterIds.indexOf(id);
+  const index = chapterIds.indexOf(chapterForHash(id));
   if (index < 0) return;
   lastHistoryRoute = id;
-  if (pinnedLayout && location.hash !== '#' + id) {
-    history.replaceState({ portfolioChapter: id }, '', '#' + id);
-  }
+  showCaseRoute(id);
   moveTo(index);
 }
-window.addEventListener('popstate', event => restoreChapter(event.state?.portfolioChapter || location.hash.slice(1)));
+window.addEventListener('popstate', event => restoreChapter(location.hash.slice(1) || event.state?.portfolioChapter || 'identity'));
 window.addEventListener('hashchange', event => {
   const id = new URL(event.newURL).hash.slice(1);
   if (id !== lastHistoryRoute) restoreChapter(id);
@@ -342,6 +342,19 @@ window.addEventListener('keydown', event => {
       if (wheelAnimation) queuedDirection = direction;
       else stepChapter(direction);
     } else if (!event.target.closest('input, textarea, select, [contenteditable], .detail-panel')) markNativeNavigation();
+  }
+});
+document.addEventListener('showcasechange', event => {
+  const index = chapterIds.indexOf(event.detail);
+  if (index < 0) return;
+  manualNavigation = true;
+  userScrolling = false;
+  measureTimeline();
+  if (pinnedLayout) {
+    scrollToPosition(timeline[index].start);
+    renderFrame(false, index);
+  } else {
+    chapters[index].scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 });
 configureStage();
