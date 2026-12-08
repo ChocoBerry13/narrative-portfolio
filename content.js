@@ -1,0 +1,143 @@
+const contentRoot = document.querySelector('#portfolio-content');
+const contentStatus = document.querySelector('#content-status');
+const accordionLabels = [
+  ['프로필', '내러티브 기획 · 경력과 경험'],
+  ['전체 포트폴리오', '핵심 역량 · 제작 프로젝트 · 콘텐츠 기획 · 창작'],
+  ['Who Am I', '정보 공개 · 감정선 · 조사 반응 · 엔딩 분기'],
+  ['야옹이는 못말려!', '비대칭 추격 · 전리품 · 3개 게임 모드'],
+  ['왜 게임 기획자인가', '지원 동기 · 네 가지 기획 관점'],
+  ['기획 철학', '플레이어 경험에 대한 관점'],
+  ['시나리오 설계', '정보와 감정의 설계'],
+  ['캐릭터 창작', '세계관 기반 인물 설계'],
+  ['실무 경험', '실무 수행 및 협업 프로세스'],
+  ['(주)엔가든 실무 프로젝트 상세', '수행 프로젝트 7종 · 실무 수행 방식'],
+  ['게임 플레이 경험 및 내러티브 분석', 'TRPG · 48인 레이드 운영 · 게임 플레이 기록'],
+];
+
+function makeAccordion(section, index) {
+  const [title, keywords] = accordionLabels[index];
+  const details = document.createElement('details');
+  details.className = 'content-disclosure';
+  const summary = document.createElement('summary');
+  const heading = document.createElement('strong');
+  const keywordsLabel = document.createElement('span');
+  heading.textContent = title;
+  keywordsLabel.textContent = keywords;
+  summary.append(heading, keywordsLabel);
+
+  section.querySelectorAll('h1').forEach(heading => {
+    const replacement = document.createElement('h3');
+    replacement.className = heading.className;
+    replacement.append(...heading.childNodes);
+    heading.replaceWith(replacement);
+  });
+  section.querySelectorAll('[style]').forEach(node => {
+    const background = node.style.backgroundImage;
+    node.removeAttribute('style');
+    if (background) node.style.backgroundImage = background;
+  });
+  section.querySelectorAll('img').forEach(image => { image.loading = 'lazy'; });
+  section.classList.add('content-body');
+  details.append(summary, section);
+  return details;
+}
+
+function revealDestination(scroll = true) {
+  const id = location.hash.slice(1);
+  const target = document.getElementById(id);
+  if (!target || !contentRoot.contains(target)) return;
+  for (let parent = target.parentElement; parent && parent !== contentRoot; parent = parent.parentElement) {
+    if (parent instanceof HTMLDetailsElement) parent.open = true;
+  }
+  if (scroll) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+
+async function loadPortfolio() {
+  try {
+    const embedded = document.querySelector('#portfolio-source');
+    let source;
+    if (embedded) {
+      source = embedded.content;
+    } else {
+      const response = await fetch('./v1/index.html');
+      if (!response.ok) throw new Error('Portfolio source unavailable');
+      source = new DOMParser().parseFromString(await response.text(), 'text/html');
+    }
+    const sections = [...source.querySelectorAll('main > section.page')];
+    if (sections.length !== accordionLabels.length) throw new Error('Incomplete portfolio source');
+    contentRoot.replaceChildren(...sections.map(makeAccordion));
+    initGameLog();
+    initGallery();
+    contentStatus.hidden = true;
+    revealDestination();
+  } catch {
+    contentStatus.textContent = '상세 콘텐츠를 불러오지 못했습니다. ';
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.textContent = '다시 불러오기';
+    retry.addEventListener('click', loadPortfolio);
+    contentStatus.append(retry);
+  }
+}
+
+window.addEventListener('hashchange', () => revealDestination());
+contentRoot.closest('main').addEventListener('click', event => {
+  const anchor = event.target.closest('a[href^="#p"]');
+  if (anchor?.hash === location.hash) {
+    event.preventDefault();
+    revealDestination();
+  }
+});
+
+function initGameLog() {
+  const rows = [["파이널 판타지 XIV", "MMORPG", "802일 16시간 22분", "19264.367"], ["실크송", "메트로배니아", "104시간", "104"], ["하데스 1", "로그라이트", "48시간", "48"], ["하데스 2", "로그라이트", "36시간", "36"], ["할로우 나이트", "메트로배니아", "32시간", "32"], ["슬레이 더 프린세스", "비주얼노벨", "32시간", "32"], ["리틀 나이트메어", "퍼즐", "14시간", "14"], ["스트레이", "어드벤처", "14시간", "14"], ["Just Shapes and Beats", "리듬", "7시간", "7"], ["ABZU", "어드벤처", "7시간", "7"], ["나이트 인 더 우즈", "어드벤처", "6시간", "6"], ["레이어즈 오브 피어", "어드벤처", "6시간", "6"], ["에디스 핀치의 유산", "어드벤처", "5시간", "5"], ["앨리스 매드니스 리턴즈", "어드벤처", "5시간", "5"], ["REIGNS", "전략", "5시간", "5"], ["성세천하", "인터랙티브 무비", "4시간", "4"], ["FEZ", "퍼즐", "3시간", "3"], ["레인월드", "생존", "3시간", "3"], ["림보", "퍼즐", "3시간", "3"], ["컬트 오브 램", "로그라이트", "2시간", "2"], ["휴먼 폴 플랫", "퍼즐", "2시간", "2"], ["그리스", "퍼즐", "2시간", "2"], ["BIRD GUT", "퍼즐", "2시간", "2"], ["월드 오브 워크래프트", "MMORPG", "유년기 · 확인 불가", ""], ["라그나로크", "MMORPG", "유년기 · 확인 불가", ""], ["스타크래프트", "전략", "유년기 · 확인 불가", ""], ["리니지", "MMORPG", "유년기 · 확인 불가", ""], ["아이온", "MMORPG", "유년기 · 확인 불가", ""], ["AFK 새로운 여정", "RPG", "일 30분 · 6개월", ""], ["고양이와 스프", "시뮬레이션", "기록 상충 · 확인 필요", ""], ["뱅드림! 걸즈 밴드 파티", "리듬", "일 2시간 · 6개월", ""], ["사이터스", "리듬", "일 40분 · 2개월", ""], ["앵그리버드", "퍼즐", "일 15분 · 3개월", ""], ["컷 앤 로프", "퍼즐", "일 30분", ""], ["줌비니", "퍼즐", "유년기 · 확인 불가", ""], ["발더스 게이트", "RPG", "회당 2시간 · 3개월", ""], ["돈스타브 투게더", "생존", "회당 2시간 · 2개월", ""], ["림버스 컴퍼니", "RPG", "일 3시간 · 6개월", ""], ["스타듀밸리", "시뮬레이션", "회당 2시간 · 3개월", ""], ["워커", "피트니스", "상시 · 1년", ""]];
+  const filter = contentRoot.querySelector('#genre21');
+  const list = contentRoot.querySelector('#games21');
+  for (const genre of ['전체', ...new Set(rows.map(row => row[1]))]) {
+    filter.add(new Option(genre, genre));
+  }
+  function renderGames() {
+    const filtered = rows.filter(row => filter.value === '전체' || row[1] === filter.value);
+    list.replaceChildren(...filtered.map(row => {
+      const entry = document.createElement('div');
+      entry.className = 'game21';
+      for (const value of row.slice(0, 3)) {
+        const field = document.createElement('span');
+        field.textContent = value;
+        entry.append(field);
+      }
+      return entry;
+    }));
+    list.scrollTop = 0;
+  }
+  filter.addEventListener('change', renderGames);
+  renderGames();
+}
+
+function initGallery() {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'gallery-dialog';
+  dialog.setAttribute('aria-label', '작업 이미지 확대');
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.textContent = '닫기';
+  close.addEventListener('click', () => dialog.close());
+  const preview = document.createElement('img');
+  dialog.append(close, preview);
+  contentRoot.append(dialog);
+  contentRoot.querySelectorAll('.case-study .detail-gallery img').forEach(image => {
+    const imageButton = document.createElement('button');
+    imageButton.type = 'button';
+    imageButton.className = 'gallery-button';
+    imageButton.setAttribute('aria-label', (image.alt || '작업 이미지') + ' 확대');
+    imageButton.addEventListener('click', () => {
+      preview.src = image.currentSrc || image.src;
+      preview.alt = image.alt;
+      dialog.showModal();
+    });
+    image.replaceWith(imageButton);
+    imageButton.append(image);
+  });
+}
+
+loadPortfolio();

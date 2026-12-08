@@ -7,6 +7,7 @@
   <title>조소연 | 내러티브 기획 포트폴리오</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./home.js" defer></script>
+  <script src="./content.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 바로가기</a>
@@ -35,44 +36,84 @@
           <p class="category">팀 게임 제작</p>
           <h3>Who Am I</h3>
           <p>조사와 추론의 구조 · 사건 정보 공개 순서</p>
-          <a href="./v1/#p3" aria-label="Who Am I 자세히 보기">자세히 보기 <span aria-hidden="true">→</span></a>
+          <details class="work-details">
+            <summary><span aria-hidden="true">기획 내용</span><span class="visually-hidden">Who Am I 기획 내용</span></summary>
+            <div class="detail-body">
+              <p>포인트앤클릭 미스터리 비주얼노벨의 메인 시나리오 집필 및 정보·감정·분기 설계.</p>
+              <ul>
+                <li>정보 공개·감정선·분기 구조</li>
+                <li>캐릭터별 대사와 조사 반응, 분기 엔딩 집필</li>
+              </ul>
+              <a href="#p3" aria-label="Who Am I 자세히 보기">상세 섹션 보기 <span aria-hidden="true">→</span></a>
+            </div>
+          </details>
         </article>
         <article class="card produced">
           <p class="category">팀 게임 제작</p>
           <h3>야옹이는 못말려!</h3>
           <p>비대칭 추격 구조 · 게임 모드의 구성</p>
-          <a href="./v1/#p4" aria-label="야옹이는 못말려! 자세히 보기">자세히 보기 <span aria-hidden="true">→</span></a>
+          <details class="work-details">
+            <summary><span aria-hidden="true">기획 내용</span><span class="visually-hidden">야옹이는 못말려! 기획 내용</span></summary>
+            <div class="detail-body">
+              <p>팀장 및 메인 콘셉트 기획자로 게임 스토리·콘텐츠 기획 및 바이브 코딩 개발 협업 수행.</p>
+              <ul>
+                <li>추격·경쟁 구조, 승패 및 전리품 조건</li>
+                <li>3개 게임 모드, 팀장 및 개발 협업</li>
+              </ul>
+              <a href="#p4" aria-label="야옹이는 못말려! 자세히 보기">상세 섹션 보기 <span aria-hidden="true">→</span></a>
+            </div>
+          </details>
         </article>
         <article class="card">
           <p class="category">콘텐츠 기획안</p>
           <h3>파이널 판타지 XIV 『황금의 유산』</h3>
           <p>플레이 경험 보완을 위한 유저 경험 분석<br>캐릭터 및 퀘스트 기획</p>
-          <a href="./v1/#p2-ff14" aria-label="파이널 판타지 XIV 황금의 유산 기획안 자세히 보기">자세히 보기 <span aria-hidden="true">→</span></a>
+          <details class="work-details">
+            <summary><span aria-hidden="true">기획 내용</span><span class="visually-hidden">파이널 판타지 XIV 『황금의 유산』 기획 내용</span></summary>
+            <div class="detail-body">
+              <p>기존 세계관 및 유저 경험 분석을 기반으로 한 신규 캐릭터와 연계 퀘스트 3부작 기획.</p>
+              <ul>
+                <li>유저 경험 분석 · 세계관 정합성</li>
+                <li>NPC 콘셉트 설계 · 연계 퀘스트 기획</li>
+              </ul>
+              <a href="#p2-ff14" aria-label="파이널 판타지 XIV 황금의 유산 기획안 자세히 보기">상세 섹션 보기 <span aria-hidden="true">→</span></a>
+            </div>
+          </details>
         </article>
       </div>
       <ul class="related">
-        <li><a href="./v1/#p2">전체 포트폴리오</a></li>
-        <li><a href="./v1/#p2-tarot">창작 및 콘텐츠 운영 경험</a></li>
-        <li><a href="./v1/#p11">게임 플레이 경험 및 내러티브 분석</a></li>
+        <li><a href="#p2">전체 포트폴리오</a></li>
+        <li><a href="#p2-tarot">창작 및 콘텐츠 운영 경험</a></li>
+        <li><a href="#p11">게임 플레이 경험 및 내러티브 분석</a></li>
       </ul>
     </section>
     <section class="editorial" id="about" aria-labelledby="about-title">
       <h2 id="about-title">소개</h2>
       <div>
         <p>세계를 탐사하는 즐거움에서 출발해, 플레이어가 머물고 싶은 세계를 만듭니다.</p>
-        <p>세계의 구조와 캐릭터의 욕망을 유저의 감정과 선택으로 연결하는 내러티브 기획자입니다.</p>
-        <ul class="related">
-          <li><a href="./v1/#p1">프로필</a></li>
-          <li><a href="./v1/#p5">왜 게임 기획자인가</a></li>
-        </ul>
+        <details class="about-details">
+          <summary>기획자 소개 더 보기</summary>
+          <div class="detail-body">
+            <p>세계의 구조와 캐릭터의 욕망을 유저의 감정과 선택으로 연결하는 내러티브 기획자입니다.</p>
+            <ul class="related">
+              <li><a href="#p1">프로필</a></li>
+              <li><a href="#p5">왜 게임 기획자인가</a></li>
+            </ul>
+          </div>
+        </details>
       </div>
     </section>
     <section class="editorial" id="experience" aria-labelledby="experience-title">
       <h2 id="experience-title">실무 경험</h2>
       <ul class="related">
-        <li><a href="./v1/#p9">실무 수행 및 협업 프로세스</a></li>
-        <li><a href="./v1/#p10">(주)엔가든 실무 프로젝트 상세</a></li>
+        <li><a href="#p9">실무 수행 및 협업 프로세스</a></li>
+        <li><a href="#p10">(주)엔가든 실무 프로젝트 상세</a></li>
       </ul>
+    </section>
+    <section class="content-library" aria-labelledby="content-title">
+      <h2 id="content-title">포트폴리오 상세</h2>
+      <p id="content-status" role="status">상세 콘텐츠를 불러오는 중입니다.</p>
+      <div id="portfolio-content"></div>
     </section>
   </main>
   <footer id="contact">
