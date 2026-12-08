@@ -89,21 +89,11 @@ async function loadPortfolio() {
     if (block) slot.append(block);
   }
   contentRoot.querySelector('.who-resource a[href="#p3"]')?.remove();
-  source.getElementById('p2-who')?.remove();
+  for (const id of ['p2-who', 'p2-cats', 'p2-ff14']) source.getElementById(id)?.remove();
   const sections = [...source.querySelectorAll('main > section.page')];
-  for (const [id, chapter] of [['p2-cats','cats'],['p2-ff14','ff14']]) {
-    const work = source.getElementById(id);
-    const details = document.createElement('details');
-    details.className = 'content-disclosure';
-    const summary = document.createElement('summary');
-    summary.textContent = chapter === 'ff14' ? '기획안 설명 및 원본 자료' : '작업 요약 및 원본 자료';
-    work.classList.add('content-body');
-    details.append(summary, work);
-    document.querySelector('[data-details="'+chapter+'"]').append(details);
-  }
   const destinations = ['about','archive','who','cats','about','about','about','about','experience','experience','play'];
   sections.forEach((section, index) => {
-    if (section.id === 'p3') return;
+    if (section.id === 'p3' || section.id === 'p4') return;
     const accordion = makeAccordion(section, index);
     document.querySelector('[data-details="'+destinations[index]+'"]').append(accordion);
   });

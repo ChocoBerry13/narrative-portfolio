@@ -64,47 +64,98 @@
       </div>
 
     </section>
-<section class="chapter" id="who"><div class="chapter-intro"><div><p class="eyebrow">팀 게임 제작</p><h2>Who Am I</h2><p class="chapter-lead">단서를 어떤 순서로 보여주느냐에 따라 플레이어의 추론이 달라집니다.</p></div><figure class="chapter-image"><div class="window-crop" data-image="#p2-who figure img" data-image-index="0" data-image-alt="호텔 객실에서 NPC와 대화하는 게임 화면"></div><figcaption>호텔 객실 조사 화면</figcaption></figure></div><div class="reflow-block"><div class="featured-role" data-v1-block="#p3 .meta-grid14 > :last-child"></div></div><div class="case-study-flow"><div class="case-row"><div><h3>사건 정보 공개 순서</h3><p>1단계의 ‘언제·어디서’에서 2단계의 ‘어떻게·무엇을’을 거쳐, 3단계의 ‘누가·왜’로 이어집니다. 플레이어는 앞서 모은 정보를 바탕으로 마지막 판단을 내립니다.</p></div><figure class="v1-diagram dark"><div data-diagram="#p3 svg.who23" data-diagram-index="1"></div><figcaption>사건 정보 공개 순서</figcaption></figure></div><div class="case-row"><div><h3>NPC 반응과 엔딩 분기</h3><p>객실에는 진실·거짓·정체에 관한 아이템이 있습니다. 아이템마다 탐색 난이도와 NPC 반응을 다르게 설계해 플레이어가 단서를 비교하고 해석하도록 했습니다. 이 흐름에 맞춰 메인 시나리오 약 3만 자와 조사·NPC 스크립트, 분기 엔딩을 작성했습니다.</p></div><p class="case-visual">진실 · 거짓 · 정체 → NPC 반응 해석 → 최종 판단</p></div></div><div class="reflow-block"><div class="featured-contribution" data-v1-block="#p3 .contrib-grid14 > :first-child"></div></div><details class="content-disclosure who-disclosure">
-  <summary>Who Am I 설계 상세</summary>
-  <div class="who-detail case-study" id="p3">
-    <section class="who-step">
-      <div>
-        <h3>정보 공개 순서</h3>
-        <p>세 단계의 객실 조사를 통해 <strong>언제·어디서 → 어떻게·무엇을 → 누가·왜</strong> 순서로 단서를 공개합니다.</p>
+<section class="chapter" id="who"><div class="chapter-intro"><div><p class="eyebrow">팀 게임 제작</p><h2>Who Am I</h2><p class="chapter-lead">단서를 어떤 순서로 보여주느냐에 따라 플레이어의 추론이 달라집니다.</p></div><figure class="chapter-image"><div class="window-crop" data-image="#p2-who figure img" data-image-index="0" data-image-alt="호텔 객실에서 NPC와 대화하는 게임 화면"></div><figcaption>호텔 객실 조사 화면</figcaption></figure></div>  <div id="p3" class="case-study">
+    <nav class="case-section-nav" aria-label="Who Am I 상세 목차">
+      <a href="#who-intent">기획 의도</a><a href="#who-structure">설계한 구조</a><a href="#who-scenes">실제 적용 장면</a><a href="#p2-who">작업 자료</a>
+    </nav>
+    <section class="case-editorial-row" id="who-intent">
+      <div class="case-editorial-copy">
+        <h3>기획 의도</h3>
+        <ul class="case-keywords" aria-label="핵심 키워드"><li>선택과 판단</li><li>정보 공개</li></ul>
+        <p>플레이어가 직접 단서를 모으고, NPC의 반응과 비교해 <strong>사건의 진상</strong>을 판단하도록 설계했습니다.</p>
       </div>
       <figure class="v1-diagram dark"><div data-diagram="#p3 svg.who23" data-diagram-index="0"></div><figcaption>객실 조사 절차</figcaption></figure>
     </section>
-    <section class="who-step">
-      <div>
-        <h3>NPC 반응</h3>
-        <p><strong>진실·거짓·정체</strong> 아이템의 종류에 따라 탐색 난이도와 NPC 반응을 다르게 배치했습니다. 플레이어는 단서와 반응을 비교하며 사건의 진상을 추론합니다.</p>
+    <section class="case-editorial-row" id="who-structure">
+      <div class="case-editorial-copy">
+        <h3>설계한 구조</h3>
+        <ul class="case-keywords" aria-label="핵심 키워드"><li>정보 공개 순서</li><li>NPC 반응</li><li>엔딩 분기</li></ul>
+        <p>세 단계에 걸쳐 <strong>언제·어디서 → 어떻게·무엇을 → 누가·왜</strong> 순으로 단서를 공개합니다. <strong>진실·거짓·정체</strong> 아이템에 따라 NPC 반응을 다르게 배치하고, 조사 결과는 <strong>체포·묵인·판단 유보</strong>로 이어집니다.</p>
       </div>
-      <div class="who-evidence" data-v1-block="#p3 .diagram19 .d19grid"></div>
+      <figure class="v1-diagram dark"><div data-diagram="#p3 svg.who23" data-diagram-index="1"></div><figcaption>사건 정보 공개 순서</figcaption></figure>
     </section>
-    <section class="who-step">
-      <div>
-        <h3>엔딩 분기</h3>
-        <p>조사에서 쌓은 정보를 바탕으로 <strong>체포·묵인·판단 유보</strong> 중 하나를 선택합니다.</p>
+    <section class="case-editorial-row" id="who-scenes">
+      <div class="case-editorial-copy">
+        <h3>실제 적용 장면</h3>
+        <ul class="case-keywords" aria-label="핵심 키워드"><li>호텔 객실 조사</li><li>NPC 대사</li><li>엔딩 선택</li></ul>
+        <p>NPC와 대화하는 조사 화면, 게임 대사록, 최종 선택 화면입니다. 이미지를 누르면 확대해서 볼 수 있습니다.</p>
       </div>
-      <figure class="v1-diagram"><div data-diagram="#p2-who svg.art22" data-diagram-index="0"></div><figcaption>플레이어의 최종 판단</figcaption></figure>
+      <div class="case-gallery who-gallery" data-v1-block="#p3 .detail-gallery" aria-label="Who Am I 실제 적용 장면"></div>
     </section>
-    <section class="who-support">
-      <h3>개발 기록</h3>
+    <div class="case-project-notes">
+      <div class="featured-role" data-v1-block="#p3 .meta-grid14 > :last-child"></div>
+      <div class="featured-contribution" data-v1-block="#p3 .contrib-grid14 > :first-child"></div>
+    </div>
+    <details class="content-disclosure case-more">
+      <summary>팀 구성 · 개발 기간 · 주요 이슈 및 대응</summary>
       <div class="who-facts">
         <div data-v1-block="#p3 .meta-grid14 > :first-child"></div>
         <div data-v1-block="#p3 .meta-grid14 > :nth-child(2)"></div>
         <div data-v1-block="#p3 .contrib-grid14 > :last-child"></div>
       </div>
-    </section>
-    <section class="who-support" id="p2-who">
-      <h3>작업 자료</h3>
-      <div class="who-resource" data-v1-block="#p2-who .links"></div>
-      <div class="who-gallery" data-v1-block="#p3 .detail-gallery"></div>
-    </section>
+    </details>
+    <details class="content-disclosure case-more">
+      <summary>시나리오 기획서 · 전체 대본</summary>
+      <div class="who-resource" id="p2-who" data-v1-block="#p2-who .links"></div>
+    </details>
   </div>
-</details></section>
-<section class="chapter" id="cats"><div class="chapter-intro"><div><p class="eyebrow">팀 게임 제작</p><h2>야옹이는 못말려!</h2><p class="chapter-lead">같은 공간에서 고양이는 목표를 달성하고, 수위는 추격으로 이를 저지합니다.</p></div><figure class="chapter-image"><div class="" data-image="#p4 img" data-image-index="1" data-image-alt="야옹이는 못말려! 실제 추격 플레이 장면"></div><figcaption>실제 게임 프로젝트 화면</figcaption></figure></div><div class="reflow-block"><div class="featured-role" data-v1-block="#p4 .meta-grid14 > :last-child"></div></div><div class="case-study-flow"><div class="case-row"><div><h3>재채기 소리가 양쪽의 판단을 바꿉니다</h3><p>고양이는 재채기 소리로 수위의 위치를 짐작해 추격을 피하며 간식을 모읍니다. 수위는 공간을 순찰하고 고양이를 발견해 검거합니다.</p></div><figure class="v1-diagram "><div data-diagram="#p4 svg.visual20" data-diagram-index="0"></div><figcaption>비대칭 역할 간 상호작용</figcaption></figure></div><div class="case-row"><div><h3>세 가지 모드에서 달라지는 것</h3><p>숨바꼭질에서는 추격과 회피에 집중하고, 클래식은 추격에 경쟁을 더합니다. 아이템전은 경쟁을 중심에 둡니다.</p></div><figure class="v1-diagram "><div data-diagram="#p4 svg.visual20" data-diagram-index="1"></div><figcaption>게임 모드의 구성 관계</figcaption></figure></div></div><div class="reflow-block"><div class="featured-contribution" data-v1-block="#p4 .contrib-grid14 > :first-child"></div></div><div data-details="cats"></div></section>
-<section class="chapter" id="ff14"><div class="chapter-intro"><div><p class="eyebrow">콘텐츠 기획안</p><h2>파이널 판타지 XIV 『황금의 유산』</h2><p class="chapter-lead">플레이 경험에서 찾은 보완점을 신규 캐릭터와 연계 퀘스트로 풀었습니다.</p></div><figure class="chapter-image"><div data-image="#p2-ff14 figure img"></div><figcaption>FF14 툴욜랄 전경</figcaption></figure></div><div class="case-study-flow"><div class="case-row"><div><h3>플레이 경험과 세계관 분석</h3><p>플레이 경험에서 보완할 지점을 찾고, 기존 세계관을 검토해 신규 콘텐츠가 들어갈 맥락을 정리했습니다.</p></div><p class="case-visual">유저 경험 분석 → 세계관 정합성 검토</p></div><div class="case-row"><div><h3>신규 캐릭터에서 연계 퀘스트로</h3><p>분석을 바탕으로 신규 NPC 콘셉트를 설계하고, 캐릭터를 중심으로 이어지는 연계 퀘스트 3부작을 기획했습니다.</p></div><figure class="v1-diagram "><div data-diagram="#p2-ff14 svg.art22" data-diagram-index="0"></div><figcaption>유저 경험 분석과 신규 콘텐츠 기획</figcaption></figure></div></div><div class="reflow-block"><h3>기획서</h3><div data-v1-block="#p2-ff14 .links"></div></div><div data-details="ff14"></div></section>
+
+</section>
+<section class="chapter" id="cats"><div class="chapter-intro"><div><p class="eyebrow">팀 게임 제작</p><h2>야옹이는 못말려!</h2><p class="chapter-lead">같은 공간에서 고양이는 목표를 달성하고, 수위는 추격으로 이를 저지합니다.</p></div><figure class="chapter-image"><div class="" data-image="#p4 img" data-image-index="1" data-image-alt="야옹이는 못말려! 실제 추격 플레이 장면"></div><figcaption>실제 게임 프로젝트 화면</figcaption></figure></div>  <div id="p4" class="case-study">
+    <section class="case-editorial-row" id="cats-roles">
+      <div class="case-editorial-copy">
+        <h3>비대칭 역할</h3>
+        <ul class="case-keywords" aria-label="핵심 키워드"><li>고양이</li><li>수위</li><li>재채기 단서</li></ul>
+        <p>고양이는 <strong>재채기 소리</strong>로 수위의 위치를 짐작해 추격을 피하며 간식을 모읍니다. 수위는 순찰하면서 고양이를 발견하고 검거합니다.</p>
+      </div>
+      <figure class="v1-diagram"><div data-diagram="#p4 svg.visual20" data-diagram-index="0"></div><figcaption>고양이와 수위의 상호작용</figcaption></figure>
+    </section>
+    <section class="case-editorial-row" id="cats-modes">
+      <div class="case-editorial-copy">
+        <h3>세 가지 게임 모드</h3>
+        <ul class="case-keywords" aria-label="핵심 키워드"><li>숨바꼭질</li><li>클래식</li><li>아이템전</li></ul>
+        <p>숨바꼭질은 <strong>추격</strong>, 클래식은 <strong>추격과 경쟁</strong>, 아이템전은 <strong>경쟁</strong>을 중심에 둡니다.</p>
+      </div>
+      <figure class="v1-diagram"><div data-diagram="#p4 svg.visual20" data-diagram-index="1"></div><figcaption>게임 모드의 구성 관계</figcaption></figure>
+    </section>
+    <div class="case-project-notes">
+      <div class="featured-role" data-v1-block="#p4 .meta-grid14 > :last-child"></div>
+      <div class="featured-contribution" data-v1-block="#p4 .contrib-grid14 > :first-child"></div>
+    </div>
+    <details class="content-disclosure case-more">
+      <summary>팀 구성 · 개발 기간 · 주요 이슈 및 대응</summary>
+      <div class="who-facts">
+        <div data-v1-block="#p4 .meta-grid14 > :first-child"></div>
+        <div data-v1-block="#p4 .meta-grid14 > :nth-child(2)"></div>
+        <div data-v1-block="#p4 .contrib-grid14 > :last-child"></div>
+      </div>
+    </details>
+    <details class="content-disclosure case-more">
+      <summary>인게임 화면 더 보기</summary>
+      <div id="p2-cats"><div class="case-gallery who-gallery" data-v1-block="#p4 .detail-gallery" aria-label="야옹이는 못말려! 인게임 화면"></div></div>
+    </details>
+  </div>
+
+</section>
+<section class="chapter" id="ff14"><div class="chapter-intro"><div><p class="eyebrow">콘텐츠 기획안</p><h2>파이널 판타지 XIV 『황금의 유산』</h2><p class="chapter-lead">플레이 경험에서 찾은 보완점을 신규 캐릭터와 연계 퀘스트로 풀었습니다.</p></div><figure class="chapter-image"><div data-image="#p2-ff14 figure img"></div><figcaption>FF14 툴욜랄 전경</figcaption></figure></div>    <section class="case-editorial-row" id="ff14-design">
+      <div class="case-editorial-copy">
+        <h3>분석을 콘텐츠 설계로</h3>
+        <ul class="case-keywords" aria-label="핵심 키워드"><li>유저 경험 분석</li><li>NPC 콘셉트</li><li>연계 퀘스트 3부작</li></ul>
+        <p>플레이 경험에서 보완할 지점을 찾고 기존 세계관을 검토했습니다. 분석을 바탕으로 <strong>신규 NPC 콘셉트</strong>와 <strong>연계 퀘스트 3부작</strong>을 기획했습니다.</p>
+      </div>
+      <figure class="v1-diagram"><div data-diagram="#p2-ff14 svg.art22" data-diagram-index="0"></div><figcaption>유저 경험 분석과 신규 콘텐츠 기획</figcaption></figure>
+    </section><div class="reflow-block" id="p2-ff14"><h3>기획서</h3><div class="who-resource" data-v1-block="#p2-ff14 .links"></div></div>
+</section>
 <section class="chapter secondary-chapter" id="archive"><div class="chapter-intro"><div><p class="eyebrow">창작 및 콘텐츠 운영</p><h2>캐릭터를 읽고, 서사를 쓰다</h2><p class="chapter-lead">캐릭터 분석에서 출발해 의뢰용 서사와 연재 콘텐츠를 제작했습니다.</p></div><figure class="chapter-image"><div data-image="#p2-tarot figure img"></div><figcaption>실제 창작 의뢰용 안내 웹사이트 · 자모타로</figcaption></figure></div><ul class="secondary-keywords"><li>자모타로 · 창작 의뢰</li><li>캐릭터 콘셉트 봇 · 연재</li><li>FF14 기반 취미 창작</li></ul><details class="secondary-details content-disclosure"><summary>창작 작업 자세히 보기</summary><div class="reflow-block"><h3>창작 작업</h3><div data-v1-block="#p2 .portfolio-category:has(#p2-tarot) .archive-grid"></div></div><div data-details="archive"></div></details></section>
 <section class="chapter secondary-chapter" id="about"><div class="chapter-intro"><div><p class="eyebrow">기획 관점</p><h2>왜 게임 기획자인가</h2><p class="chapter-lead">이야기를 전달하는 것을 넘어, 플레이어가 직접 경험하게 하는 일을 합니다.</p></div></div><p class="secondary-keywords">플레이어 경험 · 정보와 감정 · 세계관과 인물 · 구현과 협업</p><details class="secondary-details content-disclosure"><summary>기획 관점 자세히 보기</summary><div class="diagram-grid"><figure class="v1-diagram "><div data-diagram="#p6 svg.visual20" data-diagram-index="0"></div><figcaption>플레이어 경험</figcaption></figure><figure class="v1-diagram "><div data-diagram="#p7 svg.visual20" data-diagram-index="0"></div><figcaption>정보와 감정</figcaption></figure><figure class="v1-diagram "><div data-diagram="#p8 svg.visual20" data-diagram-index="0"></div><figcaption>세계관과 인물</figcaption></figure></div><div class="reflow-block"><h3>지원 동기</h3><div data-v1-block="#p5 .about-hero"></div></div><div data-details="about"></div></details></section>
 <section class="chapter secondary-chapter" id="experience"><div class="chapter-intro"><div><p class="eyebrow">실무 경험</p><h2>기획을 현실화하는 과정</h2><p class="chapter-lead">엔가든에서 소프트웨어 기획에 참여하며 요구사항을 정리하고 개발팀과 협업했습니다.</p></div></div><p class="secondary-keywords">실무 수행 방식 · 엔가든 프로젝트 7종</p><details class="secondary-details content-disclosure"><summary>엔가든 실무 자세히 보기</summary><div class="diagram-grid"><figure class="v1-diagram "><div data-diagram="#p9 svg.visual20" data-diagram-index="0"></div><figcaption>분석에서 협업·검수까지</figcaption></figure></div><div class="reflow-block"><h3>실무 방식과 게임 기획</h3><div data-v1-block="#p10 .work-pair13"></div></div><div class="reflow-block"><h3>엔가든 프로젝트</h3><div data-v1-block="#p10 .career18-grid"></div></div><div data-details="experience"></div></details></section>

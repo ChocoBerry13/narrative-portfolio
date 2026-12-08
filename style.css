@@ -151,16 +151,11 @@ footer { padding-bottom: 2rem; }
 .hero-byline { margin-top: .9rem; }
 #site-nav { gap: .35rem 1rem; }
 #site-nav a { display: flex; align-items: center; min-height: 44px; }
-.case-study-flow { margin-top: 2rem; }
-.case-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; border-top: 1px solid var(--border); padding-block: 1.4rem; }
-.case-row h3 { margin-bottom: .5rem; font-size: clamp(1.1rem, 2vw, 1.45rem); }
-.case-visual { padding: 1rem; border-left: 2px solid var(--accent); background: white; color: var(--accent); font-weight: 650; }
 @media (max-width: 950px) {
   .header-inner { flex-wrap: wrap; gap: 0; }
   #site-nav { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .75rem; max-height: 60vh; overflow: auto; padding: .3rem .2rem .55rem; }
 }
 @media (max-width: 700px) {
-  .case-row { grid-template-columns: 1fr; gap: .75rem; }
   .card { min-height: 9.5rem; }
 }
 
@@ -215,19 +210,6 @@ html { scroll-padding-top: 7rem; }
 .secondary-keywords { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin-top: .75rem; color: var(--body); }
 ul.secondary-keywords { padding-left: 1.2rem; }
 .secondary-details { margin-top: .8rem; }
-.who-disclosure { margin-top: 1.5rem; border-block: 1px solid var(--border); }
-.who-disclosure > summary { color: var(--accent); padding-inline: .65rem; }
-.who-detail { padding: clamp(.8rem, 3vw, 2rem); background: #fff; }
-#who .case-row, .who-step { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
-.who-step { display: grid; padding-block: 1.25rem; }
-#who .case-row > :is(figure, .case-visual), .who-step > :is(figure, .who-evidence) { width: min(100%, 34rem); }
-.who-step + .who-step, .who-support { border-top: 1px solid var(--border); }
-.who-step h3, .who-support h3 { margin-bottom: .55rem; font-size: clamp(1.2rem, 2.5vw, 1.65rem); }
-.who-step strong { color: var(--accent); }
-.who-step p { max-width: 62ch; }
-.who-evidence .d19grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
-.who-evidence .d19grid > * { padding: .55rem; border-top: 2px solid var(--accent); background: var(--paper); }
-.who-evidence .d19grid b, .who-evidence .d19grid strong, .who-evidence .d19grid span { display: block; }
 .who-support { padding-block: 1.25rem; }
 .who-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.2rem; }
 .who-facts > :last-child { grid-column: 1 / -1; }
@@ -253,4 +235,40 @@ ul.secondary-keywords { padding-left: 1.2rem; }
 .who-gallery figcaption { margin-top: .35rem; color: var(--body); font-size: .875rem; }
 @media (max-width: 700px) {
   .who-facts { grid-template-columns: minmax(0, 1fr); }
+}
+.case-section-nav { gap: .3rem 1.15rem; border-block: 1px solid var(--border); margin-top: 2rem; }
+.case-section-nav a { color: var(--accent); min-height: 44px; padding-block: .55rem; text-decoration: underline; }
+.case-editorial-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(1rem, 4vw, 3.25rem);
+  padding-block: 1.45rem;
+  border-bottom: 1px solid var(--border);
+}
+.case-editorial-row h3 { font-size: clamp(1.2rem, 2vw, 1.65rem); }
+.case-editorial-copy p { max-width: 57ch; }
+.case-editorial-copy strong { color: var(--accent); }
+.case-keywords {
+  display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0 .75rem; padding: 0; list-style: none;
+}
+.case-keywords li {
+  color: var(--accent); background: #f6ebe5; border: 1px solid #ead8ce;
+  padding: .1rem .55rem; border-radius: .8rem; font-size: .82rem;
+}
+.case-project-notes {
+  display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  gap: 1rem; padding-block: 1.25rem;
+}
+.case-project-notes h4 { margin: 0 0 .35rem; }
+.case-more > :not(summary) { padding: .7rem 0 1rem; }
+.case-gallery .detail-gallery { margin-top: 0; }
+.case-editorial-row .v1-diagram > div { border-radius: .5rem; }
+.secondary-details .content-disclosure { margin-top: .45rem; }
+.secondary-details .content-body { max-width: 72ch; }
+.secondary-details .content-body p { margin-block: .55rem; }
+@media (max-width: 850px) {
+  .case-editorial-row, .case-project-notes { grid-template-columns: minmax(0, 1fr); }
+  .case-editorial-row .v1-diagram { width: min(100%, 34rem); }
+  .case-section-nav { justify-content: flex-start; }
 }
