@@ -44,6 +44,7 @@ const showcases = [...document.querySelectorAll('[data-showcase]')].map(root => 
   let origin;
 
   function display(index, focus = false) {
+    const previous = current;
     current = index;
     overview.hidden = index >= 0;
     caseView.hidden = index < 0;
@@ -61,6 +62,10 @@ const showcases = [...document.querySelectorAll('[data-showcase]')].map(root => 
         heading.tabIndex = -1;
         heading.focus({ preventScroll: true });
       }
+    }
+    if (previous !== index) {
+      panels[previous]?.dispatchEvent(new CustomEvent('casevisibility', { detail: false }));
+      panels[index]?.dispatchEvent(new CustomEvent('casevisibility', { detail: true }));
     }
     if (focus) root.dispatchEvent(new CustomEvent('showcasechange', { bubbles: true, detail: chapter }));
   }
@@ -91,6 +96,10 @@ const showcases = [...document.querySelectorAll('[data-showcase]')].map(root => 
     origin = card;
     select(index);
   }));
+  root.addEventListener('click', event => {
+    const button = event.target.closest('[data-open-case]');
+    if (button) select(Number(button.dataset.openCase));
+  });
   controls.querySelector('[data-close-case]').addEventListener('click', close);
   buttons.forEach(button => button.addEventListener('click', () => select(current + Number(button.dataset.caseStep))));
   root.addEventListener('keydown', event => {

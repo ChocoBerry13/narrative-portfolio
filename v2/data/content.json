@@ -1,0 +1,640 @@
+{
+  "version": "2.4",
+  "status": "design_and_content_handoff_not_production",
+  "sources": {
+    "who_plan": "https://docs.google.com/document/d/1-kzvR_omgm5GCJxFMBwcft2yDIRTMEmqpK4nNgogUEU/edit",
+    "who_script": "https://docs.google.com/document/d/10rZWa7lOvdQJQV65aVEJy5SqtRESWuubR7dsgEmpC0Q/edit",
+    "dawn": "https://docs.google.com/document/d/1UHT4qfhsSSMjFBESBNv1JqXqHbXVkFKoe1PuqWCROg8/edit",
+    "tarot": "https://drive.google.com/file/d/1RAU5LOcht34OCokLAEdVe02wDC5oJ1WK/view?usp=drivesdk",
+    "bot_plan": "https://docs.google.com/document/d/1VjAw0LqWOKKQdlsxctrZgmu-6fGXMmhz-o0mty9Bj2Y/edit",
+    "bot_script": "https://docs.google.com/spreadsheets/d/15R3PDLdFKXNN32jVcw8lNezep3k6JNUc/edit",
+    "creative": "https://drive.google.com/file/d/1JR3nAEbi5MJT0SI3LAmSNlM-K-s3wbSM/view?usp=drivesdk",
+    "creative_full": "https://docs.google.com/document/d/1POcogPw6HXQMvl9A6-v-yESeqyxPaaXYi8sKa3KN-s0/edit",
+    "folder": "https://drive.google.com/drive/folders/1vvwNNCMGxmgE4uxHE8j551u-XfbDnigC",
+    "baseline": "Portfolio_Latest_Full_Source(1).zip / dist/study/* (local backup; use latest Work instead if newer)",
+    "user": "사용자 지정 연출 및 대사, 2026-12-09 대화"
+  },
+  "global": {
+    "name": "조소연",
+    "role": "내러티브 기획자",
+    "headline": "세계를 탐사하는 즐거움에서 출발해, 플레이어가 머물고 싶은 세계를 만듭니다",
+    "chapters": [
+      "정체성",
+      "기획 관점",
+      "대표작",
+      "창작 경험",
+      "실무 경험",
+      "게임 경험",
+      "모아보기"
+    ],
+    "palette": {
+      "paper": "#FAF8F4",
+      "white": "#FFFFFF",
+      "ink": "#282623",
+      "accent": "#C86C58",
+      "muted": "#786D65"
+    },
+    "motion": {
+      "entry_ms": 440,
+      "local_ms": 280,
+      "message_stagger_ms": 190,
+      "max_sequence_ms": 1100,
+      "manual_replay": true,
+      "auto_advance": false,
+      "reduced_motion": "show all instantly"
+    }
+  },
+  "who": {
+    "title": "Who Am I",
+    "type": "팀 게임 제작 / 미스터리 비주얼 노벨",
+    "period": "2026.04.21–04.27 (7일)",
+    "team": "5인",
+    "role": "스크립터·서브 시나리오 라이터 → 메인 시나리오 라이터",
+    "summary": "낯선 호텔의 여섯 객실에서 단서를 모아 정체와 사건을 추론하는 미스터리 비주얼 노벨.",
+    "source": "who_plan",
+    "hero": "assets/who-am-i.jpg",
+    "steps": [
+      {
+        "label": "프로젝트 개요",
+        "headline": "기억을 잃은 주인공, 여섯 객실의 진실",
+        "body": "육하원칙을 테마로 단서를 발견하고 지배인의 반응을 통해 사건을 추론한다.",
+        "image": "assets/who-room.jpg"
+      },
+      {
+        "label": "팀과 역할",
+        "headline": "4월 23일 메인 라이터로 전환",
+        "body": "씬·선택지 구조, 메인 스토리 개연성, 동기와 감정선, 정보 배치, 전체 대본 집필. 기획 영역 AI 사용 금지, 구현에만 AI 활용.",
+        "image": "assets/who-script.jpg"
+      },
+      {
+        "label": "제작 과정",
+        "headline": "탐색 프로토타입에서 최종 대본까지",
+        "timeline": [
+          {
+            "date": "04.21",
+            "text": "PPT 탐색 흐름 프로토타입"
+          },
+          {
+            "date": "04.22",
+            "text": "플레이 흐름도·씬/분기 목차·양식"
+          },
+          {
+            "date": "04.23",
+            "text": "메인 라이터 전환 · 설정 보완 · VER.2"
+          },
+          {
+            "date": "04.24",
+            "text": "VER.3 최종 대본 · 오프닝~3단계·엔딩"
+          }
+        ]
+      },
+      {
+        "label": "핵심 설계",
+        "headline": "화자명만으로 플레이어의 인식 변화 전달",
+        "body": "지배인이 제시한 신분을 받아들이는 과정에 맞춰 화자명이 바뀐다.",
+        "dialogue": [
+          {
+            "speaker": "???",
+            "text": "방금까지 내가 뭘 하고 있었지?"
+          },
+          {
+            "speaker": "작가?",
+            "text": "호텔에, 제가 연락을.. 그랬었습니까?"
+          },
+          {
+            "speaker": "작가",
+            "text": "그랬던가? 이 수첩이 어째서인지 중요한 기분이 든다."
+          }
+        ],
+        "source_locator": "시나리오 기획서 02 연출 설계 예시 / 오프닝 화자명 변화",
+        "image": "assets/who-room.jpg"
+      },
+      {
+        "label": "결과와 근거",
+        "headline": "조사 → 의심 → 판단",
+        "body": "WHEN/WHERE → WHAT/HOW → WHY/WHO → 책임 추궁·공감·거듭된 판단 유보의 세 결말.",
+        "image": "assets/who-ending.jpg"
+      }
+    ],
+    "links": [
+      "who_plan",
+      "who_script"
+    ]
+  },
+  "cats": {
+    "title": "야옹이는 못말려!",
+    "type": "팀 게임 제작 / 비대칭 추격",
+    "period": "2026.09.22–12.03 (기존 V2 기록)",
+    "team": "3인",
+    "role": "팀장 및 메인 콘셉트 기획",
+    "summary": "고양이는 간식을 찾고 수위를 피하며, 수위는 순찰과 추격으로 이를 막는 멀티플레이 게임.",
+    "source": "baseline",
+    "hero": "assets/cats.jpg",
+    "steps": [
+      {
+        "label": "프로젝트 개요",
+        "headline": "같은 공간, 서로 다른 목표",
+        "body": "고양이와 수위가 서로 다른 정보를 바탕으로 추격과 회피를 반복한다.",
+        "image": "assets/cats.jpg"
+      },
+      {
+        "label": "팀과 역할",
+        "headline": "승패·역할·전리품·모드 기획",
+        "body": "팀장·메인 콘셉트, 튜토리얼·UI/UX, 개발 협업 및 기획 검수.",
+        "image": "assets/cats-classic.jpg"
+      },
+      {
+        "label": "제작 과정",
+        "headline": "개발 환경 변화에 따른 핵심 규칙 재설계",
+        "timeline": [
+          {
+            "date": "프로토타입",
+            "text": "핵심 플레이 구성"
+          },
+          {
+            "date": "M1·M2",
+            "text": "제작 및 규칙 재정리"
+          },
+          {
+            "date": "폴리싱",
+            "text": "기획 검수"
+          }
+        ],
+        "note": "개별 날짜와 정량 결과는 자료가 없으면 미표시"
+      },
+      {
+        "label": "핵심 설계",
+        "headline": "재채기 소리에서 시작되는 이동 판단",
+        "body": "조우하기 전에도 탐색·회피 경로를 선택할 수 있도록 수위의 재채기를 단서로 사용.",
+        "lanes": [
+          {
+            "actor": "고양이",
+            "steps": [
+              "탐색",
+              "전리품 획득",
+              "추격 회피",
+              "목표 달성"
+            ]
+          },
+          {
+            "actor": "수위",
+            "steps": [
+              "순찰",
+              "발견",
+              "추격",
+              "검거"
+            ]
+          }
+        ],
+        "image": "assets/cats-classic.jpg"
+      },
+      {
+        "label": "모드와 결과",
+        "headline": "추격과 경쟁의 비중을 달리하는 세 가지 모드",
+        "modes": [
+          {
+            "label": "클래식",
+            "desc": "추격과 전리품 경쟁",
+            "image": "assets/cats-classic.jpg"
+          },
+          {
+            "label": "숨바꼭질",
+            "desc": "수위와 고양이의 추격 중심",
+            "image": "assets/cats-catch.jpg"
+          },
+          {
+            "label": "아이템전",
+            "desc": "아이템을 이용한 경쟁",
+            "image": "assets/cats-ink.jpg"
+          }
+        ]
+      }
+    ],
+    "links": []
+  },
+  "dawn": {
+    "title": "황금의 유산",
+    "type": "개인 콘텐츠 기획안 · 비공식 팬 기획",
+    "headline": "유저 경험 분석에 기반한 경험 보완용 캐릭터 및 퀘스트 설계",
+    "summary": "본편을 다시 쓰기보다, 신규 NPC와 연계 퀘스트로 플레이어의 활약에 대한 현지 반응과 주민과의 관계 형성을 보완한다.",
+    "source": "dawn",
+    "background": "assets/tuliyollal.jpg",
+    "analysis": [
+      {
+        "issue": "느린 지역 탐색",
+        "scope": "본편 전체 변경 영역, 이번 보완안 범위 밖"
+      },
+      {
+        "issue": "플레이어의 주역성 약화",
+        "scope": "칼라의 재회·호칭 변화로 활약을 체감"
+      },
+      {
+        "issue": "투랄 주민·문화 몰입 부족",
+        "scope": "챠이챠의 왕궁 안내와 칼라의 주민 동행"
+      }
+    ],
+    "characters": [
+      {
+        "id": "chaicha",
+        "name": "챠이챠",
+        "role": "왕궁의 사정을 연결하는 시종장",
+        "function": "왕궁 운영과 다종족 사회의 맥락 전달",
+        "trait": "격식 있는 존댓말, 펠루펠루식 어순, 원칙과 예",
+        "image": "assets/derived/chaicha-masked.png",
+        "alternate": "assets/derived/chaicha-unmasked.png",
+        "lines": [
+          {
+            "text": "폐를 끼쳤군요, 되바라진 손녀가.",
+            "scene": "2화 · 플레이어 응대",
+            "source": "dawn 2.1.1 성격·말투·대사 예시 / 로컬 PDF p14"
+          }
+        ],
+        "image_credit": "원본 기획서의 GPT 생성 외형 예시를 크롭·투명화 (p13)"
+      },
+      {
+        "id": "kala",
+        "name": "칼라",
+        "role": "툴라이욜라 주민에서 플레이어의 친구로",
+        "function": "재회에 따른 인사·호칭의 변화로 공적과 관계 체감",
+        "trait": "쾌활하고 야무진 성격, 친근한 존댓말",
+        "image": "assets/derived/kala-unmasked.png",
+        "alternate": "assets/derived/kala-masked.png",
+        "lines": [
+          {
+            "text": "그치만 소문의 용병이라고요.",
+            "scene": "1화 · 첫 만남",
+            "source": "dawn 2.2.1"
+          },
+          {
+            "text": "세상에, ○○ 씨 아니에요?",
+            "scene": "2화 · 재회",
+            "source": "dawn 2.2.1"
+          },
+          {
+            "text": "당신과 저도 친구죠?",
+            "scene": "3화 · 감사 인사",
+            "source": "dawn 2.2.1"
+          }
+        ],
+        "image_credit": "원본 기획서의 GPT 생성 외형 예시를 크롭·투명화 (p17)"
+      }
+    ],
+    "quest_prompt": "퀘스트를 수락하시겠습니까?",
+    "choices": [
+      "기획 설명 보기",
+      "연계 퀘스트 보기",
+      "캐릭터 설계 보기"
+    ],
+    "quest": [
+      {
+        "n": "01",
+        "unlock": "「옹기의 시련」 완료",
+        "action": "칼라의 안경 찾기",
+        "relationship": "낯선 외지인 → 다시 만날 사람",
+        "greeting": "소문의 용병",
+        "reward": "새깃털 가면"
+      },
+      {
+        "n": "02",
+        "unlock": "「모든 길은 희망과 함께」 완료",
+        "action": "왕궁 방문 · 챠이챠로 안내 교대",
+        "relationship": "알려진 조력자 → 왕궁에서 환영받는 손님",
+        "greeting": "이름을 부르며 재회",
+        "reward": "연왕궁 오케스트리온 악보"
+      },
+      {
+        "n": "03",
+        "unlock": "「황금의 유산」 완료",
+        "action": "수복 현장 세 곳 동행",
+        "relationship": "왕궁 손님 → 주민이 기억하는 조력자·친구",
+        "greeting": "영웅님 / 친구",
+        "reward": null
+      }
+    ],
+    "links": [
+      "dawn"
+    ]
+  },
+  "tarot": {
+    "title": "타로를 활용한 캐릭터 분석과 서사 창작",
+    "type": "의뢰 기반 창작 경험 · 방법론",
+    "headline": "카드가 주는 단서를 인물의 욕망과 선택으로 연결하다",
+    "summary": "타로는 예언의 근거가 아니라 키워드와 관점을 제공하는 소재집. 창작자의 질문과 해석 판단이 인물과 서사를 구성한다.",
+    "source": "tarot",
+    "stats": [
+      {
+        "value": "2016–2026",
+        "label": "의뢰 기반 창작 활동"
+      },
+      {
+        "value": "4,000+",
+        "label": "X 누적 상담 건수"
+      },
+      {
+        "value": "58개",
+        "label": "크레페 총 작업"
+      },
+      {
+        "value": "31건",
+        "label": "크레페 후기 총수"
+      }
+    ],
+    "questions": [
+      {
+        "label": "중심 코어",
+        "question": "서로 다른 상황에서도 지키게 할 원칙은?"
+      },
+      {
+        "label": "자기 판단",
+        "question": "스스로 어떤 사람이라고 믿는가?"
+      },
+      {
+        "label": "타인 판단",
+        "question": "타인의 눈에 어떤 사람으로 보이는가?"
+      },
+      {
+        "label": "과거 핵심 사건",
+        "question": "이 가치관을 만든 결정적 사건은?"
+      },
+      {
+        "label": "사건의 영향",
+        "question": "사건의 흔적을 어떤 습관과 반응에 남길 것인가?"
+      },
+      {
+        "label": "세상을 보는 가치관",
+        "question": "무엇을 먼저 보고 판단하게 할 것인가?"
+      },
+      {
+        "label": "세상에 대한 욕망",
+        "question": "무엇을 얻거나 바꾸려 행동하는가?"
+      }
+    ],
+    "cards": [
+      {
+        "title": "완드 5",
+        "position": "중심 코어",
+        "keyword": "경쟁 · 충돌 · 긴장",
+        "result": "강한 주장과 호승심, 실력으로 경쟁하는 성격",
+        "image": "assets/source-extract/tarot-wands5.png"
+      },
+      {
+        "title": "컵 5",
+        "position": "과거 핵심 사건",
+        "keyword": "상실 · 후회 · 애도",
+        "result": "정신적 지주였던 기술자를 잃은 경험",
+        "image": "assets/source-extract/tarot-cups5.png"
+      },
+      {
+        "title": "마법사 I",
+        "position": "사건의 영향",
+        "keyword": "의지 · 기술 · 자원 활용",
+        "result": "남겨진 아이들을 이끌어 기술자 집단의 수장으로 성장",
+        "image": "assets/source-extract/tarot-magician.png"
+      }
+    ],
+    "example_label": "원문 2.3의 가상 리딩 예시 (실제 의뢰 결과가 아님)",
+    "flow": [
+      "질문 설정",
+      "카드 선택",
+      "키워드 적용",
+      "해석 확장"
+    ],
+    "links": [
+      "tarot"
+    ]
+  },
+  "bot": {
+    "title": "콘텐츠 기반 캐릭터 콘셉트 봇",
+    "type": "트위터 기반 연재 · 캐릭터 라이팅 · 군상극",
+    "headline": "같은 세계를 서로 다른 목소리로 살아가는 인물들",
+    "summary": "영화 메이즈 러너의 미로와 연구 조직을 활용해, 그리버와 연구원 계정으로 독백·대화·시스템 공지를 연재한 콘텐츠. 실제 생성형 AI 서비스가 아니라 사람이 집필·운영한 캐릭터 콘텐츠.",
+    "source": "bot_plan",
+    "background": "assets/maze-runner.jpg",
+    "keywords": [
+      "AI 챗봇과 유사한 캐릭터 대화 감각",
+      "대사형 라이트 노벨",
+      "SNS 연재형 군상극"
+    ],
+    "scene_label": "연출용 재구성 · 각 원문 발췌와 사용자 지정 문구를 이어 붙인 데모 (실제 연속 게시물 아님)",
+    "avatars": {
+      "griever": "assets/derived/avatar-griever.png",
+      "researcher": "assets/derived/avatar-wckd.png",
+      "jane": "assets/derived/avatar-wckd.png"
+    },
+    "scenes": [
+      {
+        "id": "griever",
+        "title": "미로의 그리버 → 연구원의 관측",
+        "messages": [
+          {
+            "id": "g1",
+            "speaker": "그리버",
+            "kind": "dialogue",
+            "text": "Grrrrrr.....",
+            "origin": "source_exact",
+            "source": "bot_script / 그리버 - 계정 통합 기록 / 2014-10-09 09:51:00 / 트윗 ID 520013524022472706",
+            "avatar_key": "griever"
+          },
+          {
+            "id": "g2",
+            "speaker": "그리버",
+            "kind": "action",
+            "text": "그르륵… (벽에 기대앉는다) <returning the data… 23%>",
+            "origin": "source_exact",
+            "source": "bot_script / 그리버 - 제인 킴 / 2014.12.24 게시글 원문 색인 5 (실제 게시 시점이 다른 발췌)",
+            "avatar_key": "griever"
+          },
+          {
+            "id": "g3",
+            "speaker": "시스템",
+            "kind": "system",
+            "text": "…《REBOOTING》",
+            "origin": "source_exact",
+            "source": "bot_script / 그리버 - 계정 통합 기록 / 2014-10-12 23:32:12 / 트윗 ID 521307351714770946",
+            "avatar_key": null
+          },
+          {
+            "id": "g4",
+            "speaker": "연구원",
+            "kind": "dialogue",
+            "text": "지금 담당 직원 누구죠?",
+            "origin": "user_direct",
+            "source": "user / 제인 킴 존재를 암시하는 연출 지시; 실제 화자 지정 대기",
+            "avatar_key": "researcher"
+          }
+        ]
+      },
+      {
+        "id": "ensemble",
+        "title": "연구소의 익명 군상극",
+        "messages": [
+          {
+            "id": "r1",
+            "speaker": "익명 연구원",
+            "kind": "tweet",
+            "text": "w.c.k.d. is good",
+            "origin": "user_direct",
+            "source": "user",
+            "avatar_key": "researcher"
+          },
+          {
+            "id": "r2",
+            "speaker": "익명 연구원",
+            "kind": "dialogue",
+            "text": "저 소리 진짜 지긋지긋해 죽겠어",
+            "origin": "user_direct",
+            "source": "user",
+            "avatar_key": "researcher"
+          },
+          {
+            "id": "r3",
+            "speaker": "익명 연구원",
+            "kind": "dialogue",
+            "text": "신께서 우릴 용서하실까요? 적어도 이 희생이 의미없게 끝나선 안돼..",
+            "origin": "user_direct",
+            "source": "user",
+            "avatar_key": "researcher"
+          }
+        ]
+      }
+    ],
+    "cast": [
+      {
+        "name": "제인 킴",
+        "role": "그리버 담당 연구원",
+        "stance": "실험체를 향한 연민, 관찰의 선을 넘어 개입"
+      },
+      {
+        "name": "어니스트 맥밀런",
+        "role": "연구원",
+        "stance": "희생 정당화에 반발"
+      },
+      {
+        "name": "노바 댄시",
+        "role": "연구원",
+        "stance": "현실적 타협과 동료 돌봄"
+      },
+      {
+        "name": "발레리",
+        "role": "연구원",
+        "stance": "희생의 기준을 자신에게도 적용"
+      },
+      {
+        "name": "대니",
+        "role": "연구원",
+        "stance": "자기 자리에서 아이들을 보호"
+      }
+    ],
+    "timeline_ui": {
+      "metrics": "아이콘만 표시하거나 검증된 실제 수치만 입력",
+      "is_reconstruction": true,
+      "background_posts": [
+        "g1",
+        "g2",
+        "g3",
+        "r1",
+        "r2",
+        "r3"
+      ]
+    },
+    "links": [
+      "bot_plan",
+      "bot_script"
+    ],
+    "avatar_policy": "모든 연구원 및 제인 킴은 동일 W.C.K.D. 인장. 익명성을 유지하고 개인 인장 금지. 시스템 메시지는 인장 없음."
+  },
+  "creative": {
+    "title": "창작 캐릭터 및 스토리",
+    "type": "세계관 기반 취미 창작",
+    "headline": "특정 세계관과 스토리를 재료로 한 캐릭터·서사 창작",
+    "summary": "원작 인물의 행동 원리를 유지하면서 창작 캐릭터들의 선택으로 사건과 관계를 확장한 경험.",
+    "source": "creative",
+    "logo": "assets/ff14-original-work.jpg",
+    "group_image": "assets/source-extract/creative-group.png",
+    "characters": [
+      {
+        "name": "라다",
+        "tag": "자체 창작 캐릭터",
+        "role": "가문·성장 환경·에테르 능력에서 욕망과 행동 설계",
+        "image": "assets/derived/rada-portrait.png"
+      },
+      {
+        "name": "아라트",
+        "tag": "공동 창작 캐릭터",
+        "role": "공동 창작자의 아이디어를 질문·제안으로 확장",
+        "image": "assets/derived/arat-portrait.png"
+      },
+      {
+        "name": "파파리모",
+        "tag": "원작 캐릭터",
+        "role": "원작 책임감과 판단 기준을 분석해 새로운 장면에서도 개연성 유지",
+        "image": "assets/derived/papalymo-portrait.png"
+      }
+    ],
+    "cases": [
+      {
+        "title": "바일사르 장성의 봉인",
+        "body": "라다의 가문과 마법 설정을 봉인의 조건으로 회수하고, 두 인물의 후유증을 돌봄과 관계 변화로 연결한다."
+      },
+      {
+        "title": "기억이 뒤집히는 두 장면",
+        "body": "신생 재회와 봉인 후 요양에서 기억하는 사람과 기억하지 못하는 사람을 뒤바꾸어 선택의 차이를 드러낸다."
+      }
+    ],
+    "relationship": "assets/story-relationships.png?v=2974ca4696",
+    "events": "assets/story-events.png?v=191245d692",
+    "image_credit": "외부 의뢰 일러스트 (원본 요점 정리 문서 p4, p6). 실제 창작 기여는 문서 기준; 그림을 직접 그렸다고 표기하지 않음.",
+    "links": [
+      "creative",
+      "creative_full"
+    ]
+  },
+  "professional": {
+    "title": "엔가든 실무와 개발 협업",
+    "period": "2023.04–2025.12 · 2년 9개월",
+    "headline": "사용자 업무의 구조를 구현 가능한 명세로",
+    "source": "baseline",
+    "projects": [
+      "간호사 심리 안정 및 일정 관리 앱",
+      "뇌파기기 정보 기록용 유저 앱",
+      "치매 환자 일상 회복용 게임",
+      "배터리 교체 관리 시스템",
+      "선교 시스템 관리 및 이용자 다이어리 앱",
+      "환자 검진용 문제은행 프로그램",
+      "급식 물류 시스템 역기획"
+    ],
+    "case": {
+      "problem": "학교 공급가와 업체 간 유통가가 서로 다른 사이트에서 관리됨",
+      "evidence": "사용 가이드·교육 자료·실사용 영상·실무자 인터뷰 대조",
+      "decision": "가격 연동을 위한 업체별 코드 통일 제안",
+      "result": "실제 개발에 반영 (기존 V2 기록 기준, 정량 성과 없음)"
+    }
+  },
+  "experience": {
+    "title": "게임 경험과 운영",
+    "source": "baseline",
+    "headline": "플레이 경험을 기획 판단으로 전환",
+    "items": [
+      {
+        "label": "게임 분석",
+        "proof": "40종 기록 · 공간, 선택, 시스템, 비언어적 연출",
+        "image": "assets/game-hades.jpg"
+      },
+      {
+        "label": "MMORPG",
+        "proof": "FF14 802일 16시간 22분 / 약 19,264시간 (V1 2026.12 기록)",
+        "image": "assets/game-ff14.jpg"
+      },
+      {
+        "label": "48인 레이드 운영",
+        "proof": "8명씩 6파티, 전체 일정·역할 조율 및 시트 검수",
+        "image": "assets/raid-original.jpg"
+      },
+      {
+        "label": "TRPG",
+        "proof": "역할과 상호작용 경험 · 실제 기록 기준 심화",
+        "image": "assets/trpg.png"
+      }
+    ]
+  }
+}

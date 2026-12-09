@@ -1,0 +1,34 @@
+{
+  "griever_avatar": {
+    "path": "assets/derived/avatar-griever.png",
+    "status": "user_supplied",
+    "requirement": "사용자 제공 그리버 이미지 사용; 원본 보존",
+    "public_rights": "unverified"
+  },
+  "researcher_avatar": {
+    "path": "assets/derived/avatar-wckd.png",
+    "status": "user_supplied",
+    "requirement": "연구원/제인 공통 W.C.K.D. 인장 유지",
+    "public_rights": "unverified"
+  },
+  "jane_avatar": {
+    "path": "assets/derived/avatar-wckd.png",
+    "status": "user_supplied",
+    "requirement": "연구원/제인 공통 W.C.K.D. 인장 유지",
+    "public_rights": "unverified"
+  },
+  "lab_background": {
+    "path": null,
+    "status": "optional_missing",
+    "fallback": "assets/maze-runner.jpg"
+  },
+  "creative_fullbody": {
+    "path": null,
+    "status": "partial",
+    "fallback": "assets/source-extract/creative-group.png 및 3종 투명 상반신 삽화"
+  },
+  "engagement_metrics": {
+    "status": "missing",
+    "fallback": "UI 아이콘만, 숫자 생성 금지"
+  }
+}
