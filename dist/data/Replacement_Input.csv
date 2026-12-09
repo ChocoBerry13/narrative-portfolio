@@ -1,0 +1,17 @@
+﻿stable_id,항목,화자·대상,현재값,수정할 값,출처,상태,메모
+dawn.chaicha.lines.0,황금의 유산,챠이챠,"폐를 끼쳤군요, 되바라진 손녀가.",,dawn 2.1.1 성격·말투·대사 예시 / 로컬 PDF p14,source_exact,대사 교체
+dawn.kala.lines.0,황금의 유산,칼라,그치만 소문의 용병이라고요.,,dawn 2.2.1,source_exact,대사 교체
+dawn.kala.lines.1,황금의 유산,칼라,"세상에, ○○ 씨 아니에요?",,dawn 2.2.1,source_exact,대사 교체
+dawn.kala.lines.2,황금의 유산,칼라,당신과 저도 친구죠?,,dawn 2.2.1,source_exact,대사 교체
+bot.griever.g1,콘셉트 봇,그리버,Grrrrrr.....,,bot_script / 그리버 - 계정 통합 기록 / 2014-10-09 09:51:00 / 트윗 ID 520013524022472706,source_exact,공통 인장 유지; 대사/지문 교체 가능; 현재 인장: assets/derived/avatar-griever.png
+bot.griever.g2,콘셉트 봇,그리버,그르륵… (벽에 기대앉는다) <returning the data… 23%>,,bot_script / 그리버 - 제인 킴 / 2014.12.24 게시글 원문 색인 5 (실제 게시 시점이 다른 발췌),source_exact,공통 인장 유지; 대사/지문 교체 가능; 현재 인장: assets/derived/avatar-griever.png
+bot.griever.g3,콘셉트 봇,시스템,…《REBOOTING》,,bot_script / 그리버 - 계정 통합 기록 / 2014-10-12 23:32:12 / 트윗 ID 521307351714770946,source_exact,공통 인장 유지; 대사/지문 교체 가능; 현재 인장: 없음
+bot.griever.g4,콘셉트 봇,연구원,지금 담당 직원 누구죠?,,user / 제인 킴 존재를 암시하는 연출 지시; 실제 화자 지정 대기,user_direct,공통 인장 유지; 대사/지문 교체 가능; 현재 인장: assets/derived/avatar-wckd.png
+bot.ensemble.r1,콘셉트 봇,익명 연구원,w.c.k.d. is good,,user,user_direct,공통 인장 유지; 대사/지문 교체 가능; 현재 인장: assets/derived/avatar-wckd.png
+bot.ensemble.r2,콘셉트 봇,익명 연구원,저 소리 진짜 지긋지긋해 죽겠어,,user,user_direct,공통 인장 유지; 대사/지문 교체 가능; 현재 인장: assets/derived/avatar-wckd.png
+bot.ensemble.r3,콘셉트 봇,익명 연구원,신께서 우릴 용서하실까요? 적어도 이 희생이 의미없게 끝나선 안돼..,,user,user_direct,공통 인장 유지; 대사/지문 교체 가능; 현재 인장: assets/derived/avatar-wckd.png
+image.chaicha,캐릭터 이미지,챠이챠,assets/derived/chaicha-masked.png,,원본 기획서의 GPT 생성 외형 예시를 크롭·투명화 (p13),provisional_crop,교체 이미지 파일명
+image.kala,캐릭터 이미지,칼라,assets/derived/kala-unmasked.png,,원본 기획서의 GPT 생성 외형 예시를 크롭·투명화 (p17),provisional_crop,교체 이미지 파일명
+image.라다,캐릭터 이미지,라다,assets/derived/rada-portrait.png,,creative PDF p6 외부 의뢰,provisional_crop,교체 이미지 파일명
+image.아라트,캐릭터 이미지,아라트,assets/derived/arat-portrait.png,,creative PDF p6 외부 의뢰,provisional_crop,교체 이미지 파일명
+image.파파리모,캐릭터 이미지,파파리모,assets/derived/papalymo-portrait.png,,creative PDF p6 외부 의뢰,provisional_crop,교체 이미지 파일명
