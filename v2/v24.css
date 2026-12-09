@@ -135,3 +135,26 @@
 .v24-questions { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(10rem,100%),1fr)); }
 .v24-questions button { text-align:left; }
 .v24-questions small { display:block; line-height:1.32; }
+
+/* The supplied PNGs already contain their sticker edge. */
+.v24-standing img, .v24-gallery .v24-cast img, .v24-card-face img {
+  background: transparent;
+  filter: none;
+  object-fit: contain;
+}
+.v24-character-info { display: grid; }
+.v24-character-info > [data-character-summary] { grid-area: 1 / 1; }
+.v24-character-info > [aria-hidden="true"] { visibility: hidden; }
+.v24-story-nav { margin-block: .4rem .7rem; }
+.v24-creative, .v24-common-item { scroll-margin-top: .75rem; }
+.v24-story-common { display: grid; gap: .75rem; margin-top: .9rem; }
+.v24-common-item > p { margin-bottom: .5rem; }
+.v24-common-item .v24-figure img { height: auto; max-height: 17rem; }
+.v24-diagram-detail { margin-top: .35rem; }
+.v24-diagram-scroll { overflow: auto; max-height: min(55vh, 32rem); padding: .35rem; background: #fff; }
+.v24-diagram-scroll img { width: max(100%, 740px); max-width: none; height: auto; }
+.v24-relationship-cards { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .4rem; }
+.v24-relationship-cards img { width: 100%; max-height: 11rem; object-fit: contain; }
+@media (max-width: 480px) {
+  .v24-relationship-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

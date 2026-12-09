@@ -1,0 +1,184 @@
+[
+  {
+    "old_path": "assets/derived/arat-portrait.png",
+    "new_path": "assets/derived/arat-portrait.png",
+    "size": [
+      901,
+      1216
+    ],
+    "alpha": true,
+    "outline_px": 4,
+    "source": "사용자 신규 첨부 일러스트 · 기획자가 직접 그린 캐릭터 콘셉트 및 분위기 참고 이미지",
+    "sha256": "ad3a7695ecde9a8c1bd674bf4cfa508310acd648f80a1f025fcb807588924f64",
+    "previous_path": "assets/derived/arat-portrait.png"
+  },
+  {
+    "old_path": "assets/derived/chaicha-masked.png",
+    "new_path": "assets/derived/chaicha-masked.png",
+    "size": [
+      482,
+      974
+    ],
+    "alpha": true,
+    "outline_px": 4,
+    "source": "이전 V2.4 팝업북 가공 자산",
+    "sha256": "c04dbbbe41a4274718488e27a1d45dc17c5306a8ec3649699a55d9aa3080d694",
+    "previous_path": "assets/derived/chaicha-masked.png"
+  },
+  {
+    "old_path": "assets/derived/chaicha-unmasked.png",
+    "new_path": "assets/derived/chaicha-unmasked.png",
+    "size": [
+      411,
+      944
+    ],
+    "alpha": true,
+    "outline_px": 4,
+    "source": "이전 V2.4 팝업북 가공 자산",
+    "sha256": "ec1eb5774e0f0856b12112ba61d80886fbd69c5089beee297f14a262d5bc6343",
+    "previous_path": "assets/derived/chaicha-unmasked.png"
+  },
+  {
+    "old_path": "assets/derived/kala-masked.png",
+    "new_path": "assets/derived/kala-masked.png",
+    "size": [
+      441,
+      816
+    ],
+    "alpha": true,
+    "outline_px": 4,
+    "source": "이전 V2.4 팝업북 가공 자산",
+    "sha256": "7d1793c1a08ec8511d9230beb037ef999e0e324685751dc0be0f345384eb1257",
+    "previous_path": "assets/derived/kala-masked.png"
+  },
+  {
+    "old_path": "assets/derived/kala-unmasked.png",
+    "new_path": "assets/derived/kala-unmasked.png",
+    "size": [
+      446,
+      766
+    ],
+    "alpha": true,
+    "outline_px": 4,
+    "source": "이전 V2.4 팝업북 가공 자산",
+    "sha256": "fc6e57d7d09653e3bf17508269a3f3ef77aae7bfde1d0be9102b709b4885fcda",
+    "previous_path": "assets/derived/kala-unmasked.png"
+  },
+  {
+    "old_path": "assets/derived/papalymo-portrait.png",
+    "new_path": "assets/derived/papalymo-portrait.png",
+    "size": [
+      806,
+      1216
+    ],
+    "alpha": true,
+    "outline_px": 4,
+    "source": "사용자 신규 첨부 일러스트 · 기획자가 직접 그린 캐릭터 콘셉트 및 분위기 참고 이미지",
+    "sha256": "775bd430f8b2f0a958766e80c52c953c8ffa1a58d1b462be4472a197ec14ff47",
+    "previous_path": "assets/derived/papalymo-portrait.png"
+  },
+  {
+    "old_path": "assets/derived/rada-portrait.png",
+    "new_path": "assets/derived/rada-portrait.png",
+    "size": [
+      1184,
+      1216
+    ],
+    "alpha": true,
+    "outline_px": 4,
+    "source": "사용자 신규 첨부 일러스트 · 기획자가 직접 그린 캐릭터 콘셉트 및 분위기 참고 이미지",
+    "sha256": "a44d06f12635a6d59b4ca3e8e1c16721acc5a607f98bcef4db762d9d843eadeb",
+    "previous_path": "assets/derived/rada-portrait.png"
+  },
+  {
+    "old_path": "assets/source-extract/tarot-cups5.png",
+    "new_path": "assets/derived/tarot-cups5.png",
+    "size": [
+      275,
+      470
+    ],
+    "alpha": true,
+    "outline_px": 0,
+    "source": "이전 V2.4 팝업북 가공 자산",
+    "sha256": "33040fa6ab2e30653043b3b3a020becc5e0fc430d9e4c7353efcb6d3278df6a9",
+    "previous_path": "assets/source-extract/tarot-cups5.png"
+  },
+  {
+    "old_path": "assets/source-extract/tarot-magician.png",
+    "new_path": "assets/derived/tarot-magician.png",
+    "size": [
+      275,
+      470
+    ],
+    "alpha": true,
+    "outline_px": 0,
+    "source": "이전 V2.4 팝업북 가공 자산",
+    "sha256": "a8dcc9b9b2661ad733982bf15d788d986c2e1326c24bb167c17c46095f1231d3",
+    "previous_path": "assets/source-extract/tarot-magician.png"
+  },
+  {
+    "old_path": "assets/source-extract/tarot-relationship-1.png",
+    "new_path": "assets/derived/tarot-relationship-1.png",
+    "size": [
+      240,
+      410
+    ],
+    "alpha": true,
+    "outline_px": 0,
+    "source": "이전 V2.4 팝업북 가공 자산",
+    "sha256": "0b0bb27a9e2f7c4d8c158cdfbf1c2b0ff86b40317d12a97fc2583aa95884ac38",
+    "previous_path": "assets/source-extract/tarot-relationship-1.png"
+  },
+  {
+    "old_path": "assets/source-extract/tarot-relationship-2.png",
+    "new_path": "assets/derived/tarot-relationship-2.png",
+    "size": [
+      240,
+      410
+    ],
+    "alpha": true,
+    "outline_px": 0,
+    "source": "이전 V2.4 팝업북 가공 자산",
+    "sha256": "5bc7ecf5b21391b064c6867ed14b407c64086fc458c5fa7181206bd3ab96ce0c",
+    "previous_path": "assets/source-extract/tarot-relationship-2.png"
+  },
+  {
+    "old_path": "assets/source-extract/tarot-relationship-3.png",
+    "new_path": "assets/derived/tarot-relationship-3.png",
+    "size": [
+      240,
+      410
+    ],
+    "alpha": true,
+    "outline_px": 0,
+    "source": "이전 V2.4 팝업북 가공 자산",
+    "sha256": "e543b03aeffcbb7f0bbd1eeb1c7a0aa3c1b664bec0e9dbfc3a4626b5c734c4c6",
+    "previous_path": "assets/source-extract/tarot-relationship-3.png"
+  },
+  {
+    "old_path": "assets/source-extract/tarot-relationship-4.png",
+    "new_path": "assets/derived/tarot-relationship-4.png",
+    "size": [
+      240,
+      410
+    ],
+    "alpha": true,
+    "outline_px": 0,
+    "source": "이전 V2.4 팝업북 가공 자산",
+    "sha256": "67ec9dd64c37fe403b4d9584a0de0b91e62c91f73eb4c2821566d16f02694aa4",
+    "previous_path": "assets/source-extract/tarot-relationship-4.png"
+  },
+  {
+    "old_path": "assets/source-extract/tarot-wands5.png",
+    "new_path": "assets/derived/tarot-wands5.png",
+    "size": [
+      275,
+      470
+    ],
+    "alpha": true,
+    "outline_px": 0,
+    "source": "이전 V2.4 팝업북 가공 자산",
+    "sha256": "4db426f4350f4ab318cc9894d23f7b1c749debf2d7ece0ff6449fafea10fa1a2",
+    "previous_path": "assets/source-extract/tarot-wands5.png"
+  }
+]

@@ -375,21 +375,21 @@
         "position": "중심 코어",
         "keyword": "경쟁 · 충돌 · 긴장",
         "result": "강한 주장과 호승심, 실력으로 경쟁하는 성격",
-        "image": "assets/source-extract/tarot-wands5.png"
+        "image": "assets/derived/tarot-wands5.png"
       },
       {
         "title": "컵 5",
         "position": "과거 핵심 사건",
         "keyword": "상실 · 후회 · 애도",
         "result": "정신적 지주였던 기술자를 잃은 경험",
-        "image": "assets/source-extract/tarot-cups5.png"
+        "image": "assets/derived/tarot-cups5.png"
       },
       {
         "title": "마법사 I",
         "position": "사건의 영향",
         "keyword": "의지 · 기술 · 자원 활용",
         "result": "남겨진 아이들을 이끌어 기술자 집단의 수장으로 성장",
-        "image": "assets/source-extract/tarot-magician.png"
+        "image": "assets/derived/tarot-magician.png"
       }
     ],
     "example_label": "원문 2.3의 가상 리딩 예시 (실제 의뢰 결과가 아님)",
@@ -401,6 +401,12 @@
     ],
     "links": [
       "tarot"
+    ],
+    "relationship_cards": [
+      "assets/derived/tarot-relationship-1.png",
+      "assets/derived/tarot-relationship-2.png",
+      "assets/derived/tarot-relationship-3.png",
+      "assets/derived/tarot-relationship-4.png"
     ]
   },
   "bot": {
@@ -583,11 +589,14 @@
     ],
     "relationship": "assets/story-relationships.png?v=2974ca4696",
     "events": "assets/story-events.png?v=191245d692",
-    "image_credit": "외부 의뢰 일러스트 (원본 요점 정리 문서 p4, p6). 실제 창작 기여는 문서 기준; 그림을 직접 그렸다고 표기하지 않음.",
+    "image_credit": "기획자가 직접 그린 캐릭터 콘셉트 및 분위기 참고 이미지입니다.",
     "links": [
       "creative",
       "creative_full"
-    ]
+    ],
+    "group_credit": "외부 의뢰 일러스트 (원본 요점 정리 문서 p4, p6). 실제 창작 기여는 문서 기준; 그림을 직접 그렸다고 표기하지 않음.",
+    "relationship_summary": "라다, 아라트, 파파리모의 관계를 창작 원문에 정리한 도식입니다.",
+    "events_summary": "카르테노 실종부터 1세계 재결합과 결혼까지 이어지는 동료 루트의 여덟 사건입니다."
   },
   "professional": {
     "title": "엔가든 실무와 개발 협업",

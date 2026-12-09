@@ -1,7 +1,7 @@
 const chapters = [...document.querySelectorAll('main > .screen')];
 const headerBar = document.querySelector('.site-header');
 const chapterLinks = [...document.querySelectorAll('#site-nav a')];
-const pinnedMedia = matchMedia('(min-width: 901px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)');
+const pinnedMedia = matchMedia('(orientation: landscape) and (min-width: 901px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)');
 const stage = document.createElement('div');
 const runway = document.createElement('div');
 const dock = document.createElement('nav');
@@ -43,6 +43,14 @@ function updateNavigation(index) {
   for (const [i, link] of chapterLinks.entries()) {
     if (i === index) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
+  }
+  if (inPortraitBook()) {
+    const link = chapterLinks[index];
+    const navBounds = nav.getBoundingClientRect();
+    const linkBounds = link.getBoundingClientRect();
+    if (linkBounds.left < navBounds.left || linkBounds.right > navBounds.right) {
+      nav.scrollLeft += linkBounds.left - navBounds.left - (nav.clientWidth - linkBounds.width) / 2;
+    }
   }
   stage.dataset.chapter = chapterIds[index];
   chapterPosition.textContent = twoDigits(index + 1) + ' / ' + twoDigits(chapters.length);
@@ -92,7 +100,7 @@ function animateChapter(chapter, direction, direct = false) {
 function renderFrame(allowMotion = false, requestedChapter = -1) {
   pending = false;
   if (!pinnedLayout) {
-    const readingLine = Math.max(110, innerHeight * .3);
+    const readingLine = Math.max(headerBar.offsetHeight + 32, innerHeight * .3);
     const index = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2
       ? chapters.length - 1
       : Math.max(0, chapters.findLastIndex(chapter => chapter.getBoundingClientRect().top <= readingLine));
@@ -210,7 +218,7 @@ function handleStageWheel(event) {
   if (!wheelAnimation) stepChapter(direction);
 }
 
-function moveTo(index, animate = false) {
+function moveTo(index, animate = false, route = '') {
   const chapter = chapters[index];
   if (!chapter) return;
   const direction = Math.sign(index - currentChapter) || 1;
@@ -222,7 +230,10 @@ function moveTo(index, animate = false) {
   if (pinnedLayout) {
     scrollToPosition(timeline[index].start);
   } else {
-    chapter.scrollIntoView({ behavior: 'instant' });
+    const scene = inPortraitBook() && route && document.getElementById(route);
+    (scene || chapter).scrollIntoView({
+      block: 'start', behavior: animate && inPortraitBook() && !reducedMotion.matches ? 'smooth' : 'instant'
+    });
   }
   renderFrame(false, index);
 
@@ -244,7 +255,7 @@ function configureStage() {
     return;
   }
   const requested = chapterIds.indexOf(chapterForHash(location.hash.slice(1)));
-  const retain = requested >= 0 ? requested : Math.max(0, currentChapter);
+  const retain = initially && requested >= 0 ? requested : Math.max(0, currentChapter);
   pinnedLayout = pinnedMedia.matches;
   history.scrollRestoration = pinnedLayout ? 'manual' : 'auto';
   currentChapter = -1;
@@ -277,7 +288,7 @@ function configureStage() {
     });
     runway.remove();
   }
-  moveTo(retain);
+  moveTo(retain, false, requested === retain ? location.hash.slice(1) : '');
 }
 
 document.addEventListener('click', event => {
@@ -311,7 +322,9 @@ function restoreChapter(id) {
   if (index < 0) return;
   lastHistoryRoute = id;
   showCaseRoute(id);
-  moveTo(index);
+  // Browsers restore the saved scroll position in the native flow. For deep
+  // links use the corresponding scene, which is now expanded.
+  moveTo(index, false, id);
 }
 window.addEventListener('popstate', event => restoreChapter(location.hash.slice(1) || event.state?.portfolioChapter || 'identity'));
 window.addEventListener('hashchange', event => {
@@ -345,7 +358,8 @@ window.addEventListener('keydown', event => {
   }
 });
 document.addEventListener('showcasechange', event => {
-  const index = chapterIds.indexOf(event.detail);
+  const { chapter, target } = event.detail;
+  const index = chapterIds.indexOf(chapter);
   if (index < 0) return;
   manualNavigation = true;
   userScrolling = false;
@@ -354,12 +368,41 @@ document.addEventListener('showcasechange', event => {
     scrollToPosition(timeline[index].start);
     renderFrame(false, index);
   } else {
-    chapters[index].scrollIntoView({ block: 'start', behavior: 'instant' });
+    (inPortraitBook() ? target : chapters[index]).scrollIntoView({
+      block: 'start', behavior: inPortraitBook() && !reducedMotion.matches ? 'smooth' : 'instant'
+    });
   }
 });
+chapters.slice(0, -1).forEach((chapter, index) => {
+  const next = document.createElement('a');
+  next.className = 'portrait-next';
+  next.href = '#' + chapterIds[index + 1];
+  next.textContent = '다음 · ' + labels[index + 1];
+  chapter.querySelector('.wrap').append(next);
+});
+
+if ('IntersectionObserver' in window) {
+  const turned = new WeakSet();
+  const portraitObserver = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      portraitObserver.unobserve(target);
+      turned.add(target);
+      if (!reducedMotion.matches) target.classList.add('portrait-reveal');
+    }
+  }, { threshold: 0.08 });
+  function observePortrait() {
+    portraitObserver.disconnect();
+    if (!inPortraitBook()) return;
+    document.querySelectorAll('.showcase-card, .career-feature, .v24-raid-overview, .identity-profile, .bento-card')
+      .forEach(element => { if (!turned.has(element)) portraitObserver.observe(element); });
+  }
+  portraitBook.addEventListener('change', observePortrait);
+  observePortrait();
+}
 configureStage();
 if (initialChapter >= 0) {
   window.addEventListener('load', () => requestAnimationFrame(() => {
-    if (!manualNavigation) moveTo(initialChapter);
+    if (!manualNavigation) moveTo(initialChapter, false, location.hash.slice(1));
   }), { once: true });
 }

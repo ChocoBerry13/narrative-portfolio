@@ -1,4 +1,7 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const portraitBook = matchMedia('(orientation: portrait), (max-width: 760px)');
+const isHome = document.body.classList.contains('portfolio-home');
+function inPortraitBook() { return isHome && portraitBook.matches; }
 const narrowMenu = matchMedia('(max-width: 900px)');
 const nav = document.querySelector('#site-nav');
 const menu = document.querySelector('.menu-button');
@@ -6,6 +9,13 @@ const screens = [...document.querySelectorAll('.screen')];
 const navItems = [...nav.querySelectorAll('a')];
 
 function setMenu(open = false) {
+  if (inPortraitBook()) {
+    menu.hidden = true;
+    nav.hidden = false;
+    nav.classList.remove('menu-list');
+    menu.setAttribute('aria-expanded', 'false');
+    return;
+  }
   menu.hidden = !narrowMenu.matches;
   nav.classList.toggle('menu-list', narrowMenu.matches);
   nav.hidden = narrowMenu.matches && !open;
@@ -13,11 +23,12 @@ function setMenu(open = false) {
 }
 menu.addEventListener('click', () => setMenu(nav.hidden));
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && narrowMenu.matches && !nav.hidden) {
+  if (event.key === 'Escape' && !inPortraitBook() && narrowMenu.matches && !nav.hidden) {
     setMenu();
     menu.focus();
   }
 });
+portraitBook.addEventListener('change', () => setMenu());
 narrowMenu.addEventListener('change', () => setMenu());
 setMenu();
 
@@ -46,7 +57,11 @@ const showcases = [...document.querySelectorAll('[data-showcase]')].map(root => 
   function display(index, focus = false) {
     const previous = current;
     current = index;
-    overview.hidden = index >= 0;
+    overview.hidden = index >= 0 && !inPortraitBook();
+    cards.forEach(card => {
+      if (!inPortraitBook()) return card.removeAttribute('aria-expanded');
+      card.setAttribute('aria-expanded', String(index >= 0 && card.hash === '#' + panels[index].id));
+    });
     caseView.hidden = index < 0;
     controls.hidden = index < 0;
     panels.forEach((panel, position) => { panel.hidden = position !== index; });
@@ -67,11 +82,17 @@ const showcases = [...document.querySelectorAll('[data-showcase]')].map(root => 
       panels[previous]?.dispatchEvent(new CustomEvent('casevisibility', { detail: false }));
       panels[index]?.dispatchEvent(new CustomEvent('casevisibility', { detail: true }));
     }
-    if (focus) root.dispatchEvent(new CustomEvent('showcasechange', { bubbles: true, detail: chapter }));
+    if (focus) {
+      const target = index >= 0 ? caseView : (origin || cards[0] || root);
+      root.dispatchEvent(new CustomEvent('showcasechange', { bubbles: true, detail: { chapter, target } }));
+    }
   }
 
   function select(index) {
     if (index < 0 || index >= panels.length) return;
+    if (inPortraitBook()) {
+      origin = cards.find(card => card.hash === '#' + panels[index].id) || origin;
+    }
     const url = '#' + panels[index].id;
     if (location.hash !== url) {
       const method = current < 0 ? 'pushState' : 'replaceState';
@@ -109,6 +130,7 @@ const showcases = [...document.querySelectorAll('[data-showcase]')].map(root => 
     }
   });
   display(-1);
+  portraitBook.addEventListener('change', () => display(current));
   return { chapter, panels, display, active: () => current };
 });
 
