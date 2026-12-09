@@ -1,0 +1,58 @@
+{
+  "cats": {
+    "file": "assets/icons/cats.png",
+    "source": "기존 포트폴리오 assets/cats.jpg의 치즈색 고양이 얼굴을 수동 윤곽 크롭, 발바닥 도형 추가"
+  },
+  "game": {
+    "file": "assets/icons/game.png",
+    "source": "이전 게임 경험 스티커 + 벡터 주사위 추가"
+  },
+  "hotel": {
+    "file": "assets/icons/hotel.png",
+    "source": "아늑한_달빛_호텔_로비_스티커.png",
+    "scope": "world-map-only"
+  },
+  "tarot": {
+    "file": "assets/icons/tarot.png",
+    "source": "이전 월드맵 최종 스티커 재사용, 투명 여백 정규화"
+  },
+  "airship": {
+    "file": "assets/icons/airship.png",
+    "source": "이전 월드맵 최종 스티커 재사용, 투명 여백 정규화"
+  },
+  "archive": {
+    "file": "assets/icons/archive.png",
+    "source": "이전 월드맵 최종 스티커 재사용, 투명 여백 정규화"
+  },
+  "identity": {
+    "file": "assets/icons/identity.png",
+    "source": "이번 작업에서 새로 생성한 지도용 상징 일러스트. 연구원은 실제 등장인물 초상이 아닌 익명 군상극 상징."
+  },
+  "work": {
+    "file": "assets/icons/work.png",
+    "source": "이전 월드맵 최종 스티커 재사용, 투명 여백 정규화"
+  },
+  "castle": {
+    "file": "assets/icons/castle.png",
+    "source": "이전 월드맵 최종 스티커 재사용, 투명 여백 정규화"
+  },
+  "dawn": {
+    "file": "assets/icons/dawn.png",
+    "source": "차이차와_칼라의_귀여운_스티커_듀오.png",
+    "scope": "world-map-only"
+  },
+  "creative": {
+    "file": "assets/icons/creative.png",
+    "source": "귀여운_엘프_세_사람_포트레이트.png",
+    "scope": "world-map-only"
+  },
+  "bot": {
+    "file": "assets/icons/bot.png",
+    "source": "귀여운_연구팀과_그리버_스티커.png",
+    "scope": "world-map-only"
+  },
+  "perspective": {
+    "file": "assets/icons/perspective.png",
+    "source": "이전 월드맵 최종 스티커 재사용, 투명 여백 정규화"
+  }
+}

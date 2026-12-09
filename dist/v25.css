@@ -1,0 +1,199 @@
+/* V2.5 · Work surfaces and readable evidence. Legacy study pages keep their own layout. */
+.portfolio-home .case-view > .v24-case {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: .25rem .3rem .85rem;
+  min-width: 0;
+}
+.pinned-portfolio .case-view > .detail-panel,
+.pinned-portfolio .v24-diagram-scroll { overscroll-behavior: contain; }
+
+.v24-case {
+  --stage-warm: #f2e5d9;
+  --stage-accent: #873d30;
+  --stage-ink: #29201b;
+  color: var(--stage-ink);
+  font-size: 1rem;
+}
+.portfolio-home .v24-title { margin: .5rem 0 1.05rem; }
+.portfolio-home .v24-title h3 {
+  max-inline-size: 30ch;
+  font-size: clamp(1.9rem, 3.5vw, 3.5rem);
+  letter-spacing: -.035em;
+  margin-bottom: .38rem;
+}
+.v24-title .work-judgment {
+  color: var(--stage-accent);
+  font-size: clamp(1rem, 1.35vw, 1.3rem);
+  font-weight: 740;
+  margin: .2rem 0;
+}
+.v24-case small, .v24-case .v24-credit, .v24-case figcaption { font-size: .875rem; }
+.v24-case .v24-box {
+  padding: .6rem 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.v24-case .v24-tabs { gap: .4rem; }
+.v24-case .v24-tabs button { flex: 0 0 auto; padding-inline: .85rem; }
+.v24-case .v24-tabs button:not([aria-current]) { border-color: transparent; background: transparent; }
+.v24-case .v24-split { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(1rem, 3vw, 3rem); }
+.v24-case .v24-facts { border-left: 3px solid #ae6755; background: transparent; padding-inline: .75rem; }
+.v24-case .v24-links { border-top: 1px solid var(--scene-line); padding-top: .65rem; }
+.v24-case .v24-local { margin-block: .9rem; }
+.v24-case .v24-local > * { min-width: 0; }
+.v24-case .v24-figure img { max-height: min(46vh, 34rem); background: #eee6db; }
+.v24-case .v24-who-vn { min-height: clamp(16rem, 39vh, 33rem); }
+.v24-case .v24-mode-local figure img { background: #29201b; }
+.cat-stage dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .25rem;
+  margin: .35rem 0 0;
+}
+.cat-stage dl > div { padding: .55rem .7rem; background: #f2e5d9; }
+.cat-stage dl > div + div { background: #e2ebe5; }
+.cat-stage dt { font-weight: 760; }
+.cat-stage dd { margin: 0; }
+
+.v24-case .v24-dawn-stage { padding: clamp(.65rem, 2vw, 1.25rem); }
+.v24-case .v24-dawn-stage .v24-cast button,
+.v24-case .v24-gallery .v24-cast button {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  outline: none;
+}
+.v24-case .v24-cast button:focus-visible { outline: 2px dashed currentColor; outline-offset: -2px; }
+.v24-case .v24-cast button[aria-pressed="true"] strong {
+  text-decoration: underline;
+  text-decoration-color: #d48870;
+  text-underline-offset: .26em;
+}
+.v24-dawn-stage .v24-standing { display: grid; grid-template-rows: 1fr auto auto; align-items: start; text-shadow: 0 1px 3px #15100c; }
+.v24-dawn-stage .v24-standing small { max-width: 20ch; justify-self: center; margin-bottom: .5rem; }
+.v24-case .v24-dawn-stage .v24-cast img { height: clamp(13rem, 35vh, 24rem); }
+.quest-preview { padding-block: .7rem; }
+.quest-milestones { margin: 0; padding-inline-start: 1.5rem; }
+.quest-milestones li { margin-bottom: .28rem; }
+
+.tarot-method { margin-block: .8rem 1.45rem; }
+.tarot-prompts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: .4rem 1rem;
+  margin: .7rem 0;
+}
+.tarot-prompts div { border-top: 1px solid var(--scene-line); padding-block: .45rem; }
+.tarot-prompts dt { color: var(--stage-accent); font-weight: 720; }
+.tarot-prompts dd { margin: .1rem 0 0; }
+.tarot-example { border-top: 1px solid var(--scene-line); padding-top: .9rem; }
+.v24-case .v24-deck { padding: .8rem; background: radial-gradient(ellipse at top, #fff8e8, #ede0d4); border: 0; }
+.v24-case .v24-cards button { color: var(--stage-ink); border: 0; background: transparent; }
+.v24-cards button strong, .v24-cards button small { display: block; }
+.v24-cards [aria-pressed="true"] strong { color: var(--stage-accent); text-decoration: underline; text-underline-offset: .22em; }
+.v24-case .v24-card-face img { height: clamp(9rem, 31vh, 20rem); }
+.tarot-interpretation { display: grid; }
+.tarot-interpretation > div { grid-area: 1 / 1; }
+.tarot-interpretation > [aria-hidden="true"] { visibility: hidden; }
+
+.v24-case .v24-bot { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(.85rem, 2.5vw, 2rem); }
+.v24-case .v24-feed { border: 0; background: #eef2f1; }
+.v24-feed .feed-intro, .v24-feed > .v24-controls { padding: .35rem .75rem .75rem; }
+.v24-case .v24-chat {
+  padding: clamp(.8rem, 2vw, 1.5rem);
+  min-height: clamp(17rem, 37vh, 25rem);
+  background-image: linear-gradient(#0b211dbc, #0b1917de), var(--scene);
+  display: flex;
+  flex-direction: column;
+}
+.v24-chat-controls { margin-top: auto; }
+.v24-chat .v24-message[hidden] { display: none; }
+
+.v24-case .v24-gallery { padding: .8rem; }
+.v24-case .v24-gallery .v24-cast img { height: clamp(10rem, 29vh, 19rem); }
+.v24-case .v24-gallery .v24-cast { align-items: start; }
+.v24-case .v24-story-common { margin-top: 1.35rem; }
+.v24-case .v24-story-common > section {
+  border-top: 1px solid var(--scene-line);
+  padding-top: 1rem;
+}
+.story-roles, .story-edges, .story-events {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem 1rem;
+  padding: 0;
+  margin: .65rem 0;
+  list-style: none;
+}
+.story-roles > li { color: var(--stage-accent); padding-block: .45rem; border-bottom: 1px solid var(--scene-line); }
+.story-edges dt { font-weight: 750; }
+.story-edges dd { margin: 0; }
+.story-events {
+  counter-reset: story;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.story-events li {
+  counter-increment: story;
+  border-top: 2px solid #ad6c5b;
+  background: #f4ece6;
+  padding: .5rem .7rem;
+}
+.story-events li::before {
+  content: counter(story, decimal-leading-zero);
+  display: block;
+  font-weight: 740;
+  color: var(--stage-accent);
+}
+.portfolio-home .case-nav .case-picker { gap: .5rem; flex-wrap: wrap; }
+.case-picker select { min-height: 44px; max-width: 100%; font: inherit; background: #fffdfa; color: var(--ink); border: 1px solid #a47164; border-radius: .25rem; padding-inline: .55rem; }
+.portfolio-home .case-nav > button { min-height: 44px; }
+.portfolio-home .showcase-card > .creative-thumbnail { background: #f2e8df; object-fit: contain; padding: .75rem; }
+.career-feature .work-compare > div { align-self: start; }
+
+@media (orientation: portrait), (max-width: 760px) {
+  .portfolio-home .case-view > .v24-case { padding: .2rem 0 .6rem; }
+  .portfolio-home .v24-case .v24-split, .portfolio-home .v24-case .v24-bot { grid-template-columns: minmax(0, 1fr); }
+  .portfolio-home .v24-case .v24-feed { order: 0; }
+  .portfolio-home .v24-case .v24-tabs { min-width: 0; max-width: 100%; }
+  .portfolio-home .v24-case .v24-dawn-stage .v24-cast img { height: clamp(10rem, 36vw, 18rem); }
+  .portfolio-home .v24-case .v24-gallery .v24-cast img { height: clamp(7rem, 28vw, 15rem); }
+  .portfolio-home .v24-case .v24-card-face img { height: clamp(8rem, 30vw, 16rem); }
+  .portfolio-home .v24-case .v24-figure img { max-height: none; }
+  .portfolio-home .v24-case .v24-tag { min-height: 0; }
+  .portfolio-home .portrait-reveal { animation-name: portrait-v25-rise; }
+  .portfolio-home .story-roles, .portfolio-home .story-edges { grid-template-columns: minmax(0, 1fr); }
+  .portfolio-home .story-events { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@keyframes portrait-v25-rise {
+  from { opacity: .62; transform: translateY(7px); }
+  to { opacity: 1; transform: none; }
+}
+
+.v24-case .team-facts { display: grid; margin-block: 1rem .3rem; }
+.v24-case .team-facts dt { font-weight: 720; }
+
+@media (orientation: landscape) and (min-width: 901px) {
+  .tarot-stage { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(1.2rem, 3vw, 3rem); }
+  .tarot-stage .tarot-method { margin-block: .4rem 0; }
+  .tarot-stage .tarot-example { grid-column: 1; grid-row: 1; border-top: 0; padding-top: .4rem; }
+  .tarot-stage .tarot-method { grid-column: 2; grid-row: 1; }
+  .tarot-stage .v24-tarot { grid-template-columns: minmax(0, 1fr); gap: .15rem; margin-top: .5rem; }
+  .tarot-stage .tarot-prompts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (orientation: landscape) and (min-width: 901px) {
+  .pinned-portfolio [data-experience="dawn"] .v24-title { margin-block: .25rem .6rem; }
+  .pinned-portfolio [data-experience="dawn"] .v24-title h3 { font-size: clamp(2rem, 3.1vw, 3.2rem); }
+  .pinned-portfolio .v24-case .v24-dawn { margin-block-start: .55rem; }
+  .pinned-portfolio .v24-case .v24-dawn-stage .v24-cast img { height: clamp(9rem, calc(100dvh - 41rem), 22rem); }
+  .pinned-portfolio .v24-case .v24-dawn-stage .v24-voice { min-height: 0; }
+}
+@media (orientation: landscape) and (min-width: 901px) {
+  .pinned-portfolio .v24-case .v24-dawn-stage { padding: .75rem; }
+  .pinned-portfolio .v24-dawn-stage .v24-standing { grid-template-rows: 1fr auto; }
+  .pinned-portfolio .v24-dawn-stage .v24-standing small { display: none; }
+  .pinned-portfolio .v24-dawn-stage .v24-cast { margin-bottom: .25rem; }
+}

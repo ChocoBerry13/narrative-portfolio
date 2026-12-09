@@ -1,0 +1,170 @@
+{
+  "chapters": [
+    {
+      "id": "identity",
+      "title": "정체성",
+      "subtitle": "탐험가의 첫 페이지",
+      "symbols": [
+        "profile",
+        "world",
+        "quill",
+        "character",
+        "quest"
+      ]
+    },
+    {
+      "id": "perspective",
+      "title": "기획 관점",
+      "subtitle": "이야기를 바라보는 시선",
+      "symbols": [
+        "world",
+        "relation",
+        "clue",
+        "process"
+      ]
+    },
+    {
+      "id": "works",
+      "title": "대표작",
+      "subtitle": "직접 설계한 세계",
+      "symbols": [
+        "calendar",
+        "role",
+        "process",
+        "clue",
+        "check",
+        "quest"
+      ]
+    },
+    {
+      "id": "creative",
+      "title": "창작 경험",
+      "subtitle": "이야기가 태어나는 공방",
+      "symbols": [
+        "character",
+        "chat",
+        "relation",
+        "event"
+      ]
+    },
+    {
+      "id": "work",
+      "title": "실무 경험",
+      "subtitle": "기획자의 작업 일지",
+      "symbols": [
+        "calendar",
+        "role",
+        "process",
+        "check"
+      ]
+    },
+    {
+      "id": "games",
+      "title": "게임 경험",
+      "subtitle": "탐험한 세계의 기록",
+      "symbols": [
+        "controller",
+        "dice",
+        "party",
+        "clue"
+      ]
+    },
+    {
+      "id": "archive",
+      "title": "모아보기",
+      "subtitle": "여정의 기록 보관소",
+      "symbols": [
+        "document",
+        "check"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "hotel",
+      "title": "Who Am I",
+      "symbols": [
+        "calendar",
+        "role",
+        "clue",
+        "chat",
+        "check"
+      ]
+    },
+    {
+      "id": "cats",
+      "title": "야옹이는 못말려!",
+      "symbols": [
+        "role",
+        "process",
+        "controller",
+        "check"
+      ]
+    },
+    {
+      "id": "dawn",
+      "title": "황금의 유산",
+      "symbols": [
+        "world",
+        "character",
+        "chat",
+        "quest",
+        "event"
+      ]
+    },
+    {
+      "id": "tarot",
+      "title": "타로 창작",
+      "symbols": [
+        "clue",
+        "character",
+        "relation"
+      ]
+    },
+    {
+      "id": "bot",
+      "title": "콘셉트 봇",
+      "symbols": [
+        "chat",
+        "character",
+        "event"
+      ]
+    },
+    {
+      "id": "creative",
+      "title": "창작 캐릭터 및 스토리",
+      "symbols": [
+        "character",
+        "relation",
+        "event"
+      ]
+    }
+  ],
+  "symbolLabels": {
+    "profile": "프로필",
+    "world": "세계관",
+    "quill": "시나리오",
+    "character": "캐릭터",
+    "quest": "퀘스트",
+    "calendar": "진행 기간",
+    "role": "담당 역할",
+    "process": "제작 과정",
+    "clue": "단서·분석",
+    "chat": "대사·상호작용",
+    "relation": "인물 관계",
+    "event": "사건 흐름",
+    "check": "결과·검증",
+    "document": "원본 문서",
+    "dice": "TRPG",
+    "party": "협업·레이드",
+    "controller": "게임 분석",
+    "pin": "현재 위치",
+    "compass": "나침반",
+    "spark": "강조",
+    "cloud": "구름",
+    "tree": "나무",
+    "mountain": "산맥",
+    "bridge": "다리",
+    "star": "별 장식"
+  }
+}

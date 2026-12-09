@@ -1,0 +1,267 @@
+[
+  {
+    "asset": "assets/derived/chaicha-masked.png",
+    "source": "dawn_p13_80.png",
+    "crop_fraction": [
+      0.11,
+      0,
+      0.49,
+      0.985
+    ],
+    "method": "RGB border-connected background removal + slight alpha feather; original pixels; provisional",
+    "original_size": [
+      1536,
+      1024
+    ],
+    "output_size": [
+      527,
+      962
+    ]
+  },
+  {
+    "asset": "assets/derived/chaicha-unmasked.png",
+    "source": "dawn_p13_80.png",
+    "crop_fraction": [
+      0.52,
+      0,
+      0.88,
+      0.985
+    ],
+    "method": "RGB border-connected background removal + slight alpha feather; original pixels; provisional",
+    "original_size": [
+      1536,
+      1024
+    ],
+    "output_size": [
+      498,
+      933
+    ]
+  },
+  {
+    "asset": "assets/derived/kala-masked.png",
+    "source": "dawn_p17_92.png",
+    "crop_fraction": [
+      0.08,
+      0,
+      0.49,
+      0.99
+    ],
+    "method": "RGB border-connected background removal + slight alpha feather; original pixels; provisional",
+    "original_size": [
+      1250,
+      833
+    ],
+    "output_size": [
+      425,
+      803
+    ]
+  },
+  {
+    "asset": "assets/derived/kala-unmasked.png",
+    "source": "dawn_p17_92.png",
+    "crop_fraction": [
+      0.52,
+      0,
+      0.92,
+      0.99
+    ],
+    "method": "RGB border-connected background removal + slight alpha feather; original pixels; provisional",
+    "original_size": [
+      1250,
+      833
+    ],
+    "output_size": [
+      430,
+      753
+    ]
+  },
+  {
+    "asset": "assets/derived/arat-portrait.png",
+    "source": "creative_p06_53.png",
+    "crop_fraction": null,
+    "method": "RGB border-connected background removal + slight alpha feather; original pixels; provisional",
+    "original_size": [
+      936,
+      1536
+    ],
+    "output_size": [
+      644,
+      1050
+    ]
+  },
+  {
+    "asset": "assets/derived/papalymo-portrait.png",
+    "source": "creative_p06_54.png",
+    "crop_fraction": null,
+    "method": "RGB border-connected background removal + slight alpha feather; original pixels; provisional",
+    "original_size": [
+      1168,
+      1536
+    ],
+    "output_size": [
+      795,
+      1050
+    ]
+  },
+  {
+    "asset": "assets/derived/rada-portrait.png",
+    "source": "creative_p06_55.png",
+    "crop_fraction": null,
+    "method": "RGB border-connected background removal + slight alpha feather; original pixels; provisional",
+    "original_size": [
+      1258,
+      1536
+    ],
+    "output_size": [
+      878,
+      1050
+    ]
+  },
+  {
+    "asset": "assets/source-extract/chaicha-original.png",
+    "source": "dawn_p13_80.png",
+    "method": "embedded image extraction, max 1500px",
+    "output_size": [
+      1500,
+      1000
+    ]
+  },
+  {
+    "asset": "assets/source-extract/kala-original.png",
+    "source": "dawn_p17_92.png",
+    "method": "embedded image extraction, max 1500px",
+    "output_size": [
+      1250,
+      833
+    ]
+  },
+  {
+    "asset": "assets/source-extract/creative-group.png",
+    "source": "creative_p04_42.png",
+    "method": "embedded image extraction, max 1500px",
+    "output_size": [
+      1500,
+      1061
+    ]
+  },
+  {
+    "asset": "assets/source-extract/tarot-wands5.png",
+    "source": "tarot_p06_20.png",
+    "method": "embedded image extraction, max 1500px",
+    "output_size": [
+      275,
+      472
+    ]
+  },
+  {
+    "asset": "assets/source-extract/tarot-cups5.png",
+    "source": "tarot_p06_21.png",
+    "method": "embedded image extraction, max 1500px",
+    "output_size": [
+      275,
+      472
+    ]
+  },
+  {
+    "asset": "assets/source-extract/tarot-magician.png",
+    "source": "tarot_p06_22.png",
+    "method": "embedded image extraction, max 1500px",
+    "output_size": [
+      275,
+      472
+    ]
+  },
+  {
+    "asset": "assets/source-extract/tarot-relationship-1.png",
+    "source": "tarot_p10_32.png",
+    "method": "embedded image extraction, max 1500px",
+    "output_size": [
+      240,
+      412
+    ]
+  },
+  {
+    "asset": "assets/source-extract/tarot-relationship-2.png",
+    "source": "tarot_p10_33.png",
+    "method": "embedded image extraction, max 1500px",
+    "output_size": [
+      240,
+      412
+    ]
+  },
+  {
+    "asset": "assets/source-extract/tarot-relationship-3.png",
+    "source": "tarot_p10_34.png",
+    "method": "embedded image extraction, max 1500px",
+    "output_size": [
+      240,
+      412
+    ]
+  },
+  {
+    "asset": "assets/source-extract/tarot-relationship-4.png",
+    "source": "tarot_p10_35.png",
+    "method": "embedded image extraction, max 1500px",
+    "output_size": [
+      240,
+      412
+    ]
+  },
+  {
+    "asset": "assets/source-extract/bot-value-map.png",
+    "source": "bot_p01_663.png",
+    "method": "embedded image extraction, max 1500px",
+    "output_size": [
+      1080,
+      700
+    ]
+  },
+  {
+    "asset": "assets/source-extract/bot-relationships.png",
+    "source": "bot_p01_757.png",
+    "method": "embedded image extraction, max 1500px",
+    "output_size": [
+      1440,
+      855
+    ]
+  },
+  {
+    "asset": "assets/source-extract/dawn-quest-map.png",
+    "source": "dawn_p24_114.png",
+    "method": "embedded image extraction, max 1500px",
+    "output_size": [
+      1500,
+      870
+    ]
+  },
+  {
+    "asset": "assets/source-extract/creative-relationship-map.png",
+    "source": "creative_p08_61.png",
+    "method": "embedded image extraction, max 1500px",
+    "output_size": [
+      1440,
+      595
+    ]
+  },
+  {
+    "asset": "assets/source-extract/creative-event-map.png",
+    "source": "creative_p08_62.png",
+    "method": "embedded image extraction, max 1500px",
+    "output_size": [
+      1440,
+      430
+    ]
+  },
+  {
+    "asset": "assets/derived/avatar-wckd.png",
+    "source": "사용자 첨부 1000030150.webp",
+    "method": "비율 유지 축소; 원형 표시 CSS; 원본 별도 보존",
+    "public_rights": "unverified"
+  },
+  {
+    "asset": "assets/derived/avatar-griever.png",
+    "source": "사용자 첨부 1000030149.jpg",
+    "method": "비율 유지 축소; 원형 표시 CSS; 원본 별도 보존",
+    "public_rights": "unverified"
+  }
+]

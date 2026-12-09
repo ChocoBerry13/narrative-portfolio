@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "who": [
+      "플레이어에게 진실을 언제 알려줄 것인가?",
+      "화자명만으로 주인공과 플레이어의 인식 변화를 함께 전달합니다.",
+      "시나리오 기획서 PDF",
+      "정보 공개 설계와 전체 시나리오 구조"
+    ],
+    "cats": [
+      "같은 공간, 서로 다른 판단",
+      "고양이는 수위의 재채기 소리로 위치를 추정해, 조우하기 전에도 탐색과 회피를 판단합니다.",
+      "게임 기획 상세 자료",
+      "역할별 규칙과 모드, 제작 과정"
+    ],
+    "dawn": [
+      "이 세계에서 환영받는 사람이라고 느끼게 하려면?",
+      "현지 주민의 반응과 왕궁 안내를 통해 주역성과 지역 문화에 대한 몰입을 보완합니다.",
+      "유저 경험 분석·NPC·퀘스트 기획서 PDF",
+      "분석 근거, 두 캐릭터 설정과 연계 퀘스트 3부작"
+    ],
+    "tarot": [
+      "무작위 카드에서 개연성 있는 인물을 만드는 방법",
+      "카드를 예언이 아닌 질문과 키워드의 소재로 활용해 인물의 선택을 설계합니다.",
+      "캐릭터 분석과 서사 창작 PDF",
+      "일곱 분석 관점과 실제 해석 방법론"
+    ],
+    "bot": [
+      "하나의 계정, 서로 다른 목소리",
+      "같은 조직의 확신과 피로, 윤리적 갈등을 서로 다른 대사로 표현합니다.",
+      "창작 의도와 설정 PDF",
+      "캐릭터별 가치관과 연재 설계"
+    ],
+    "creative": [
+      "이미 존재하는 세계에 새로운 이야기를 더한다면?",
+      "원작 인물의 행동 원리를 유지하면서 창작 인물의 선택으로 관계와 사건을 확장합니다.",
+      "창작 캐릭터 및 스토리 PDF",
+      "인물 설정, 공통 관계도와 전체 사건 흐름"
+    ]
+  },
+  "links": {
+    "who": [
+      "https://drive.google.com/file/d/1V9MMp_oAti4kJVUcXv1TR75Jc1Pa10k7/view",
+      "https://drive.google.com/file/d/1XwZT_e4_HC0tUinds0LY_hNrqmP3iwWP/view"
+    ],
+    "cats": [],
+    "dawn": [
+      "https://drive.google.com/file/d/14oajwFVSRc0yM3zrW1DLKu-8ecVR0oX7/view"
+    ],
+    "tarot": [
+      "https://drive.google.com/file/d/1RAU5LOcht34OCokLAEdVe02wDC5oJ1WK/view?usp=drivesdk"
+    ],
+    "bot": [
+      "https://drive.google.com/file/d/1Z1MUhT-SWDOYgrbA6c5fYk4xvfzWb85B/view",
+      "https://docs.google.com/spreadsheets/d/1OZrnMOIC2vTcDn2XkhBrZm-0dsbj6wZ6/edit?usp=drivesdk"
+    ],
+    "creative": [
+      "https://drive.google.com/file/d/1JR3nAEbi5MJT0SI3LAmSNlM-K-s3wbSM/view?usp=drivesdk",
+      "https://docs.google.com/document/d/1POcogPw6HXQMvl9A6-v-yESeqyxPaaXYi8sKa3KN-s0/edit"
+    ]
+  },
+  "status": "설계용 문구; 원본 근거는 source-content.json 및 reference/SOURCE_MAP_V24.md; cats PDF 미확인"
+}
