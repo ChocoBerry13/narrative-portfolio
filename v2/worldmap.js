@@ -7,9 +7,12 @@ let mapAnimation;
 let zoomLayer;
 let mapScroll = 0;
 
+const revisedStickers = new Set(['hotel', 'dawn', 'creative', 'bot']);
+
 function mapImage(name, className = '') {
   const image = document.createElement('img');
-  image.src = 'assets/icons/' + name + '.png';
+  const revision = revisedStickers.has(name) ? '?v=sticker-update' : '';
+  image.src = 'assets/icons/' + name + '.png' + revision;
   image.alt = '';
   image.width = image.height = 512;
   image.draggable = false;
@@ -26,7 +29,7 @@ let mapSelection = '';
 async function loadWorldMap() {
   try {
     const [response, iconResponse] = await Promise.all([
-      fetch('data/map-data.json'), fetch('data/map-icon-bounds.json')
+      fetch('data/map-data.json'), fetch('data/map-icon-bounds.json?v=sticker-update')
     ]);
     if (!response.ok) throw new Error('Map data unavailable');
     const regions = await response.json();
