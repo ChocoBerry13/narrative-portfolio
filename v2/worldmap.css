@@ -138,6 +138,15 @@ a.worldmap-sticker { position: relative; z-index: 2; }
   scale: var(--ink-scale, 1);
   transition: transform .22s cubic-bezier(.2,.65,.25,1);
 }
+/* The detached die broadens this sticker's alpha bounds beyond its main artwork. */
+.worldmap-sticker img[src$="/game.png"] {
+  scale: calc(var(--ink-scale, 1) * 1.22);
+}
+@media (orientation: landscape) and (min-width: 761px) {
+  .worldmap-sticker img[src$="/game.png"] {
+    translate: calc(var(--ink-x, 0%) * var(--ink-scale, 1)) calc(var(--ink-y, 0%) * var(--ink-scale, 1) - 6px);
+  }
+}
 .worldmap-icon-label {
   padding: .12rem .35rem;
   border: 1px solid #c8ab87;
