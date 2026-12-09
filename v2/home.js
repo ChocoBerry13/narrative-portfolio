@@ -51,6 +51,24 @@ const showcases = [...document.querySelectorAll('[data-showcase]')].map(root => 
   const panels = [...caseView.querySelectorAll('[data-panel]')];
   const cards = [...overview.querySelectorAll('[data-case]')];
   const chapter = root.closest('.screen').id;
+  const withPicker = chapter === 'works' || chapter === 'creative';
+  let picker;
+  if (withPicker) {
+    const region = document.createElement('div');
+    region.className = 'case-picker';
+    picker = document.createElement('select');
+    picker.setAttribute('aria-label', '작품 전환');
+    for (const card of cards) {
+      const index = panels.findIndex(panel => card.hash === '#' + panel.id);
+      if (index >= 0) picker.add(new Option(card.querySelector('.showcase-copy strong').textContent, index));
+    }
+    region.append(picker);
+    controls.querySelector('[data-close-case]').textContent = '작품 목록';
+    counter.parentElement.remove();
+    controls.append(region);
+    picker.addEventListener('change', () => select(Number(picker.value)));
+  }
+
   let current = -1;
   let origin;
 
@@ -68,9 +86,12 @@ const showcases = [...document.querySelectorAll('[data-showcase]')].map(root => 
     if (index < 0) {
       if (focus) (origin || cards[0]).focus({ preventScroll: true });
     } else {
-      counter.textContent = (index + 1) + ' / ' + panels.length;
-      buttons[0].disabled = index === 0;
-      buttons[1].disabled = index === panels.length - 1;
+      if (picker) picker.value = String(index);
+      else {
+        counter.textContent = (index + 1) + ' / ' + panels.length;
+        buttons[0].disabled = index === 0;
+        buttons[1].disabled = index === panels.length - 1;
+      }
       if (focus) {
         panels[index].scrollTop = 0;
         const heading = panels[index].querySelector('h3');
@@ -117,12 +138,8 @@ const showcases = [...document.querySelectorAll('[data-showcase]')].map(root => 
     origin = card;
     select(index);
   }));
-  root.addEventListener('click', event => {
-    const button = event.target.closest('[data-open-case]');
-    if (button) select(Number(button.dataset.openCase));
-  });
   controls.querySelector('[data-close-case]').addEventListener('click', close);
-  buttons.forEach(button => button.addEventListener('click', () => select(current + Number(button.dataset.caseStep))));
+  if (!picker) buttons.forEach(button => button.addEventListener('click', () => select(current + Number(button.dataset.caseStep))));
   root.addEventListener('keydown', event => {
     if (event.key === 'Escape' && current >= 0 && !event.defaultPrevented) {
       event.preventDefault();

@@ -1,6 +1,6 @@
 {
-  "version": "2.4",
-  "status": "design_and_content_handoff_not_production",
+  "version": "2.5",
+  "status": "work_review",
   "sources": {
     "who_plan": "https://docs.google.com/document/d/1-kzvR_omgm5GCJxFMBwcft2yDIRTMEmqpK4nNgogUEU/edit",
     "who_script": "https://docs.google.com/document/d/10rZWa7lOvdQJQV65aVEJy5SqtRESWuubR7dsgEmpC0Q/edit",
@@ -596,7 +596,47 @@
     ],
     "group_credit": "외부 의뢰 일러스트 (원본 요점 정리 문서 p4, p6). 실제 창작 기여는 문서 기준; 그림을 직접 그렸다고 표기하지 않음.",
     "relationship_summary": "라다, 아라트, 파파리모의 관계를 창작 원문에 정리한 도식입니다.",
-    "events_summary": "카르테노 실종부터 1세계 재결합과 결혼까지 이어지는 동료 루트의 여덟 사건입니다."
+    "events_summary": "카르테노 실종부터 1세계 재결합과 결혼까지 이어지는 동료 루트의 여덟 사건입니다.",
+    "relationship_edges": [
+      {
+        "people": "라다 ↔ 아라트",
+        "steps": [
+          "호위 계약",
+          "망각과 단절",
+          "재접근"
+        ]
+      },
+      {
+        "people": "라다 ↔ 파파리모",
+        "steps": [
+          "공동 연구",
+          "상실의 공유",
+          "생활의 약속"
+        ]
+      },
+      {
+        "people": "아라트 ↔ 파파리모",
+        "steps": [
+          "새벽의 선배와 동료",
+          "신뢰와 역할 분담"
+        ]
+      }
+    ],
+    "relationship_roles": [
+      "라다 · 상실을 막으려는 조력자",
+      "아라트 · 책임을 행동으로 증명하는 호위",
+      "파파리모 · 대의와 동료를 책임지는 현인"
+    ],
+    "event_steps": [
+      "카르테노 실종",
+      "에테르 공동 조사",
+      "기억 없는 아라트와 재회",
+      "희망의 등불과 새벽 이산",
+      "창천의 재접근",
+      "바일사르 장성 봉인",
+      "요양과 1차 합의",
+      "1세계 재결합과 결혼"
+    ]
   },
   "professional": {
     "title": "엔가든 실무와 개발 협업",

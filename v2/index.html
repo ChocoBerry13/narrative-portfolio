@@ -4,15 +4,32 @@
 <link rel="stylesheet" href="home.css">
 <script src="home.js" defer>
 </script>
-<script src="stage.js" defer></script><link rel="stylesheet" href="v22.css"><link rel="stylesheet" href="v23.css"><link rel="stylesheet" href="v24.css"><link rel="stylesheet" href="portrait.css"><script type="module" src="experience-v24.js"></script></head>
+<script src="worldmap.js" defer></script><script src="stage.js" defer></script><link rel="stylesheet" href="v22.css"><link rel="stylesheet" href="v23.css"><link rel="stylesheet" href="v24.css"><link rel="stylesheet" href="portrait.css"><link rel="stylesheet" href="v25.css"><link rel="stylesheet" href="worldmap.css"><script type="module" src="experience-v24.js"></script></head>
 <body class="portfolio-home"><a class="skip" href="#main">본문으로 이동</a>
 <header class="site-header">
-<div class="wrap header-content"><a class="brand" href="#identity">조소연 <span>내러티브 기획자</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" hidden>목차</button>
+<div class="wrap header-content"><a class="brand" href="#identity">조소연 <span>내러티브 기획자</span></a><a class="worldmap-return" href="#map">월드맵으로</a><button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" hidden>목차</button>
 <nav id="site-nav" aria-label="포트폴리오 목차"><a href="#identity">정체성</a><a href="#philosophy">기획 관점</a><a href="#works">대표작</a><a href="#creative">창작 경험</a><a href="#professional">실무 경험</a><a href="#player">게임 경험</a><a href="#archive">모아보기</a>
 </nav>
+<nav class="worldmap-nav" aria-label="탐색 방식"><a href="#map" aria-current="page">월드맵</a><a href="#identity">순차 탐색</a><a href="#archive">모아보기</a></nav>
 </div>
 </header>
 <main id="main" tabindex="-1">
+<section id="map" class="worldmap-cover" aria-labelledby="worldmap-title" hidden>
+  <div class="worldmap-intro">
+    <p class="worldmap-byline">조소연 · 내러티브 기획자</p>
+    <h1 id="worldmap-title" tabindex="-1">세계를 탐사하는 즐거움에서 출발해,<br>플레이어가 머물고 싶은 세계를 만듭니다.</h1>
+    <p>세계관 · 시나리오 · 캐릭터 · 퀘스트</p>
+  </div>
+  <div class="worldmap-viewport">
+    <div class="worldmap-scene">
+      <img class="worldmap-airship" src="assets/icons/airship.png" width="512" height="512" alt="">
+      <img class="worldmap-compass" src="assets/map/compass.svg" alt="">
+      <nav class="worldmap-regions" aria-label="포트폴리오 지역"></nav>
+    </div>
+  </div>
+  <p class="worldmap-instruction">관심 있는 지역을 선택해 포트폴리오를 탐사하세요.</p>
+</section>
+
 <section class="screen screen-identity" id="identity" tabindex="-1">
 <div class="wrap v23-wrap" data-showcase><div data-overview><div class="scene-title"></div><div class="identity-layout"><div class="identity-intro"><p class="identity">조소연 · 시나리오 · 캐릭터 · 콘셉트 내러티브 기획자</p><h1>세계를 탐사하는 즐거움에서 출발해, 플레이어가 머물고 싶은 세계를 만듭니다</h1><p class="section-lead">세계의 구조와 캐릭터의 욕망을 유저의 감정과 선택으로 연결하는 내러티브 기획자입니다.</p>
 <div class="links"><a class="button primary" href="#archive">전체 포트폴리오 보기 ↓</a><a class="button" href="#works">대표작 보기 →</a>
@@ -95,13 +112,13 @@
 </article></div></div>
 </section>
 <section class="screen screen-professional" id="professional" tabindex="-1">
-<div class="wrap v23-wrap" data-showcase><div data-overview><div class="scene-title"><p class="ordinal">05</p><h2>실무와 개발 협업</h2><p class="section-lead">복잡한 것을 이해하고, 구현할 수 있는 구조로 바꿉니다.</p></div><div class="career-grid"><div class="career-record"><h3>엔가든 · 2년 9개월</h3><p class="small">2023.04–2025.12 · 요구사항 분석, 기능 명세 및 개발 협업</p><ul><li><strong>간호사 심리 안정 및 일정 관리 앱</strong><small>의료용 기능성 게임 및 앱 · 메인 기획</small></li><li><strong>뇌파기기 정보 기록용 유저 앱</strong><small>의료 관련 소프트웨어 · 메인 기획</small></li><li><strong>치매 환자 일상 회복용 게임</strong><small>의료용 기능성 게임 · 캐릭터 스크립트 및 빌딩 기획</small></li><li><strong>배터리 교체 관리 시스템</strong><small>업무 시스템 · 서브 기획 · 최종관리자·중간관리자·일반사용자별 앱 세부 콘텐츠 기획</small></li><li><strong>선교 시스템 관리 및 이용자 다이어리 앱</strong><small>사용자 콘텐츠 · 메인 기획</small></li><li><strong>환자 검진용 문제은행 프로그램</strong><small>의료 관련 소프트웨어 · 메인 기획</small></li><li><strong>급식 물류 시스템 역기획</strong><small>업무 분석과 개선 제안</small></li></ul></div><div class="career-feature"><h3>대표 사례 · 급식 물류 역기획</h3><div class="work-compare"><div><strong>기존 업무 구조</strong><p>학교 공급가와 업체 간 유통가를 서로 다른 사이트에서 관리했습니다.</p></div><div><strong>개선 제안과 반영</strong><p>가격을 연동할 수 있게 업체 코드를 통일하도록 제안했고 실제 개발에 반영됐습니다.</p></div></div><a class="showcase-card " data-case href="#career-project-panel-6" aria-controls="career-project-panel-6"><div class="showcase-copy"><strong>업무 분석과 실제 반영</strong><span>사용 가이드·교육 자료·실사용 영상·실무자 인터뷰</span></div></a></div></div></div><div class="case-view" data-case-view><nav class="case-nav" aria-label="사례 탐색" hidden><button type="button" data-close-case>전체 보기</button><div><button type="button" data-case-step="-1">이전 사례</button><span data-case-count></span><button type="button" data-case-step="1">다음 사례</button></div></nav><article class="detail-panel" data-panel="" id="career-project-panel-0"><h3>간호사 심리 안정 및 일정 관리 앱</h3><p>의료용 기능성 게임 및 앱 · 메인 기획</p><a class="text-link" data-detail="" href="study/professional.html">엔가든 상세</a>
+<div class="wrap v23-wrap" data-showcase><div data-overview><div class="scene-title"><p class="ordinal">05</p><h2>실무와 개발 협업</h2><p class="section-lead">복잡한 것을 이해하고, 구현할 수 있는 구조로 바꿉니다.</p></div><div class="career-grid"><div class="career-record"><h3>엔가든 · 2년 9개월</h3><p class="small">2023.04–2025.12 · 요구사항 분석, 기능 명세 및 개발 협업</p><ul><li><strong>간호사 심리 안정 및 일정 관리 앱</strong><small>의료용 기능성 게임 및 앱 · 메인 기획</small></li><li><strong>뇌파기기 정보 기록용 유저 앱</strong><small>의료 관련 소프트웨어 · 메인 기획</small></li><li><strong>치매 환자 일상 회복용 게임</strong><small>의료용 기능성 게임 · 캐릭터 스크립트 및 빌딩 기획</small></li><li><strong>배터리 교체 관리 시스템</strong><small>업무 시스템 · 서브 기획 · 최종관리자·중간관리자·일반사용자별 앱 세부 콘텐츠 기획</small></li><li><strong>선교 시스템 관리 및 이용자 다이어리 앱</strong><small>사용자 콘텐츠 · 메인 기획</small></li><li><strong>환자 검진용 문제은행 프로그램</strong><small>의료 관련 소프트웨어 · 메인 기획</small></li><li><strong>급식 물류 시스템 역기획</strong><small>업무 분석과 개선 제안</small></li></ul></div><div class="career-feature"><h3>대표 사례 · 급식 물류 역기획</h3><div class="work-compare"><div><strong>기존 업무 구조</strong><p>학교 공급가와 업체 간 유통가를 서로 다른 사이트에서 관리했습니다.</p></div><div><strong>개선 구조</strong><p>사이트별 업체 코드를 통일해 공급가와 유통가를 연결하는 구조를 제안했습니다.</p></div><div><strong>실제 반영</strong><p>제안한 업체 코드 통일이 실제 개발에 반영됐습니다.</p></div></div><a class="showcase-card " data-case href="#career-project-panel-6" aria-controls="career-project-panel-6"><div class="showcase-copy"><strong>업무 분석과 실제 반영</strong><span>사용 가이드·교육 자료·실사용 영상·실무자 인터뷰</span></div></a></div></div></div><div class="case-view" data-case-view><nav class="case-nav" aria-label="사례 탐색" hidden><button type="button" data-close-case>전체 보기</button><div><button type="button" data-case-step="-1">이전 사례</button><span data-case-count></span><button type="button" data-case-step="1">다음 사례</button></div></nav><article class="detail-panel" data-panel="" id="career-project-panel-0"><h3>간호사 심리 안정 및 일정 관리 앱</h3><p>의료용 기능성 게임 및 앱 · 메인 기획</p><a class="text-link" data-detail="" href="study/professional.html">엔가든 상세</a>
 </article><article class="detail-panel" data-panel="" id="career-project-panel-1"><h3>뇌파기기 정보 기록용 유저 앱</h3><p>의료 관련 소프트웨어 · 메인 기획</p><a class="text-link" data-detail="" href="study/professional.html">엔가든 상세</a>
 </article><article class="detail-panel" data-panel="" id="career-project-panel-2"><h3>치매 환자 일상 회복용 게임</h3><p>의료용 기능성 게임 · 캐릭터 스크립트 및 빌딩 기획</p><a class="text-link" data-detail="" href="study/professional.html">엔가든 상세</a>
 </article><article class="detail-panel" data-panel="" id="career-project-panel-3"><h3>배터리 교체 관리 시스템</h3><p>업무 시스템 · 서브 기획 · 최종관리자·중간관리자·일반사용자별 앱 세부 콘텐츠 기획</p><a class="text-link" data-detail="" href="study/professional.html">엔가든 상세</a>
 </article><article class="detail-panel" data-panel="" id="career-project-panel-4"><h3>선교 시스템 관리 및 이용자 다이어리 앱</h3><p>사용자 콘텐츠 · 메인 기획</p><a class="text-link" data-detail="" href="study/professional.html">엔가든 상세</a>
 </article><article class="detail-panel" data-panel="" id="career-project-panel-5"><h3>환자 검진용 문제은행 프로그램</h3><p>의료 관련 소프트웨어 · 메인 기획</p><a class="text-link" data-detail="" href="study/professional.html">엔가든 상세</a>
-</article><article class="detail-panel" data-panel="" id="career-project-panel-6"><h3>급식 물류 시스템 역기획</h3><div class="work-compare"><div><strong>기존 업무 구조</strong><p>학교 공급가와 업체 간 유통가를 서로 다른 사이트에서 관리했습니다.</p></div><div><strong>개선 제안과 반영</strong><p>가격을 연동할 수 있게 업체 코드를 통일하도록 제안했고 실제 개발에 반영됐습니다.</p></div></div><ol class="evidence-flow"><li>실사용 영상·가이드</li><li>실무자 인터뷰</li><li>업체 코드 통일</li></ol><p><strong>게임 기획과의 연결</strong> 복잡한 시스템을 개발할 수 있는 규칙과 명세로 정리합니다.</p><a class="text-link" data-detail="" href="study/professional.html">엔가든 상세</a>
+</article><article class="detail-panel" data-panel="" id="career-project-panel-6"><h3>급식 물류 시스템 역기획</h3><div class="work-compare"><div><strong>기존 업무 구조</strong><p>학교 공급가와 업체 간 유통가를 서로 다른 사이트에서 관리했습니다.</p></div><div><strong>개선 구조</strong><p>사이트별 업체 코드를 통일해 공급가와 유통가를 연결하는 구조를 제안했습니다.</p></div><div><strong>실제 반영</strong><p>제안한 업체 코드 통일이 실제 개발에 반영됐습니다.</p></div></div><ol class="evidence-flow"><li>실사용 영상·가이드</li><li>실무자 인터뷰</li><li>업체 코드 통일</li></ol><p><strong>게임 기획과의 연결</strong> 복잡한 시스템을 개발할 수 있는 규칙과 명세로 정리합니다.</p><a class="text-link" data-detail="" href="study/professional.html">엔가든 상세</a>
 </article></div></div>
 </section>
 <section class="screen screen-player" id="player" tabindex="-1">

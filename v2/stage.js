@@ -17,7 +17,14 @@ let currentChapter = -1;
 let timeline = [];
 let pending = false;
 const initialChapter = chapterIds.indexOf(chapterForHash(location.hash.slice(1)));
+let coverActive = initialChapter < 0;
+let stageConfigured = false;
+let lastMapRegion = '';
+let activeRouteChapter = chapterIds[initialChapter];
 let manualNavigation = false;
+
+worldMap.hidden = !coverActive;
+document.documentElement.classList.toggle('worldmap-open', coverActive);
 let userScrolling = false;
 let nativeNavigationUntil = 0;
 let wheelAnimation;
@@ -40,6 +47,7 @@ function updateNavigation(index) {
   const activeHash = location.hash.slice(1);
   if (index === currentChapter) return;
   currentChapter = index;
+  if (userScrolling) activeRouteChapter = chapterIds[index];
   for (const [i, link] of chapterLinks.entries()) {
     if (i === index) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
@@ -71,7 +79,7 @@ function updateNavigation(index) {
 }
 
 function measureTimeline() {
-  if (!pinnedLayout) return;
+  if (!pinnedLayout || coverActive) return;
   const available = stage.clientHeight;
   const travel = Math.min(132, Math.max(96, Math.round(available * .145)));
   let start = 0;
@@ -99,6 +107,7 @@ function animateChapter(chapter, direction, direct = false) {
 
 function renderFrame(allowMotion = false, requestedChapter = -1) {
   pending = false;
+  if (coverActive) return;
   if (!pinnedLayout) {
     const readingLine = Math.max(headerBar.offsetHeight + 32, innerHeight * .3);
     const index = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2
@@ -168,7 +177,7 @@ function stepChapter(direction) {
 }
 
 function handleStageWheel(event) {
-  if (!pinnedLayout || currentChapter < 0 || !event.cancelable || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  if (coverActive || !pinnedLayout || currentChapter < 0 || !event.cancelable || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
   const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? stage.clientHeight : 1;
   const delta = event.deltaY * scale;
   const direction = Math.sign(delta);
@@ -184,10 +193,14 @@ function handleStageWheel(event) {
   manualNavigation = true;
   userScrolling = true;
 
-  const panel = event.target.closest('.case-view .detail-panel');
-  if (panel && panel.scrollHeight - panel.clientHeight > 2
-      && (direction < 0 ? panel.scrollTop > 1 : panel.scrollTop + panel.clientHeight < panel.scrollHeight - 1)) {
-    wheelHandled = true;
+  const caseView = stage.querySelector('.stage-visible [data-case-view]:not([hidden])');
+  if (caseView) {
+    const panel = caseView.querySelector('.detail-panel:not([hidden])');
+    const scroller = event.target.closest('.v24-diagram-scroll') || panel;
+    if (!scroller?.contains(event.target)) {
+      event.preventDefault();
+      if (panel) panel.scrollTop += delta;
+    }
     return;
   }
   event.preventDefault();
@@ -218,7 +231,7 @@ function handleStageWheel(event) {
   if (!wheelAnimation) stepChapter(direction);
 }
 
-function moveTo(index, animate = false, route = '') {
+function moveTo(index, animate = false, route = '', focus = animate) {
   const chapter = chapters[index];
   if (!chapter) return;
   const direction = Math.sign(index - currentChapter) || 1;
@@ -237,19 +250,21 @@ function moveTo(index, animate = false, route = '') {
   }
   renderFrame(false, index);
 
-  if (animate) {
-    const heading = chapter.querySelector('h1, h2');
+  if (focus) {
+    const scene = route && document.getElementById(route);
+    const heading = scene?.querySelector('h3') || chapter.querySelector('h1, h2') || chapter;
     if (heading) {
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
     }
-    if (pinnedLayout && !reducedMotion.matches) animateChapter(chapter, direction, true);
   }
+  if (animate && pinnedLayout && !reducedMotion.matches) animateChapter(chapter, direction, true);
 }
 
 const observer = new ResizeObserver(measureTimeline);
 function configureStage() {
-  const initially = currentChapter < 0;
+  const initially = !stageConfigured;
+  stageConfigured = true;
   if (!initially && pinnedLayout === pinnedMedia.matches) {
     measureTimeline();
     return;
@@ -288,52 +303,96 @@ function configureStage() {
     });
     runway.remove();
   }
-  moveTo(retain, false, requested === retain ? location.hash.slice(1) : '');
+  if (!coverActive) moveTo(retain, false, requested === retain ? location.hash.slice(1) : '');
+}
+
+function changeCover(visible) {
+  if (visible === coverActive) return;
+  coverActive = visible;
+  worldMap.hidden = !visible;
+  document.documentElement.classList.toggle('worldmap-open', visible);
+  currentChapter = -1;
+  if (!visible) measureTimeline();
+}
+
+function returnToMap({ push = false, focus = true } = {}) {
+  const moving = cancelWorldMapMotion();
+  if (coverActive && !moving) return;
+  if (!coverActive) lastMapRegion = activeRouteChapter ?? chapterIds[currentChapter];
+  wheelAnimation?.cancel();
+  wheelAnimation = undefined;
+  manualNavigation = true;
+  userScrolling = false;
+  if (push && !coverActive && location.hash !== '#map') history.pushState({}, '', '#map');
+  changeCover(true);
+  restoreWorldMapPosition(lastMapRegion, focus);
+}
+
+function openChapter(id, index, animate) {
+  const wasMap = coverActive;
+  cancelWorldMapMotion();
+  changeCover(false);
+  activeRouteChapter = chapterIds[index];
+  showCaseRoute(id);
+  moveTo(index, animate && !wasMap, id, animate || wasMap);
 }
 
 document.addEventListener('click', event => {
   const link = event.target.closest('a');
   const hash = link?.getAttribute('href');
-  const index = hash?.startsWith('#') ? chapterIds.indexOf(hash.slice(1)) : -1;
-  if (index < 0 || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  if (!hash?.startsWith('#') || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  if (hash === '#map') {
+    event.preventDefault();
+    setMenu();
+    returnToMap({ push: true });
+    return;
+  }
+  const id = hash.slice(1);
+  const index = chapterIds.indexOf(id);
+  if (index < 0) return;
   event.preventDefault();
   setMenu();
   manualNavigation = true;
   userScrolling = false;
-  if (location.hash !== '#' + chapterIds[index]) {
-    if (pinnedLayout) {
-      const previousId = location.hash.slice(1);
-      const previousChapterId = chapterIds.includes(previousId) ? previousId : chapterIds[Math.max(0, currentChapter)];
-      history.replaceState({ portfolioChapter: previousChapterId }, '', '#' + previousChapterId);
-    }
-    history.pushState({ portfolioChapter: chapterIds[index] }, '', '#' + chapterIds[index]);
-  }
-  showCaseRoute(chapterIds[index]);
-  moveTo(index, true);
+  const enter = () => {
+    if (location.hash !== hash) history.pushState({ portfolioChapter: id }, '', hash);
+    openChapter(id, index, true);
+  };
+  if (coverActive) {
+    rememberWorldMapScroll();
+    lastMapRegion = id;
+    zoomWorldMap(id, enter);
+  } else enter();
 });
+
+mapRegions.addEventListener('keydown', event => {
+  if (event.key !== ' ' || !event.target.matches('a')) return;
+  event.preventDefault();
+  if (!event.repeat) event.target.click();
+});
+
 window.addEventListener('scroll', queueFrame, { passive: true });
 window.addEventListener('resize', configureStage);
 pinnedMedia.addEventListener('change', configureStage);
-let lastHistoryRoute = '';
+let lastHistoryRoute = null;
 function restoreChapter(id) {
+  lastHistoryRoute = id;
   manualNavigation = true;
   userScrolling = false;
   const index = chapterIds.indexOf(chapterForHash(id));
-  if (index < 0) return;
-  lastHistoryRoute = id;
-  showCaseRoute(id);
-  // Browsers restore the saved scroll position in the native flow. For deep
-  // links use the corresponding scene, which is now expanded.
-  moveTo(index, false, id);
+  if (index < 0) returnToMap();
+  else openChapter(id, index, false);
 }
-window.addEventListener('popstate', event => restoreChapter(location.hash.slice(1) || event.state?.portfolioChapter || 'identity'));
+window.addEventListener('popstate', () => restoreChapter(location.hash.slice(1)));
 window.addEventListener('hashchange', event => {
   const id = new URL(event.newURL).hash.slice(1);
   if (id !== lastHistoryRoute) restoreChapter(id);
-  lastHistoryRoute = '';
+  lastHistoryRoute = null;
 });
 window.addEventListener('wheel', handleStageWheel, { passive: false });
 function markNativeNavigation() {
+  if (coverActive) return;
   nativeNavigationUntil = performance.now() + 1100;
   manualNavigation = true;
   userScrolling = true;
@@ -343,6 +402,26 @@ window.addEventListener('pointerdown', event => {
   if (event.clientX >= document.documentElement.clientWidth) markNativeNavigation();
 }, { passive: true });
 window.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !event.defaultPrevented && (coverActive || !event.target.closest('select, input, textarea'))) {
+    if (!coverActive || mapAnimation) {
+      event.preventDefault();
+      returnToMap({ push: true });
+    }
+    return;
+  }
+  if (coverActive) return;
+  const activeCase = pinnedLayout && stage.querySelector('.stage-visible [data-case-view]:not([hidden])');
+  if (activeCase && ['PageDown', 'PageUp', 'Home', 'End'].includes(event.key)
+      && !event.defaultPrevented && !event.target.closest('input, textarea, select, [contenteditable]')) {
+    const panel = event.target.closest('.v24-diagram-scroll') || activeCase.querySelector('.detail-panel:not([hidden])');
+    if (panel) {
+      event.preventDefault();
+      if (event.key === 'Home') panel.scrollTop = 0;
+      else if (event.key === 'End') panel.scrollTop = panel.scrollHeight;
+      else panel.scrollTop += panel.clientHeight * (event.key === 'PageDown' ? .85 : -.85);
+    }
+    return;
+  }
   if (['PageDown', 'PageUp', 'Home', 'End', 'ArrowDown', 'ArrowUp', ' '].includes(event.key)
       && !event.defaultPrevented) {
     manualNavigation = true;
@@ -358,7 +437,9 @@ window.addEventListener('keydown', event => {
   }
 });
 document.addEventListener('showcasechange', event => {
+  if (coverActive) return;
   const { chapter, target } = event.detail;
+  activeRouteChapter = chapter;
   const index = chapterIds.indexOf(chapter);
   if (index < 0) return;
   manualNavigation = true;
@@ -369,7 +450,7 @@ document.addEventListener('showcasechange', event => {
     renderFrame(false, index);
   } else {
     (inPortraitBook() ? target : chapters[index]).scrollIntoView({
-      block: 'start', behavior: inPortraitBook() && !reducedMotion.matches ? 'smooth' : 'instant'
+      block: 'start', behavior: 'instant'
     });
   }
 });

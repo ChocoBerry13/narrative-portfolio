@@ -55,12 +55,6 @@ function sectionTabs(labels, index) {
   ).join('')}</nav>`;
 }
 
-function stepFooter(labels, index) {
-  const before = index > 0 ? press('이전 · ' + labels[index - 1], 'step:' + (index - 1)) : '';
-  const after = index < labels.length - 1 ? press('다음 · ' + labels[index + 1], 'step:' + (index + 1)) : '';
-  return `<div class="v24-step-footer"><span>${before}</span><span>${index + 1} / ${labels.length} · ${escape(labels[index])}</span><span>${after}</span></div>`;
-}
-
 function speech(speaker, line, context) {
   return `<div class="v24-voice"><b>${escape(speaker)}</b>${text(line)}<small>${escape(context)}</small></div>`;
 }
@@ -79,7 +73,7 @@ function teamWork(o, state, key) {
     media = `<div class="v24-who-vn" style="--scene:url('assets/who-room.jpg')">${speech(line.speaker, line.text, '실제 호텔 장면 위에 재현한 기획서 발췌')}</div>`;
     explanation += `<div class="v24-controls" aria-label="화자명 선택">${step.dialogue.map((item, i) =>
       press(item.speaker, 'line:' + i, i === state.line)
-    ).join('')}</div><div class="v24-controls">${press('다음 대사', 'line:' + ((state.line + 1) % step.dialogue.length))}${press('처음부터', 'line:0')}${press('전체 대사', 'all:0', state.all)}</div>`;
+    ).join('')}</div><div class="v24-controls">${press('다음 대사', 'next-line:0')}${press('처음부터', 'line:0')}${press('전체 대사', 'all:0', state.all)}</div>`;
     if (state.all) explanation += `<ol>${step.dialogue.map(item => text(item.speaker + ' · ' + item.text, 'li')).join('')}</ol>`;
     explanation += `<small>${escape(step.source_locator)}</small>`;
   } else if (step.lanes) {
@@ -95,11 +89,20 @@ function teamWork(o, state, key) {
   } else if (key === 'who' && index === 4) {
     explanation += flow(['언제·어디서', '무엇을·어떻게', '누가·왜', '체포·묵인·판단 유보']);
   }
+  if (key === 'cats' && index === 0) {
+    media = `<div class="cat-stage">
+      ${figure(step.image, '고양이와 수위가 등장하는 게임 소개 이미지')}
+      <dl><div><dt>고양이</dt><dd>간식을 찾아 수위를 피해 이동</dd></div>
+        <div><dt>수위</dt><dd>건물을 순찰하고 고양이를 발견해 추격</dd></div></dl>
+    </div>`;
+  }
   if (step.image && !media) media = figure(step.image, step.headline + ' 관련 기존 포트폴리오 이미지', '기존 포트폴리오 수록 자료');
   if (key === 'who' && index === 1) explanation += '<p>개인 담당은 시나리오와 정보 배치였고, 게임 구현은 개발팀의 작업이었습니다.</p>';
   const labels = o.steps.map(item => item.label);
-  return `<dl class="v24-facts"><div><dt>기간</dt><dd>${escape(o.period)}</dd></div><div><dt>팀</dt><dd>${escape(o.team)}</dd></div><div><dt>담당</dt><dd>${escape(o.role)}</dd></div></dl>
-    ${sectionTabs(labels, index)}<div class="v24-local ${step.modes ? 'v24-mode-local' : ''} ${media ? 'v24-split' : ''}">${media}<section class="v24-box"><h4>${escape(step.headline)}</h4>${explanation}</section></div>${stepFooter(labels, index)}`;
+  const facts = `<dl class="v24-facts team-facts"><div><dt>기간</dt><dd>${escape(o.period)}</dd></div>
+    <div><dt>팀</dt><dd>${escape(o.team)}</dd></div><div><dt>담당</dt><dd>${escape(o.role)}</dd></div></dl>`;
+  return `${sectionTabs(labels, index)}<div class="v24-local ${step.modes ? 'v24-mode-local' : ''} ${media ? 'v24-split' : ''}">
+    ${media}<section class="v24-box"><h4>${escape(step.headline)}</h4>${explanation}${facts}</section></div>`;
 }
 
 const dawnSteps = ['캐릭터 연출', '유저 경험 분석', '연계 퀘스트', '캐릭터 설계'];
@@ -118,12 +121,14 @@ function dawnWork(o, state) {
         <div class="v24-cast">${o.characters.map((person, i) => {
           const path = state.costume[i] ? person.alternate : person.image;
           return `<button type="button" class="v24-standing" data-act="character:${i}" data-preview="character:${i}" aria-pressed="${i === state.character}">
-            ${image(path, person.name + ' 외형 시안')}${text(person.name, 'strong')}</button>`;
+            ${image(path, person.name + ' 외형 시안')}${text(person.name, 'strong')}${text(person.role, 'small')}</button>`;
         }).join('')}</div><div data-dawn-voice aria-live="polite">${dawnSpeech(character, state.line)}</div>
-      </div><div class="v24-controls">${press('다음 대사', 'line:' + ((state.line + 1) % character.lines.length), undefined, character.lines.length === 1 ? 'disabled' : '')}${press('외형 바꾸기 · ' + character.name, 'costume:' + state.character, state.costume[state.character] || false)}${press('연출 처음으로', 'dawn-reset:0')}</div>
+      </div><div class="v24-controls">${press('다음 대사', 'next-line:0', undefined, character.lines.length === 1 ? 'disabled' : '')}${press('외형 바꾸기 · ' + character.name, 'costume:' + state.character, state.costume[state.character] || false)}${press('연출 처음으로', 'dawn-reset:0')}</div>
       <p class="v24-credit">기획서의 GPT 생성 외형 예시를 분리·투명화한 연출입니다.</p></div>
       <section class="v24-box"><h4>등장인물</h4><ul class="v24-roles">${o.characters.map(item => `<li><b>${escape(item.name)}</b> · ${escape(item.role)}<small>${escape(item.function)}</small></li>`).join('')}</ul>
-      <h4>${escape(o.quest_prompt)}</h4><div class="v24-controls quest-choices">${o.choices.map((choice, i) => press(choice, 'step:' + (i + 1))).join('')}</div></section></div>`;
+      <div class="quest-preview"><h4>세 번의 만남으로 달라지는 관계</h4>${list(o.quest.map(item => item.greeting), 'quest-milestones')}</div>
+      <h4>${escape(o.quest_prompt)}</h4><div class="v24-controls">${press('수락', 'step:2')}${press('나중에', 'quest-later:0')}</div>
+      <p class="v24-credit" data-quest-response role="status"></p></section></div>`;
   } else if (state.step === 1) {
     body = `<div class="v24-box"><h4>문제로 느낀 지점과 보완 범위</h4><dl class="v24-compare">${o.analysis.map(item => `<div><dt>${escape(item.issue)}</dt><dd>${escape(item.scope)}</dd></div>`).join('')}</dl></div>`;
   } else if (state.step === 2) {
@@ -136,29 +141,37 @@ function dawnWork(o, state) {
   } else {
     body = `<div class="v24-split">${o.characters.map(item => `<section class="v24-box"><h4>${escape(item.name)} · ${escape(item.role)}</h4>${text(item.function)}${text(item.trait)}${text(item.image_credit, 'small')}</section>`).join('')}</div>`;
   }
-  return `${sectionTabs(dawnSteps, state.step)}<div class="v24-local">${body}</div>${stepFooter(dawnSteps, state.step)}`;
+  return `${sectionTabs(dawnSteps, state.step)}<div class="v24-local">${body}</div>`;
+}
+
+function tarotInterpretation(card) {
+  return `<p class="v24-credit">${escape(card.position)} · ${escape(card.title)}</p>
+    <h4>${escape(card.keyword)}</h4>${text(card.result)}`;
 }
 
 function tarotWork(o, state) {
-  const card = o.cards[state.card];
-  const question = state.question >= 0 ? o.questions[state.question] : o.questions.find(item => item.label === card.position);
-  return `<div class="v24-split v24-tarot">
-    <div class="v24-deck" data-deal><div class="v24-cards">${o.cards.map((item, i) =>
-      `<button type="button" class="v24-card" data-act="card:${i}" aria-pressed="${i === state.card}" style="--deal:${i * 180}ms">
-        <span class="v24-card-face">${image(item.image, item.title + ' 카드 원문 이미지')}</span>
-        <strong>${escape(item.position)} · ${escape(item.title)}</strong></button>`
-    ).join('')}</div><div class="v24-controls">${press('카드 다시 펼치기', 'deal:0')}${press('등장 건너뛰기', 'skip-deal:0')}</div></div>
-    <section class="v24-box"><h4>카드에서 인물의 설정으로</h4><p data-tarot-question>${escape(question?.question)}</p>
-    <strong class="v24-accent">${escape(card.keyword)}</strong>${text(card.result)}${text(o.example_label, 'small')}${flow(o.flow)}</section></div>
-    <div class="v24-controls v24-questions" aria-label="일곱 가지 질문">${o.questions.map((item, i) =>
-      `<button type="button" data-act="question:${i}" aria-pressed="${i === state.question || (state.question < 0 && item.label === card.position)}">
-        <b>${escape(item.label)}</b><small>${escape(item.question)}</small></button>`).join('')}</div>
-    <dl class="v24-facts tarot-facts">${o.stats.map(item => `<div><dt>${escape(item.value)}</dt><dd>${escape(item.label)}</dd></div>`).join('')}</dl>
-    <p class="v24-credit">활동 수치는 타로 분석 원문 2.1의 기록 기준입니다.</p>
-    ${includeReviewAssets && o.relationship_cards?.length ? `<details class="v24-box">
-      <summary>관계 해석 예시 카드 4장</summary>
-      <div class="v24-relationship-cards">${o.relationship_cards.map((path, i) => image(path, '관계 해석 예시 카드 ' + (i + 1))).join('')}</div>
-    </details>` : ''}`;
+  return `<div class="tarot-stage"><section class="tarot-method" aria-labelledby="tarot-method-heading">
+    <h4 id="tarot-method-heading">인물을 만드는 일곱 가지 질문</h4>${flow(o.flow)}
+    <dl class="tarot-prompts">${o.questions.map(item => `<div><dt>${escape(item.label)}</dt><dd>${escape(item.question)}</dd></div>`).join('')}</dl>
+  </section>
+  <section class="tarot-example" aria-labelledby="tarot-example-heading">
+    <h4 id="tarot-example-heading">가상 리딩 · 성향에서 현재까지</h4>
+    ${text(o.example_label, 'small')}
+    <div class="v24-split v24-tarot">
+      <div class="v24-deck" data-deal><div class="v24-cards">${o.cards.map((item, i) =>
+        `<button type="button" class="v24-card" data-act="card:${i}" aria-pressed="${i === state.card}" style="--deal:${i * 150}ms">
+          <span class="v24-card-face">${image(item.image, item.title + ' 카드 원문 이미지')}</span>
+          <strong>${escape(item.title)}</strong><small>${escape(item.position)}</small></button>`
+      ).join('')}</div><div class="v24-controls">${press('카드 다시 펼치기', 'deal:0')}${press('등장 건너뛰기', 'skip-deal:0')}</div></div>
+      <div class="v24-box tarot-interpretation" aria-live="polite">${o.cards.map((card, i) =>
+        `<div data-card-result="${i}" aria-hidden="${i !== state.card}">${tarotInterpretation(card)}</div>`).join('')}</div></div>
+  </section></div>
+  <dl class="v24-facts tarot-facts">${o.stats.map(item => `<div><dt>${escape(item.value)}</dt><dd>${escape(item.label)}</dd></div>`).join('')}</dl>
+  <p class="v24-credit">활동 수치는 타로 분석 원문 2.1의 기록 기준입니다.</p>
+  ${includeReviewAssets && o.relationship_cards?.length ? `<details class="v24-box">
+    <summary>관계 분석 예시 카드 4장</summary>
+    <div class="v24-relationship-cards">${o.relationship_cards.map((path, i) => image(path, '관계 분석 예시 카드 ' + (i + 1))).join('')}</div>
+  </details>` : ''}`;
 }
 
 function avatar(o, item) {
@@ -169,33 +182,39 @@ function avatar(o, item) {
   return `<span class="v24-avatar ${griever ? 'is-griever' : ''}" aria-hidden="true"><span>${griever ? 'G' : 'W.C.K.D.'}</span>${image(path, '')}</span>`;
 }
 
+function dialogueFor(scene) {
+  return scene.messages.filter(item => item.kind !== 'tweet');
+}
+
 function botMessages(o, state) {
-  const scene = o.scenes[state.scene];
-  return scene.messages.map((item, i) => `<li class="v24-message ${item.kind === 'system' ? 'system-message' : ''}" ${i >= state.visible ? 'hidden' : ''}>
+  return dialogueFor(o.scenes[state.scene]).map((item, i) => `<li class="v24-message ${item.kind === 'system' ? 'system-message' : ''}" ${i >= state.visible ? 'hidden' : ''}>
     ${avatar(o, item)}<div><b>${escape(item.speaker)}</b>${text(item.text)}
       <small>${escape(item.origin === 'source_exact' ? item.source : '사용자 지정 대사')}</small></div></li>`).join('');
 }
 
 function botWork(o, state) {
   const scene = o.scenes[state.scene];
-  return `<div class="v24-controls" aria-label="콘셉트 봇 장면">${o.scenes.map((item, i) => press(item.title, 'scene:' + i, i === state.scene)).join('')}</div>
-    <div class="v24-bot v24-local">
+  const posts = scene.messages.filter(item => item.kind === 'tweet');
+  return `<div class="v24-bot v24-local">
       <aside class="v24-feed" aria-label="연출용 X 타임라인"><header>${avatar(o, {kind:'profile'})}<div><b>W.C.K.D. 관측 기록</b><small>연출용 재구성 타임라인</small></div></header>
-        <ol>${scene.messages.map(item => `<li>${avatar(o,item)}<div><b>${escape(item.speaker)}</b>${text(item.text)}<span aria-label="답글, 재게시, 마음, 조회 아이콘">◌　⟳　♡　▥</span></div></li>`).join('')}</ol></aside>
+        <p class="feed-intro">미로를 관측하는 연구 조직의 공용 계정. 같은 W.C.K.D. 인장 뒤에서 연구원들의 목소리가 교차합니다.</p>
+        ${posts.length ? `<ol>${posts.map(item => `<li>${avatar(o, item)}<div><b>${escape(item.speaker)}</b>${text(item.text)}<small>사용자 지정 게시 문구</small></div></li>`).join('')}</ol>` : ''}
+        <div class="v24-controls" aria-label="콘셉트 봇 장면">${o.scenes.map((item, i) => press(item.title, 'scene:' + i, i === state.scene)).join('')}</div>
+      </aside>
       <section class="v24-chat" style="--scene:url('${localAsset(o.background) ? escape(o.background) : ''}')">
         <h4>${escape(scene.title)}</h4><ol data-bot-messages>${botMessages(o,state)}</ol>
-        <div class="v24-chat-controls"><span role="status" data-bot-count>${state.visible} / ${scene.messages.length}개 대사</span>
+        <div class="v24-chat-controls"><span role="status" data-bot-count>${state.visible} / ${dialogueFor(scene).length}개 대사</span>
         <div class="v24-controls">${press('다시 재생','replay:0')}${press('다음 대사','message:0')}${press('전체 대화','skip:0')}</div></div></section>
     </div>
     <p class="v24-credit">${escape(o.scene_label)}. 실제 반응 수치는 표시하지 않습니다.</p>
     <details class="v24-box"><summary>군상극의 설계와 등장인물</summary><p>같은 실험을 마주한 연구원들이 확신, 피로, 윤리적 갈등을 서로 다른 말투로 드러냅니다. 사용자 지정 익명 대사를 특정 등장인물의 실제 발화로 연결하지 않습니다.</p><ul class="v24-roles">${o.cast.map(item => `<li>${avatar(o,{kind:'profile'})}<b>${escape(item.name)}</b> · ${escape(item.role)}${text(item.stance, 'small')}</li>`).join('')}</ul></details>`;
 }
 
-function commonDiagram(id, title, summary, path, alt) {
+function commonDiagram(id, title, summary, path, alt, readable) {
   return `<section id="${id}" class="v24-box v24-common-item" aria-labelledby="${id}-heading">
     <h4 id="${id}-heading" tabindex="-1">${title}</h4>
     ${text(summary)}
-    ${figure(path, alt, '창작 원문 발췌')}
+    ${readable}
     <details class="v24-diagram-detail">
       <summary>${title} 크게 보기</summary>
       ${localAsset(path) ? `<div class="v24-diagram-scroll" tabindex="0" role="region" aria-label="${title} 확대 이미지">${image(path, alt)}</div>` : ''}
@@ -219,8 +238,11 @@ function creativeWork(o, state) {
       </section>
     </div>
     <div class="v24-story-common">
-      ${commonDiagram('story-relationships', '공통 인물 관계도', o.relationship_summary, o.relationship, '아라트·라다·파파리모의 관계도')}
-      ${commonDiagram('story-events', '공통 사건 흐름', o.events_summary, o.events, '동료 루트 사건 흐름도')}
+      ${commonDiagram('story-relationships', '공통 인물 관계도', o.relationship_summary, o.relationship, '아라트·라다·파파리모의 관계도',
+        `<ul class="story-roles">${o.relationship_roles.map(item => text(item, 'li')).join('')}</ul>
+        <dl class="story-edges">${o.relationship_edges.map(edge => `<div><dt>${escape(edge.people)}</dt><dd>${flow(edge.steps)}</dd></div>`).join('')}</dl>
+        <p class="v24-credit">관계의 변화는 동료 루트 기준입니다.</p>`)}
+      ${commonDiagram('story-events', '공통 사건 흐름', o.events_summary, o.events, '동료 루트 사건 흐름도', list(o.event_steps, 'story-events'))}
       <section class="v24-box" aria-label="대표 서사 설계 사례"><h4>대표 서사 설계 사례</h4>
         ${o.cases.map(item => `<article class="v24-story-note"><h5>${escape(item.title)}</h5>${text(item.body)}</article>`).join('')}
         ${includeReviewAssets || !o.group_image?.startsWith('assets/source-extract/') ? `<details class="v24-diagram-detail">
@@ -234,12 +256,11 @@ const renderers = { who: teamWork, cats: teamWork, dawn: dawnWork, tarot: tarotW
 
 function freshState() {
   return { step: 0, mode: 0, line: 0, all: false, character: 0, costume: [false, false], quest: 0,
-    card: 0, question: -1, scene: 0, visible: 1, person: 0 };
+    card: 0, scene: 0, visible: 1, person: 0 };
 }
 
 function mount(root, data, key) {
   const o = data[key];
-  const group = projects.includes(key) ? projects : creativeWorks;
   const state = freshState();
   let replay;
   let pendingPreview;
@@ -251,7 +272,7 @@ function mount(root, data, key) {
       chatObserver.disconnect();
       playedScenes.add(state.scene);
       if (motion.matches) {
-        state.visible = o.scenes[state.scene].messages.length;
+        state.visible = dialogueFor(o.scenes[state.scene]).length;
         updateMessages();
       } else replayScene();
     }, { threshold: 0.12 })
@@ -259,10 +280,8 @@ function mount(root, data, key) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
   const parts = [
-    `<div class="v24-case-switch" aria-label="다른 작업물">${group.map((entry, i) =>
-      `<button type="button" data-open-case="${i}" aria-pressed="${entry === key}">${escape(data[entry].title)}</button>`
-    ).join('')}</div>`,
-    `<header class="v24-title"><p>${escape(o.type)}</p><h3>${escape(o.headline || o.title)}</h3>${text(o.summary)}</header>`,
+    `<header class="v24-title"><p>${escape(o.type)}</p><h3>${escape(o.title)}</h3>
+      ${o.headline ? `<p class="work-judgment">${escape(o.headline)}</p>` : ''}${text(o.summary)}</header>`,
     '<div data-v24-body></div>', readMore(data,key)
   ];
   root.classList.add('v24-case');
@@ -270,31 +289,29 @@ function mount(root, data, key) {
   root.innerHTML = parts.join('');
   const body = root.querySelector('[data-v24-body]');
 
-  function draw({ focus, animation, top, jump = false } = {}) {
-    const tabScroll = body.querySelector('.v24-tabs')?.scrollLeft ?? 0;
+  function draw({ focus, animation, top } = {}) {
+    const tabs = body.querySelector('.v24-tabs');
     chatObserver?.disconnect();
-    body.innerHTML = renderers[key](o, state, key);
-    if (chatObserver && inPortraitBook()) chatObserver.observe(body.querySelector('.v24-chat'));
-    if (inPortraitBook()) {
-      const tabs = body.querySelector('.v24-tabs');
-      if (tabs) {
-        tabs.scrollLeft = tabScroll;
-        const active = tabs.querySelector('[aria-current="step"]');
-        if (active) {
-          const a = active.getBoundingClientRect();
-          const b = tabs.getBoundingClientRect();
-          if (a.left < b.left || a.right > b.right) tabs.scrollLeft += a.left - b.left - 10;
-        }
+    if (tabs) {
+      const template = document.createElement('template');
+      template.innerHTML = renderers[key](o, state, key);
+      for (const [i, button] of [...tabs.querySelectorAll('button')].entries()) {
+        if (i === state.step) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
       }
+      body.querySelector('.v24-local').replaceWith(template.content.querySelector('.v24-local'));
+    } else {
+      body.innerHTML = renderers[key](o, state, key);
+    }
+    if (chatObserver && inPortraitBook()) chatObserver.observe(body.querySelector('.v24-chat'));
+    if (top && inPortraitBook() && tabs) {
+      const active = tabs.querySelector('[aria-current="step"]');
+      const a = active.getBoundingClientRect();
+      const b = tabs.getBoundingClientRect();
+      if (a.left < b.left || a.right > b.right) tabs.scrollLeft += a.left - b.left - 10;
     }
     if (top) {
-      const stepTabs = body.querySelector('[aria-current="step"]');
-      stepTabs?.focus({ preventScroll: true });
-      if (inPortraitBook() && stepTabs) {
-        if (jump) stepTabs.closest('.v24-tabs').scrollIntoView({ block: 'start', behavior: 'instant' });
-      } else if (stepTabs && !document.documentElement.classList.contains('pinned-portfolio')) {
-        stepTabs.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-      }
+      tabs?.querySelector('[aria-current="step"]')?.focus({ preventScroll: true });
     } else if (focus) {
       (body.querySelector(`[data-act="${focus}"]:not([disabled])`) ||
         body.querySelector('[aria-pressed="true"]'))?.focus({ preventScroll: true });
@@ -302,15 +319,15 @@ function mount(root, data, key) {
     if (animation && !motion.matches) {
       const element = body.querySelector('.v24-local') || body.firstElementChild;
       if (inPortraitBook()) {
-        element?.classList.add('portrait-reveal');
-      } else element?.animate([{ opacity: .65, transform: `translateX(${animation * 8}px)` }, { opacity: 1, transform: 'none' }],
+        element?.querySelector('.v24-figure img, .v24-who-vn, .v24-dawn-stage .v24-cast img')?.classList.add('portrait-reveal');
+      } else element?.animate([{ opacity: .65, transform: `translateY(${animation * 6}px)` }, { opacity: 1, transform: 'none' }],
         { duration: 240, easing: 'ease-out' });
     }
   }
 
   function updateMessages() {
     const list = [...body.querySelectorAll('.v24-message')];
-    const { messages } = o.scenes[state.scene];
+    const messages = dialogueFor(o.scenes[state.scene]);
     for (const [i, item] of list.entries()) {
       const reveal = item.hidden && i < state.visible;
       item.hidden = i >= state.visible;
@@ -324,15 +341,15 @@ function mount(root, data, key) {
 
   function replayScene() {
     clearInterval(replay);
-    const length = o.scenes[state.scene].messages.length;
+    const length = dialogueFor(o.scenes[state.scene]).length;
     state.visible = motion.matches ? length : 1;
     updateMessages();
-    if (motion.matches) return;
+    if (motion.matches || length <= 1) return;
     replay = setInterval(() => {
       state.visible++;
       updateMessages();
       if (state.visible >= length) clearInterval(replay);
-    }, 190);
+    }, 480);
   }
 
   function showPerson(index, commit) {
@@ -377,18 +394,39 @@ function mount(root, data, key) {
         state.step = index;
         state.line = 0;
         state.all = false;
-        draw({ top: true, animation: direction, jump: !control.closest('.v24-tabs') });
+        draw({ top: true, animation: direction });
         return;
       }
-      case 'character': state.character = index; state.line = 0; break;
+      case 'character':
+        if (state.character !== index) state.line = 0;
+        state.character = index;
+        break;
       case 'costume': state.costume[index] = !state.costume[index]; break;
       case 'dawn-reset': Object.assign(state, freshState()); break;
       case 'line': state.line = index; break;
+      case 'next-line': {
+        const lines = key === 'dawn' ? o.characters[state.character].lines : o.steps[state.step].dialogue;
+        state.line = (state.line + 1) % lines.length;
+        if (key === 'dawn') {
+          body.querySelector('[data-dawn-voice]').innerHTML = dawnSpeech(o.characters[state.character], state.line);
+          return;
+        }
+        break;
+      }
       case 'all': state.all = !state.all; break;
       case 'mode': state.mode = index; break;
       case 'quest': state.quest = index; break;
-      case 'card': state.card = index; state.question = -1; break;
-      case 'question': state.question = index; break;
+      case 'quest-later':
+        body.querySelector('[data-quest-response]').textContent = '캐릭터 대화를 계속 볼 수 있습니다.';
+        return;
+      case 'card': {
+        state.card = index;
+        body.querySelectorAll('.v24-card').forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+        body.querySelectorAll('[data-card-result]').forEach((result, i) => result.setAttribute('aria-hidden', String(i !== index)));
+        if (!motion.matches) control.querySelector('.v24-card-face').animate(
+          [{ transform: 'rotateY(-11deg)' }, { transform: 'rotateY(8deg)' }], { duration: 270, easing: 'ease-out' });
+        return;
+      }
       case 'person':
         state.person = index;
         pendingPreview = undefined;
@@ -407,14 +445,14 @@ function mount(root, data, key) {
       case 'scene':
         clearInterval(replay);
         state.scene = index;
-        state.visible = motion.matches ? o.scenes[index].messages.length : 1;
+        state.visible = motion.matches ? dialogueFor(o.scenes[index]).length : 1;
         break;
       case 'message':
       case 'skip': {
         clearInterval(replay);
         playedScenes.add(state.scene);
         chatObserver?.disconnect();
-        const length = o.scenes[state.scene].messages.length;
+        const length = dialogueFor(o.scenes[state.scene]).length;
         state.visible = action === 'skip' ? length : Math.min(length, state.visible + 1);
         updateMessages();
         return;
@@ -437,12 +475,11 @@ function mount(root, data, key) {
     if (inPortraitBook() && !motion.matches) {
       const targets = {
         character: ['.v24-standing[aria-pressed="true"] img', '[data-dawn-voice]'],
-        card: ['.v24-card[aria-pressed="true"] .v24-card-face', '.v24-tarot .v24-box'],
-        question: ['.v24-tarot .v24-box'], line: ['.v24-voice'],
+        line: ['.v24-voice'],
         mode: ['.v24-mode-local .v24-figure'], quest: ['.v24-compare']
       };
       (targets[action] || []).forEach(selector => body.querySelector(selector)?.classList.add(
-        action === 'card' && selector.includes('face') ? 'portrait-card-turn' : 'portrait-reveal'
+        'portrait-reveal'
       ));
     }
   });
@@ -465,7 +502,7 @@ function mount(root, data, key) {
       chatObserver?.disconnect();
     } else if (chatObserver && inPortraitBook() && !playedScenes.has(state.scene)) {
       chatObserver.observe(body.querySelector('.v24-chat'));
-    } else if (key === 'tarot' && !motion.matches && (!inPortraitBook() || !deckOpened)) {
+    } else if (key === 'tarot' && !motion.matches && !deckOpened) {
       deckOpened = true;
       const deck = body.querySelector('[data-deal]');
       deck.classList.remove('is-dealing');
@@ -474,7 +511,7 @@ function mount(root, data, key) {
     }
   }
   root.addEventListener('casevisibility', event => onVisibility(event.detail));
-  if (motion.matches && key === 'bot') state.visible = o.scenes[0].messages.length;
+  if (motion.matches && key === 'bot') state.visible = dialogueFor(o.scenes[0]).length;
   draw();
   if (!root.hidden) onVisibility(true);
 }
@@ -518,13 +555,22 @@ try {
   }
   const sources = document.querySelector('[data-v24-archive-sources]');
   if (sources) sources.innerHTML = Object.keys(sourceLabels).map(id => sourceLink(data,id)).join('');
-  const card = document.querySelector('a[data-case][href="#creative-panel-2"] img');
-  if (card && includeReviewAssets && localAsset(data.creative.group_image)) {
-    card.closest('[data-overview]').classList.add('v24-overview');
-    card.dataset.fallback = card.getAttribute('src');
-    card.src = data.creative.group_image;
-    card.alt = '창작 캐릭터 관계 도식 또는 세 인물의 그룹 일러스트';
+  if (includeReviewAssets) {
+    const thumbnails = [
+      [data.tarot.cards[0].image, '가상 리딩 예시에 사용한 완드 5 카드'],
+      [data.bot.avatars.researcher, '연구원 공용 W.C.K.D. 인장'],
+      [data.creative.characters[0].image, '기획자가 직접 그린 라다 콘셉트 원화']
+    ];
+    thumbnails.forEach(([path, alt], i) => {
+      const card = document.querySelector(`a[data-case][href="#creative-panel-${i}"] img`);
+      if (!card || !localAsset(path)) return;
+      card.closest('[data-overview]').classList.add('v24-overview');
+      card.dataset.fallback = card.getAttribute('src');
+      card.src = path;
+      card.alt = alt;
+      card.classList.add('contain', 'creative-thumbnail');
+    });
   }
 } catch (error) {
-  console.error('V2.4 사례 데이터 읽기 실패', error);
+  console.error('V2.5 사례 데이터 읽기 실패', error);
 }

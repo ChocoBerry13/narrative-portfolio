@@ -1,0 +1,67 @@
+{
+  "identity": {
+    "file": "assets/icons/identity.png",
+    "source": "reference/complete-sticker-sheet.png",
+    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
+  },
+  "perspective": {
+    "file": "assets/icons/perspective.png",
+    "source": "reference/complete-sticker-sheet.png",
+    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
+  },
+  "hotel": {
+    "file": "assets/icons/hotel.png",
+    "source": "reference/complete-sticker-sheet.png",
+    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
+  },
+  "cats": {
+    "file": "assets/icons/cats.png",
+    "source": "reference/complete-sticker-sheet.png",
+    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
+  },
+  "dawn": {
+    "file": "assets/icons/dawn.png",
+    "source": "reference/complete-sticker-sheet.png",
+    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
+  },
+  "tarot": {
+    "file": "assets/icons/tarot.png",
+    "source": "reference/complete-sticker-sheet.png",
+    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
+  },
+  "bot": {
+    "file": "assets/icons/bot.png",
+    "source": "user supplied W.C.K.D. logo",
+    "method": "original logo on rounded white-edged sticker"
+  },
+  "creative": {
+    "file": "assets/icons/creative.png",
+    "source": "reference/complete-sticker-sheet.png",
+    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
+  },
+  "work": {
+    "file": "assets/icons/work.png",
+    "source": "reference/complete-sticker-sheet.png",
+    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
+  },
+  "game": {
+    "file": "assets/icons/game.png",
+    "source": "reference/complete-sticker-sheet.png",
+    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
+  },
+  "archive": {
+    "file": "assets/icons/archive.png",
+    "source": "reference/complete-sticker-sheet.png",
+    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
+  },
+  "castle": {
+    "file": "assets/icons/castle.png",
+    "source": "reference/complete-sticker-sheet.png",
+    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
+  },
+  "airship": {
+    "file": "assets/icons/airship.png",
+    "source": "reference/complete-sticker-sheet.png",
+    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
+  }
+}
