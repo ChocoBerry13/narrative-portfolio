@@ -17,36 +17,56 @@ function mapImage(name, className = '') {
   return image;
 }
 
+const workRoutes = {
+  hotel: 'project-panel-0', cats: 'project-panel-1', dawn: 'project-panel-2',
+  tarot: 'creative-panel-0', bot: 'creative-panel-1', creative: 'creative-panel-2'
+};
+let mapSelection = '';
+
 async function loadWorldMap() {
   try {
-    const response = await fetch('data/map-data.json');
+    const [response, iconResponse] = await Promise.all([
+      fetch('data/map-data.json'), fetch('data/map-icon-bounds.json')
+    ]);
     if (!response.ok) throw new Error('Map data unavailable');
     const regions = await response.json();
+    const bounds = iconResponse.ok ? await iconResponse.json() : {};
     const routes = { perspective: 'philosophy', work: 'professional', games: 'player' };
     const fragment = document.createDocumentFragment();
     regions.forEach((region, index) => {
-      const link = document.createElement('a');
-      link.className = 'worldmap-region' + (region.icons.length > 1 ? ' is-multi' : '');
-      link.href = '#' + (routes[region.id] ?? region.id);
+      const section = document.createElement('div');
+      section.className = 'worldmap-region' + (region.icons.length > 1 ? ' is-multi' : '');
+      const route = routes[region.id] ?? region.id;
       for (const coordinate of ['x', 'y', 'w', 'h', 'mx', 'my', 'mw', 'mh']) {
-        link.style.setProperty('--' + coordinate, region[coordinate] + '%');
+        section.style.setProperty('--' + coordinate, region[coordinate] + '%');
       }
-      const title = document.createElement('span');
+      const title = document.createElement('a');
+      title.href = '#' + route;
       title.className = 'worldmap-region-title';
+      title.setAttribute('aria-describedby', 'map-hint-' + route);
       const number = document.createElement('span');
       number.className = 'worldmap-region-number';
-      number.textContent = String(index + 1);
+      number.textContent = String(index + 1).padStart(2, '0');
       number.setAttribute('aria-hidden', 'true');
       title.append(number, region.name);
       const icons = document.createElement('span');
       icons.className = 'worldmap-icons';
       region.icons.forEach(([name, label], i) => {
-        const sticker = document.createElement('span');
+        const target = workRoutes[name];
+        const sticker = document.createElement(target ? 'a' : 'span');
         sticker.className = 'worldmap-sticker';
+        if (target) sticker.href = '#' + target;
+        const art = document.createElement('span');
+        art.className = 'worldmap-art';
         const image = mapImage(name);
+        const [scale, x, y] = bounds[name] ?? [1, 0, 0];
+        image.style.setProperty('--ink-scale', scale);
+        image.style.setProperty('--ink-x', x + '%');
+        image.style.setProperty('--ink-y', y + '%');
         image.style.setProperty('--delay', i * 75 + 'ms');
-        sticker.append(image);
-        if (region.icons.length > 1) {
+        art.append(image);
+        sticker.append(art);
+        if (target) {
           const text = document.createElement('span');
           text.className = 'worldmap-icon-label';
           text.textContent = label;
@@ -56,10 +76,10 @@ async function loadWorldMap() {
       });
       const hint = document.createElement('span');
       hint.className = 'worldmap-hint';
+      hint.id = 'map-hint-' + route;
       hint.textContent = region.hint;
-      if (region.id === 'works') link.append(mapImage('castle', 'worldmap-castle'));
-      link.append(title, icons, hint);
-      fragment.append(link);
+      section.append(title, icons, hint);
+      fragment.append(section);
     });
     mapRegions.replaceChildren(fragment);
   } catch (error) {
@@ -94,12 +114,16 @@ function zoomWorldMap(id, complete) {
     complete();
     return;
   }
-  const centerX = region.offsetLeft + region.offsetWidth / 2;
-  const centerY = region.offsetTop + region.offsetHeight / 2;
+  const target = region.classList.contains('worldmap-region-title') ? region.parentElement : region;
+  const bounds = target.getBoundingClientRect();
+  const sceneBounds = mapScene.getBoundingClientRect();
+  const centerX = bounds.left - sceneBounds.left + bounds.width / 2;
+  const centerY = bounds.top - sceneBounds.top + bounds.height / 2;
   zoomLayer = mapScene.cloneNode(true);
   zoomLayer.classList.add('worldmap-zoom-layer');
   zoomLayer.setAttribute('aria-hidden', 'true');
   zoomLayer.inert = true;
+  zoomLayer.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
   zoomLayer.style.transformOrigin = centerX + 'px ' + centerY + 'px';
   mapScene.after(zoomLayer);
   mapScene.classList.add('is-zooming');
@@ -118,14 +142,16 @@ function zoomWorldMap(id, complete) {
   };
 }
 
-function rememberWorldMapScroll() {
+function rememberWorldMapScroll(id) {
+  mapSelection = id;
   mapScroll = window.scrollY;
 }
 
 function restoreWorldMapPosition(id, focus) {
   window.scrollTo({ top: mapScroll, behavior: 'instant' });
   if (!focus) return;
-  const region = mapRegions.querySelector('a[href="#' + id + '"]');
+  const target = chapterForHash(mapSelection) === id ? mapSelection : id;
+  const region = mapRegions.querySelector('a[href="#' + target + '"]');
   if (region) {
     const bounds = region.getBoundingClientRect();
     const headerHeight = document.querySelector('.site-header').offsetHeight;

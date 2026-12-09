@@ -3,6 +3,7 @@
 .worldmap-open .site-header :is(#site-nav, .menu-button, .worldmap-return),
 html:not(.worldmap-open) .worldmap-nav { display: none; }
 
+.worldmap-open .site-header { position: static; }
 .site-header .worldmap-nav { display: flex; gap: .3rem; flex-wrap: wrap; }
 .worldmap-nav a, .worldmap-return {
   display: inline-flex;
@@ -38,8 +39,8 @@ html:not(.worldmap-open) .worldmap-nav { display: none; }
 .worldmap-intro > p { font-size: .875rem; }
 .worldmap-byline { color: #873d30; font-weight: 750; }
 .worldmap-viewport {
-  width: min(96%, 1600px, calc((100svh - 242px) * 1600 / 650));
-  min-width: min(100%, 900px);
+  width: min(96%, 1440px, calc((100svh - 248px) * 1600 / 650));
+  min-width: min(96%, 900px);
   margin-inline: auto;
   overflow: clip;
 }
@@ -68,7 +69,9 @@ html:not(.worldmap-open) .worldmap-nav { display: none; }
   text-decoration: none;
   isolation: isolate;
 }
-.worldmap-region:focus-visible { outline-offset: -1px; }
+.worldmap-region-title::before { content: ''; position: absolute; inset: 0; border-radius: 1rem; }
+.worldmap-region-title:focus-visible::before { outline: 2px solid #a34f3e; outline-offset: -2px; }
+.worldmap-sticker:focus-visible { outline: 2px solid #a34f3e; outline-offset: 3px; border-radius: .4rem; }
 .worldmap-region-title {
   display: flex;
   align-items: center;
@@ -84,6 +87,7 @@ html:not(.worldmap-open) .worldmap-nav { display: none; }
   font-weight: 780;
   line-height: 1.3;
   white-space: nowrap;
+  text-decoration: none;
 }
 .worldmap-region-number {
   display: grid;
@@ -101,20 +105,38 @@ html:not(.worldmap-open) .worldmap-nav { display: none; }
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   align-items: stretch;
-  flex: 0 1 57%;
+  flex: 0 1 68%;
   gap: .16rem;
   width: min(96%, 32rem);
   min-height: 0;
 }
-.worldmap-sticker { display: flex; flex-direction: column; align-items: center; justify-content: end; min-width: 0; min-height: 0; }
-.worldmap-sticker img {
-  width: 100%;
-  height: 0;
+.worldmap-sticker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .3rem;
+  min-width: 0;
   min-height: 0;
-  flex: 1 1 auto;
+  text-decoration: none;
+}
+a.worldmap-sticker { position: relative; z-index: 2; }
+.worldmap-art {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+.worldmap-sticker img {
+  display: block;
+  width: min(91cqw, 93cqh);
+  height: min(91cqw, 93cqh);
+  max-width: none;
   object-fit: contain;
+  translate: calc(var(--ink-x, 0%) * var(--ink-scale, 1)) calc(var(--ink-y, 0%) * var(--ink-scale, 1));
+  scale: var(--ink-scale, 1);
   transition: transform .22s cubic-bezier(.2,.65,.25,1);
-  transform-origin: center 75%;
 }
 .worldmap-icon-label {
   padding: .12rem .35rem;
@@ -139,26 +161,24 @@ html:not(.worldmap-open) .worldmap-nav { display: none; }
   line-height: 1.18;
   transition: opacity .18s;
 }
-.worldmap-region:focus-visible .worldmap-hint { opacity: 1; }
-.worldmap-region:focus-visible .worldmap-sticker img {
-  transform: translateY(-6px) scale(1.04);
+.worldmap-region:focus-within .worldmap-hint { opacity: 1; }
+.worldmap-region:focus-within .worldmap-sticker img,
+.worldmap-region:active .worldmap-sticker img {
+  transform: translateY(-5px) scale(1.04);
   transition-delay: var(--delay, 0ms);
 }
 @media (hover: hover) and (pointer: fine) {
-  .worldmap-region:hover .worldmap-hint { opacity: 1; }
+  .worldmap-region:hover .worldmap-hint {
+    opacity: 1;
+    background: #fff9e9;
+    border-radius: .55rem;
+    padding-inline: .45rem;
+  }
   .worldmap-region:hover .worldmap-sticker img {
     transform: translateY(-6px) scale(1.04);
     transition-delay: var(--delay, 0ms);
   }
 }
-.worldmap-castle, .worldmap-compass, .worldmap-airship {
-  position: absolute;
-  pointer-events: none;
-  object-fit: contain;
-}
-.worldmap-castle { z-index: -1; top: -5%; right: 13%; width: 37%; height: 57%; opacity: .83; }
-.worldmap-compass { width: 6%; right: .4%; bottom: 2%; opacity: .75; }
-.worldmap-airship { width: 7.5%; height: 15%; left: 14%; top: 0; }
 .worldmap-instruction { padding: .25rem .65rem; text-align: center; color: #654e40; font-size: .875rem; }
 .worldmap-fallback-link { display: inline-flex; min-height: 44px; align-items: center; margin: .5rem; }
 
@@ -169,30 +189,20 @@ html:not(.worldmap-open) .worldmap-nav { display: none; }
   .worldmap-open .site-header .worldmap-nav { justify-content: flex-start; }
   .worldmap-nav a, .worldmap-return { padding-inline: .55rem; }
   .worldmap-intro h1 { font-size: clamp(1.32rem, 4.7vw, 2.25rem); }
-  .worldmap-viewport { width: min(97%, 630px); min-width: 0; }
+  .worldmap-viewport { width: min(97%, 680px); min-width: 0; }
   .worldmap-scene { aspect-ratio: 800 / 1800; background-image: url('assets/map/portrait.svg'); }
   .worldmap-region { inset: var(--my) auto auto var(--mx); width: var(--mw); height: var(--mh); gap: .13rem; }
   .worldmap-region-title { font-size: clamp(.86rem, 3.5vw, 1.28rem); }
   .worldmap-icons { flex-basis: 62%; gap: .16rem; }
   .worldmap-icon-label { font-size: clamp(.675rem, 2.7vw, .95rem); }
   .worldmap-hint { opacity: 1; font-size: clamp(.655rem, 2.8vw, .875rem); }
-  .worldmap-castle { top: 0; }
-  .worldmap-airship, .worldmap-compass { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .worldmap-sticker img, .worldmap-hint { transition: none; }
-  .worldmap-region:focus-visible .worldmap-sticker img, .worldmap-region:hover .worldmap-sticker img { transform: none; }
+  .worldmap-region:is(:focus-within, :hover, :active) .worldmap-sticker img { transform: none; }
 }
 
 .worldmap-viewport { position: relative; }
 .worldmap-zoom-layer { position: absolute; inset: 0; pointer-events: none; }
 .worldmap-scene.is-zooming { background-image: none; }
-.worldmap-scene.is-zooming :is(.worldmap-region > *, .worldmap-airship, .worldmap-compass) { visibility: hidden; }
-.worldmap-sticker img { scale: 1.22; }
-.worldmap-region.is-multi .worldmap-sticker img { scale: 1.13; }
-.worldmap-icons { row-gap: .12rem; }
-.worldmap-sticker { gap: .3rem; }
-@media (orientation: landscape) and (min-width: 761px) {
-  .worldmap-region:is([href="#identity"], [href="#philosophy"]) .worldmap-region-title { order: 1; }
-  .worldmap-region:is([href="#identity"], [href="#philosophy"]) .worldmap-hint { order: 2; }
-}
+.worldmap-scene.is-zooming .worldmap-region > * { opacity: 0; }

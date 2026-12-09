@@ -349,19 +349,21 @@ document.addEventListener('click', event => {
     return;
   }
   const id = hash.slice(1);
-  const index = chapterIds.indexOf(id);
+  const fromMap = coverActive && mapRegions.contains(link);
+  const chapterId = fromMap ? chapterForHash(id) : id;
+  const index = chapterIds.indexOf(chapterId);
   if (index < 0) return;
   event.preventDefault();
   setMenu();
   manualNavigation = true;
   userScrolling = false;
   const enter = () => {
-    if (location.hash !== hash) history.pushState({ portfolioChapter: id }, '', hash);
+    if (location.hash !== hash) history.pushState({ portfolioChapter: chapterId }, '', hash);
     openChapter(id, index, true);
   };
   if (coverActive) {
-    rememberWorldMapScroll();
-    lastMapRegion = id;
+    rememberWorldMapScroll(id);
+    lastMapRegion = chapterId;
     zoomWorldMap(id, enter);
   } else enter();
 });

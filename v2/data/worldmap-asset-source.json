@@ -1,67 +1,54 @@
 {
-  "identity": {
-    "file": "assets/icons/identity.png",
-    "source": "reference/complete-sticker-sheet.png",
-    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
-  },
-  "perspective": {
-    "file": "assets/icons/perspective.png",
-    "source": "reference/complete-sticker-sheet.png",
-    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
-  },
-  "hotel": {
-    "file": "assets/icons/hotel.png",
-    "source": "reference/complete-sticker-sheet.png",
-    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
-  },
   "cats": {
     "file": "assets/icons/cats.png",
-    "source": "reference/complete-sticker-sheet.png",
-    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
-  },
-  "dawn": {
-    "file": "assets/icons/dawn.png",
-    "source": "reference/complete-sticker-sheet.png",
-    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
-  },
-  "tarot": {
-    "file": "assets/icons/tarot.png",
-    "source": "reference/complete-sticker-sheet.png",
-    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
-  },
-  "bot": {
-    "file": "assets/icons/bot.png",
-    "source": "user supplied W.C.K.D. logo",
-    "method": "original logo on rounded white-edged sticker"
-  },
-  "creative": {
-    "file": "assets/icons/creative.png",
-    "source": "reference/complete-sticker-sheet.png",
-    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
-  },
-  "work": {
-    "file": "assets/icons/work.png",
-    "source": "reference/complete-sticker-sheet.png",
-    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
+    "source": "기존 포트폴리오 assets/cats.jpg의 치즈색 고양이 얼굴을 수동 윤곽 크롭, 발바닥 도형 추가"
   },
   "game": {
     "file": "assets/icons/game.png",
-    "source": "reference/complete-sticker-sheet.png",
-    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
+    "source": "이전 게임 경험 스티커 + 벡터 주사위 추가"
   },
-  "archive": {
-    "file": "assets/icons/archive.png",
-    "source": "reference/complete-sticker-sheet.png",
-    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
+  "hotel": {
+    "file": "assets/icons/hotel.png",
+    "source": "이전 월드맵 최종 스티커 재사용, 투명 여백 정규화"
   },
-  "castle": {
-    "file": "assets/icons/castle.png",
-    "source": "reference/complete-sticker-sheet.png",
-    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
+  "tarot": {
+    "file": "assets/icons/tarot.png",
+    "source": "이전 월드맵 최종 스티커 재사용, 투명 여백 정규화"
   },
   "airship": {
     "file": "assets/icons/airship.png",
-    "source": "reference/complete-sticker-sheet.png",
-    "method": "redrawn map symbol, isolated alpha silhouette, transparent 512px canvas"
+    "source": "이전 월드맵 최종 스티커 재사용, 투명 여백 정규화"
+  },
+  "archive": {
+    "file": "assets/icons/archive.png",
+    "source": "이전 월드맵 최종 스티커 재사용, 투명 여백 정규화"
+  },
+  "identity": {
+    "file": "assets/icons/identity.png",
+    "source": "이번 작업에서 새로 생성한 지도용 상징 일러스트. 연구원은 실제 등장인물 초상이 아닌 익명 군상극 상징."
+  },
+  "work": {
+    "file": "assets/icons/work.png",
+    "source": "이전 월드맵 최종 스티커 재사용, 투명 여백 정규화"
+  },
+  "castle": {
+    "file": "assets/icons/castle.png",
+    "source": "이전 월드맵 최종 스티커 재사용, 투명 여백 정규화"
+  },
+  "dawn": {
+    "file": "assets/icons/dawn.png",
+    "source": "기존 사용자 승인 스티커 패치의 chaicha-masked.png + kala-unmasked.png 원화 조합, 재그림 없음"
+  },
+  "creative": {
+    "file": "assets/icons/creative.png",
+    "source": "사용자 제공 원화 기반 rada-portrait.png + arat-portrait.png + papalymo-portrait.png 조합, 재그림 없음"
+  },
+  "bot": {
+    "file": "assets/icons/bot.png",
+    "source": "이번 작업에서 새로 생성한 지도용 상징 일러스트. 연구원은 실제 등장인물 초상이 아닌 익명 군상극 상징."
+  },
+  "perspective": {
+    "file": "assets/icons/perspective.png",
+    "source": "이전 월드맵 최종 스티커 재사용, 투명 여백 정규화"
   }
 }
