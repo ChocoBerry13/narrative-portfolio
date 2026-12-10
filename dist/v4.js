@@ -53,33 +53,3 @@ for (const chooser of document.querySelectorAll('[data-choices]')) {
   });
   show(pinned);
 }
-
-const anchors = [...document.querySelectorAll('.chapter-links a')];
-const landmarks = [document.getElementById('map'), ...document.querySelectorAll('.chapter')];
-let scrolling = false;
-function markChapter() {
-  const marker = document.querySelector('.site-head').getBoundingClientRect().bottom + 90;
-  const current = landmarks.findLast(section => section.getBoundingClientRect().top <= marker);
-  for (const anchor of anchors) {
-    if (anchor.hash === '#' + current?.id) anchor.setAttribute('aria-current','location');
-    else anchor.removeAttribute('aria-current');
-  }
-  scrolling = false;
-}
-addEventListener('scroll', () => {
-  if (!scrolling) requestAnimationFrame(markChapter);
-  scrolling = true;
-}, {passive: true});
-markChapter();
-
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const reveal = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('reveal-in');
-        reveal.unobserve(entry.target);
-      }
-    }
-  }, {threshold: .12});
-  document.querySelectorAll('.chapter-header,.exhibit-header,.timeline,.region').forEach(el => reveal.observe(el));
-}

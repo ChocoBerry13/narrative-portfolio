@@ -6,6 +6,7 @@ import json
 DIST = Path(__file__).resolve().parents[1] / "dist"
 DATA = json.loads((DIST / "data/content.json").read_text())
 LINKS = json.loads((DIST / "data/v4-links.json").read_text())
+ESSAYS = json.loads((DIST / "data/v41-essays.json").read_text())
 STICKERS = {"who": "hotel", "cats": "cats", "dawn": "dawn", "tarot": "tarot",
             "bot": "bot", "story": "creative"}
 TITLES = {key: DATA["creative" if key == "story" else key]["title"] for key in STICKERS}
@@ -34,12 +35,39 @@ def sticker(name, eager=False):
     return img(f"assets/v4/{name}.png", "", "sticker", eager)
 
 
+CHAPTER_MARKS = dict(zip(CHAPTERS, ("identity", "perspective", "hotel", "creative", "work", "game", "archive")))
+
+
 def chapter(key, title, lead, body):
-    identifier = list(CHAPTERS).index(key) + 1
+    locations = {"map": "월드맵", **CHAPTERS}
+    stops = list(locations)
+    position = stops.index(key)
+    prior = stops[position - 1]
+    previous = link("← " + locations[prior], "#" + prior)
+    forward = stops[position + 1] if position + 1 < len(stops) else "map"
+    following = link(locations[forward] + " →", "#" + forward)
+    mark = img(f"assets/v4/{CHAPTER_MARKS[key]}.png", "", "chapter-mark")
     return f'''<section class="chapter" id="{key}" aria-labelledby="{key}-title">
-      <header class="chapter-header"><p class="eyebrow">{identifier:02d} / 07 · {CHAPTERS[key]}</p>
-      <h2 id="{key}-title" tabindex="-1">{esc(title)}</h2><p>{esc(lead)}</p></header>
-      {body}</section>'''
+      <header class="chapter-header"><div class="chapter-opening">
+      <p class="eyebrow chapter-ribbon">{position:02d} / 07 · {CHAPTERS[key]}</p>
+      <h2 id="{key}-title" tabindex="-1">{esc(title)}</h2><p>{esc(lead)}</p></div>
+      {mark}</header>
+      <div class="chapter-content">{body}</div>
+      <nav class="journey-nav" aria-label="{CHAPTERS[key]} 이전과 다음">
+        {previous}<span>{position:02d} / 07</span>{following}
+      </nav></section>'''
+
+
+def essay_library():
+    readings = []
+    for idx, essay in enumerate(ESSAYS, 1):
+        prose = "".join(text(paragraph) for paragraph in essay["paragraphs"])
+        readings.append(f'''<details class="essay" id="essay-{idx}">
+          <summary><span><strong>{esc(essay["title"])}</strong><small>{esc(essay["summary"])}</small></span>
+          <span class="essay-action" aria-hidden="true"></span></summary>
+          <div class="essay-reader">{prose}<button type="button" data-close-essay hidden>원문 접기</button></div>
+        </details>''')
+    return '<section class="essay-library" aria-labelledby="essays-title"><h3 id="essays-title">나의 기획 이야기</h3><div class="essay-grid">' + "".join(readings) + "</div>"
 
 
 def work(key, body):
@@ -152,7 +180,7 @@ def philosophy():
                for label,summary,body,im,ref,flow in entries]
     return chapter("philosophy","왜 게임 기획자인가","이야기를 전달하는 것을 넘어, 이야기를 경험하게 하는 일.",
       choices("view","네 가지 기획 관점",example,preview=True,output_cls="answer-split",
-              default="<h3>플레이어 경험</h3>"+steps(entries[0][-1])+"<p>네 가지 관점은 실제 기획 경험으로 이어집니다.</p>"))
+              default="<h3>플레이어 경험</h3>"+steps(entries[0][-1])+"<p>네 가지 관점은 실제 기획 경험으로 이어집니다.</p>")+essay_library())
 
 
 def who():
@@ -273,7 +301,8 @@ def archive():
     thumbs={"who":("v4/who-0-pdf-first-page.png","Who Am I 시나리오 기획서 표지"),"cats":("cats.jpg","야옹이는 못말려 실제 타이틀"),"dawn":("v4/dawn-0-pdf-first-page.png","황금의 유산 기획서 표지")}
     for k in STICKERS:
         art=img("assets/"+thumbs[k][0],thumbs[k][1],"archive-image") if k in thumbs else sticker(STICKERS[k])
-        boxes.append(f'<article class="{"featured" if k in thumbs else ""}">{art}<h3>{esc(TITLES[k])}</h3>'+docs(k)+"</article>")
+        badge = img(f"assets/v4/{STICKERS[k]}.png", "", "archive-badge") if k in thumbs else ""
+        boxes.append(f'<article class="{"featured" if k in thumbs else ""}">{art}{badge}<h3>{esc(TITLES[k])}</h3>'+docs(k)+"</article>")
     for label,ref in [("엔가든 7개 프로젝트","study/professional.html"),("TRPG 세션과 진행","study/trpg.html"),("게임 경험·레이드","study/game-experience.html")]:
         boxes.append(f"<article>{text(label,'h3')}{link('기록 열기',ref)}</article>")
     return chapter("archive","포트폴리오 모아보기","대표 작업을 먼저 확인하고, 관심 있는 원본 자료를 바로 열 수 있습니다.",
@@ -291,12 +320,15 @@ def render():
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>조소연 · 내러티브 기획자 포트폴리오</title>
 <meta name="description" content="조소연의 게임 기획, 시나리오, 캐릭터와 퀘스트 포트폴리오">
-<link rel="stylesheet" href="v4.css"><script type="module" src="v4.js"></script></head>
+<link rel="stylesheet" href="v4.css"><link rel="stylesheet" href="v41.css">
+<script type="module" src="v4.js"></script><script type="module" src="v41.js"></script></head>
 <body><a class="skip" href="#main">본문으로 이동</a>
 <header class="site-head"><div><a class="brand" href="#map">조소연 <span>내러티브 기획자</span></a>
 <nav class="chapter-links" aria-label="주제 이동">{nav}</nav>
 <nav class="utility" aria-label="빠른 이동"><a href="#map">월드맵</a><a href="#archive">모아보기</a></nav></div></header>
-<main id="main">{body}</main><footer><a href="#map">월드맵으로 돌아가기 ↑</a></footer>
+<main id="main">{body}</main>
+<a class="map-return" href="#map" aria-label="월드맵으로 돌아가기"><img src="assets/v4/compass.svg" alt=""><span>월드맵</span></a>
+<footer><a href="#map">월드맵으로 돌아가기 ↑</a></footer>
 </body></html>
 '''
 
