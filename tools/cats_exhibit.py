@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RECORDS = json.loads((ROOT / "dist/data/cats-contributions.json").read_text())
 
 
-def render_cats(data, *, img, text, work, metric, steps, choices, row, disclosure, timeline):
+def render_cats(data, *, img, text, work, metric, steps, choices, row, timeline, reader, details):
     d = data["cats"]
     source = "최종 발표용 편집 시연 v0.4 발췌 · 무음 · 참가자 표시 가림"
     def clip(key, poster, caption, timing):
@@ -81,18 +81,25 @@ def render_cats(data, *, img, text, work, metric, steps, choices, row, disclosur
        + image("tutorial","최종 시연의 튜토리얼 연습 공간","시연 04:45 · 튜토리얼 화면")
        + '<h5>학습과 영어 현지화</h5><p>역할 선택, 연습 HUD, 체험과 도전 안내를 기획·인계했습니다. 11/16 튜토리얼 3종 진입의 Unity QA는 당시 미실행이며 이후 병합과 별개입니다. 영어 타이틀·번역 시스템·문자열을 검수했고, 당시 1,241개 한글 문자열 검사 범위에서 잔여 한글 0건을 기록했습니다.</p></div></div>'
        '<p class="credit">이미지는 최종 발표용 팀 시연입니다. 전후 비교나 단독 구현 증빙으로 사용하지 않습니다.</p>'
-       + disclosure("이벤트·튜토리얼 시연 보기",'<div class="cats-comparison">'
-                    + clip("event","event","이벤트 HUD","04:05–04:24")
-                    + clip("tutorial","tutorial","튜토리얼 연습 장면","04:33–04:55")+'</div>')
-       + disclosure("설정 화면 보기",image("settings","세부 경기 설정 화면","발표용 시연 01:03 · 커스텀 설정")))
+       )
+    optional_modes = [
+        ("이벤트 시연", clip("event","event","이벤트 HUD","04:05–04:24")),
+        ("튜토리얼 시연", clip("tutorial","tutorial","튜토리얼 연습 장면","04:33–04:55")),
+        ("설정 화면", image("settings","세부 경기 설정 화면","발표용 시연 01:03 · 커스텀 설정"))
+    ]
 
     logs = []
     for group in RECORDS:
         entries = "".join(f'<li value="{i["order"]}"><span>{escape(i["period"])}</span><strong>{escape(i["title"])}</strong>'
                           f'<p>{escape(i["summary"])}</p></li>' for i in group["items"])
-        logs.append(disclosure(f'{group["category"]} · {len(group["items"])}개',f'<ol class="cats-log">{entries}</ol>'))
+        logs.append((f'{group["category"]} · {len(group["items"])}개',f'<ol class="cats-log">{entries}</ol>'))
     history = section("개인 기여 전체 기록 · 33개 작업 묶음",
          '<p>팀 기간표의 11/21까지 병합 집계는 PR 105건(76+29), PR을 거치지 않은 직접 병합 6건은 별도입니다. '
          '11/18–20의 PR 6건·직접 병합 6건·커밋 20건은 별도 기록 범위이며 합산하지 않습니다. 병합은 실행 QA와 별개입니다.</p>'
-         +"".join(logs),"cats-records")
-    return work("cats",hero+concept+production+play+research+interface+history)
+         +reader("contribution","개인 기여 분야",logs),"cats-records")
+    mode_panel = reader("cats-modes","게임 모드와 시연",[("게임 모드",play),*optional_modes])
+    return work("cats",reader("cats","야옹이는 못말려! 열람",[
+        ("개요",hero),("콘셉트 전환",concept),("제작 판단",production),("게임 모드",mode_panel),
+        ("경험 개선",reader("cats-ux","플레이 경험 개선",[("플레이테스트 분석",research),("HUD·튜토리얼·현지화",interface)])),
+        ("개인 기여",history),("게임 제작 및 모드 상세",details)
+    ]))
