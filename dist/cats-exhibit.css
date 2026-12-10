@@ -1,0 +1,66 @@
+#cats .cats-hero,
+#cats .cats-comparison,
+#cats .cats-production,
+#cats .cats-mode {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:start;
+  gap:clamp(.7rem,2.4vw,2rem);
+}
+#cats .cats-hero { grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr); }
+#cats .cats-logo {
+  width:min(15rem,75%);
+  height:auto;
+  margin:0 0 .5rem;
+}
+#cats h4 { margin:0 0 .48rem; }
+#cats h5 {
+  font-size:clamp(1rem,1.6vw,1.22rem);
+  line-height:1.3;
+  margin:.6rem 0 .25rem;
+}
+#cats .cats-section {
+  border-top:1px solid var(--world-line);
+  margin-top:clamp(1.4rem,3vw,2.75rem);
+  padding-top:clamp(1rem,2.4vw,1.8rem);
+}
+#cats .cats-image,#cats .cats-clip { margin:0; min-width:0; }
+#cats .cats-image img,#cats .cats-clip video,#cats .cats-video-fallback {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:contain;
+  background:#eee5d7;
+  border:1px solid var(--world-line);
+  border-radius:.28rem;
+}
+#cats .cats-clip video { background:#1d201e; }
+#cats .cats-comparison > div > .cats-image img { aspect-ratio:16/10; }
+#cats .cats-production .editorial { border-inline-start:2px solid #b77863; padding-inline-start:.85rem; }
+#cats .cats-production .cats-image { margin-top:.55rem; }
+#cats .cats-production .cats-image img {
+  width:min(100%,16rem);
+  aspect-ratio:3/2;
+  object-position:left center;
+  background:transparent;
+}
+#cats .cats-clip figcaption,
+#cats .cats-image figcaption,
+#cats .cats-video-error { color:var(--quiet); font-size:.82rem; margin-top:.28rem; line-height:1.5; }
+#cats .cats-mode { grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr); }
+#cats .cats-play .answers { padding:clamp(.6rem,1.3vw,1.1rem); }
+#cats .cats-log {
+  padding-left:2rem;
+  margin:.4rem 0;
+}
+#cats .cats-log li { padding:.38rem 0; border-bottom:1px solid var(--world-line); }
+#cats .cats-log li span { font-variant-numeric:tabular-nums; color:var(--quiet); margin-right:.4rem; }
+#cats .cats-records > p { max-width:82ch; }
+@media (max-width: 900px), (orientation: portrait) {
+  #cats .cats-hero,
+  #cats .cats-comparison,
+  #cats .cats-production,
+  #cats .cats-mode { grid-template-columns:minmax(0,1fr); }
+  #cats .cats-mode video { max-height:none; }
+}

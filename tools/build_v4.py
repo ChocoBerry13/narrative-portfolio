@@ -2,6 +2,7 @@
 from html import escape as esc
 from pathlib import Path
 import json
+from cats_exhibit import render_cats
 
 DIST = Path(__file__).resolve().parents[1] / "dist"
 DATA = json.loads((DIST / "data/content.json").read_text())
@@ -193,13 +194,8 @@ def who():
 
 
 def cats():
-    d=DATA["cats"]; s=d["steps"]
-    image=img(d["hero"],"야옹이는 못말려 실제 타이틀","exhibit-image")
-    lanes="".join(text(x["actor"],"h4")+steps(x["steps"]) for x in s[3]["lanes"])
-    modes=choices("modes","실제 모드별 HUD",[(row(m["label"],m["desc"]),img(m["image"],m["label"]+" 실제 플레이 HUD","exhibit-image")+text(m["desc"])) for m in s[4]["modes"]])
-    left=image+lanes+text(s[3]["headline"],"h4")+text(s[3]["body"])
-    right=text("실제 담당 업무","h4")+text(s[1]["headline"])+text(s[1]["body"])+text(s[4]["headline"],"h4")+modes+disclosure(s[2]["headline"],timeline(s[2]["timeline"]))
-    return work("cats",metric([(d["period"],"제작 기간"),(d["team"],"제작 팀"),("팀장","메인 콘셉트 기획")])+f'<div class="split"><div>{left}</div><div>{right}</div></div>')
+    return render_cats(DATA, img=img, text=text, work=work, metric=metric, steps=steps,
+                       choices=choices, row=row, disclosure=disclosure, timeline=timeline)
 
 
 def dawn():
@@ -320,8 +316,8 @@ def render():
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>조소연 · 내러티브 기획자 포트폴리오</title>
 <meta name="description" content="조소연의 게임 기획, 시나리오, 캐릭터와 퀘스트 포트폴리오">
-<link rel="stylesheet" href="v4.css"><link rel="stylesheet" href="v41.css">
-<script type="module" src="v4.js"></script><script type="module" src="v41.js"></script></head>
+<link rel="stylesheet" href="v4.css"><link rel="stylesheet" href="v41.css"><link rel="stylesheet" href="cats-exhibit.css">
+<script type="module" src="v4.js"></script><script type="module" src="v41.js"></script><script type="module" src="cats-exhibit.js"></script></head>
 <body><a class="skip" href="#main">본문으로 이동</a>
 <header class="site-head"><div><a class="brand" href="#map">조소연 <span>내러티브 기획자</span></a>
 <nav class="chapter-links" aria-label="주제 이동">{nav}</nav>
