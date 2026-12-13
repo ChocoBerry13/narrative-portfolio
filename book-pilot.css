@@ -1894,3 +1894,13 @@ html body.book-v51 #main > #works .bp-strength-link { grid-template-columns: 22p
   html body.book-v51 #main > #works .bp-strength-link { padding: 1px 2px; border-bottom: 0; }
   html body.book-v51 #main > #works .bp-strengths-head { margin-bottom: 0; }
 }
+/* '작품 보기' 버튼: 설명 줄 오른쪽 끝, 화살표 달린 주요 버튼 (2026-12-14) */
+html body.book-v51 #main > #works.s03 .s03-proof { grid-template-columns: minmax(0, 1fr) auto !important; grid-template-areas: "plate plate" "stamp stamp" "copy case" !important; }
+html body.book-v51 #main > #works.s03 .s03-proof > p { grid-area: copy; align-self: center; margin: 0 !important; }
+html body.book-v51 #main > #works.s03 .s03-proof > a.s03-label:not(.bp-plate-exhibit) { grid-area: case; align-self: center; justify-self: end; height: 42px !important; padding: 0 18px 0 20px !important; gap: 10px !important; font-size: 14.5px !important; }
+html body.book-v51 #main > #works.s03 .s03-proof > a.s03-label:not(.bp-plate-exhibit)::after { content: "\2192" !important; display: inline !important; position: static !important; font-size: 16px; transition: transform .15s; }
+html body.book-v51 #main > #works.s03 .s03-proof > a.s03-label:not(.bp-plate-exhibit):hover::after { transform: translateX(3px); }
+@media (max-width: 1199px) {
+  html body.book-v51 #main > #works.s03 .s03-proof { grid-template-areas: "plate plate" "stamp stamp" "copy copy" "case case" !important; }
+  html body.book-v51 #main > #works.s03 .s03-proof > a.s03-label:not(.bp-plate-exhibit) { justify-self: end; height: 36px !important; }
+}
