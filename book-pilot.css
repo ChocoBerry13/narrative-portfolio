@@ -1517,3 +1517,17 @@ html body.book-v51 #main .bp-phil [hidden] { display: none !important; }
   html body.book-v51 > nav.book-index .book-tab.book-tab:is(:hover, :focus-visible) { border-image-source: var(--v51-hover) !important; }
   html body.book-v51 > nav.book-index .book-tab.book-tab:is(.active, [aria-current=location]) { border-image-source: var(--v51-active) !important; }
 }
+/* 기획 관점: 요약 = 찢은 종이 메모, 주제 = 마스킹테이프 라벨 (사용자 코멘트 2026-12-14) */
+html body.book-v51 #main .bp-phil :is(.bp-phil-lead, .bp-phil-box) {
+  border: 0 !important; background: url("assets/v53-phil/torn-memo.svg") center / 100% 100% no-repeat !important;
+  padding: 14px 14px 14px 22px !important; filter: drop-shadow(0 2px 2px rgba(70, 40, 10, .22)); transform: rotate(-.7deg);
+}
+html body.book-v51 #main .bp-phil .bp-phil-card:nth-child(even) .bp-phil-lead { transform: rotate(.8deg); }
+html body.book-v51 #main .bp-phil .bp-phil-box { padding: 16px 18px 16px 26px !important; }
+html body.book-v51 #main .bp-phil .bp-phil-ribbon {
+  background: url("assets/v53-phil/tape-label.svg") center / 100% 100% no-repeat !important;
+  color: #fffaf0 !important; padding: 8px 26px 9px 20px !important; margin-left: -4px; transform: rotate(-1.2deg);
+  text-shadow: 0 1px 0 rgba(90, 30, 15, .35); filter: drop-shadow(0 1px 1.5px rgba(70, 40, 10, .25));
+}
+html body.book-v51 #main .bp-phil .bp-phil-ribbon > b { color: #ffe9cf !important; }
+html body.book-v51 #main .bp-phil .bp-phil-side .bp-phil-ribbon { padding: 10px 34px 11px 26px !important; }
