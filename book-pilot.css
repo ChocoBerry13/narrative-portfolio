@@ -1960,3 +1960,40 @@ html body.book-v51 #main > #works.s03 .bp-plate { margin-bottom: 0 !important; }
   html body.book-v51 #main > #works.s03 .s03-proof > a.s03-label:not(.bp-plate-exhibit) { margin: 0 10px 10px 0 !important; }
 }
 html body.book-v51 #main > #works.s03 .s03-proof::before { height: auto !important; min-height: 0 !important; align-self: stretch !important; justify-self: stretch !important; position: static !important; width: auto !important; }
+
+/* ===== 콘텐츠 상호작용 표시 (2026-12-14) ===== */
+/* A. 손글씨 안내 표식 */
+.bp-aff-host, .bp-aff { position: relative; }
+html body.book-v51 #main#main > #who .record-native-who #dialogue-next.bp-aff-host { position: relative; }
+.bp-hint {
+  position: absolute; z-index: 6; right: 6px; top: -4px; transform: translateY(-100%) rotate(-3deg); pointer-events: none; white-space: nowrap;
+  font-family: "BP Hand", cursive; font-size: 17px; line-height: 1; color: #a8302a; padding: 2px 8px 3px; background: rgba(255, 248, 228, .92);
+  border: 1px dashed rgba(168, 48, 42, .55); border-radius: 3px; box-shadow: 0 2px 4px rgba(60, 35, 10, .18);
+  animation: bp-hint-in .5s ease-out .8s both, bp-hint-bob 2.4s ease-in-out 1.4s infinite;
+}
+.bp-hint::after { content: " \2198"; font-family: system-ui, sans-serif; font-size: 14px; }
+#dialogue-next > .bp-hint { top: 10px; right: 10px; transform: rotate(-3deg); }
+#dialogue-next > .bp-hint::after { content: " \2193"; }
+.bp-hint.is-done { animation: bp-hint-out .45s ease-in forwards; }
+@keyframes bp-hint-in { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+@keyframes bp-hint-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+@keyframes bp-hint-out { to { opacity: 0; translate: 0 -8px; } }
+/* B. 공통 호버·포커스: 누를 수 있는 콘텐츠는 같은 반응 */
+:is(#who .choices[data-group="emotion"] > button, #who .room-set, #who #dialogue-next, #works .s03-work, #philosophy .bp-phil-card) { cursor: pointer; }
+html body.book-v51 #main#main :is(#who .room-set, #works .s03-work, #philosophy .bp-phil-card):hover { box-shadow: 0 8px 14px -6px rgba(60, 35, 10, .45) !important; }
+html body.book-v51 #main > #works .s03-work:hover { background: rgba(232, 210, 165, .35); }
+html body.book-v51 #main#main > #who #dialogue-next:hover { filter: brightness(1.04); box-shadow: 0 0 0 3px rgba(168, 64, 42, .35) !important; }
+:is(#who .choices[data-group="emotion"] > button, #who .room-set, #who #dialogue-next, #works .s03-work-name, #philosophy .bp-phil-card, #works .bp-strength-link):focus-visible { outline: 2.5px dashed #a8402a !important; outline-offset: 3px !important; }
+/* C. 바뀐 영역: 잉크가 번지듯 짧게 표시 */
+.bp-ink { animation: bp-ink .55s ease-out; }
+@keyframes bp-ink { 0% { box-shadow: 0 0 0 0 rgba(168, 64, 42, .55); filter: sepia(.35) brightness(1.06); } 100% { box-shadow: 0 0 0 14px rgba(168, 64, 42, 0); filter: none; } }
+/* D. 진행 점 */
+.bp-dots { position: absolute; z-index: 5; right: 8px; bottom: -14px; display: flex; gap: 5px; pointer-events: none; }
+.bp-dots i { width: 7px; height: 7px; border-radius: 50%; background: #e0cfa8; box-shadow: inset 0 0 0 1.5px #8e6a40; }
+.bp-dots i.on { background: #a8402a; box-shadow: none; }
+/* E. 사진 형태만 첫 진입 시 한 번 흔들기 (transform과 겹치지 않게 rotate 속성 사용) */
+.bp-wiggle { animation: bp-wiggle .7s ease-in-out var(--bp-wiggle-delay, 600ms) 1 both; }
+@keyframes bp-wiggle { 0%, 100% { rotate: 0deg; } 20% { rotate: -3deg; } 45% { rotate: 2.5deg; } 70% { rotate: -1.5deg; } }
+@media (prefers-reduced-motion: reduce) { .bp-hint, .bp-wiggle, .bp-ink { animation: none !important; } }
+.bp-hint.is-inside { top: auto; bottom: 8px; right: 14px; transform: rotate(-3deg); }
+.bp-hint.is-inside::after { content: " \2190"; }
