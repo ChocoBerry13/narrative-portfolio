@@ -210,15 +210,22 @@ function decorate(svg) {
   }
   doodle(svg);
   requestAnimationFrame(() => replayDoodle(svg));
-  // 강세 별 (사용자 지정 2026-12-14): 번호 인장 대신 붉은 손그림 별. 02 기획 관점 ★★, 03 대표작 ★★★, 04 창작 경험 ★★
+  // 강세 별 (사용자 손그림 예시 2026-12-14): 한 붓 펜 별. 03 대표작 3개, 04 창작 경험 2개, 07 모아보기 1개
   const doodles = svg.querySelector('.bp-doodle') || svg;
-  const counts = {1: 2, 2: 3, 3: 2};
-  const star = 'M0 -11 L3.2 -3.6 L11 -3.4 L4.9 1.6 L7 9.4 L0 4.9 L-7 9.4 L-4.9 1.6 L-11 -3.4 L-3.2 -3.6 Z';
+  const counts = {2: 3, 3: 2, 6: 1};
+  const rand = rng(1214);
   let k = 0;
   centers.forEach((c, i) => {
     for (let j = 0; j < (counts[i] || 0); j++) {
-      const g = el('g', {class: 'bp-doodle-x bp-star', transform: `translate(${(c.bx + 20 + j * 36).toFixed(1)} ${(c.by + 22 + (j % 2) * 4).toFixed(1)}) rotate(${(j * 11 - 8)}) scale(1.55)`, style: `--i:${k++}`}, doodles);
-      el('path', {d: star}, g);
+      const R = 19 + rand() * 5, rot = -0.35 + rand() * 0.5;
+      const pts = [0, 2, 4, 1, 3, 0].map(n => {
+        const t = rot - Math.PI / 2 + n * 2 * Math.PI / 5, r = R * (0.88 + rand() * 0.22);
+        return [(Math.cos(t) * r + (rand() - .5) * 3).toFixed(1), (Math.sin(t) * r + (rand() - .5) * 3).toFixed(1)];
+      });
+      pts[5] = [(+pts[5][0] + 4 + rand() * 4).toFixed(1), (+pts[5][1] + 3).toFixed(1)];
+      const d = 'M' + pts.map(p => p.join(' ')).join(' L');
+      const g = el('g', {class: 'bp-doodle-x bp-star', transform: `translate(${(c.bx + 30 + j * 34).toFixed(1)} ${(c.by + 26 + (j % 2 ? -8 : 4)).toFixed(1)})`, style: `--i:${k++}`}, doodles);
+      el('path', {d}, g);
     }
   });
 }

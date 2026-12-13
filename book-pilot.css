@@ -2305,3 +2305,12 @@ html body.book-v51 svg.bp-map { overflow: hidden !important; }
 @media (max-width: 600px) {
   html body.book-v51 #main > #works.s03 .s03-proof > .s03-proof-stamp, html body.book-v51 #main > #works.s03 .s03-proof > .s03-proof-stamp *, html body.book-v51 #main > #works.s03 .s03-proof > p { text-align: left !important; }
 }
+/* 한 붓 펜 별: 채움 없이 가는 붉은 선 */
+svg.bp-map .bp-doodle .bp-star path { fill: none !important; stroke: #d0201a !important; stroke-width: 1.7 !important; stroke-linejoin: miter; stroke-linecap: round; }
+@media (max-width: 600px) {
+  html body.book-v51 #map .editorial-atlas-region[data-region="1"] .editorial-map-label::after { content: none !important; }
+  html body.book-v51 #map .editorial-atlas-region[data-region="6"] .editorial-map-label::after { content: " ☆"; }
+  html body.book-v51 #map .editorial-atlas-region[data-region="2"] .editorial-map-label::after { content: " ☆☆☆"; }
+  html body.book-v51 #map .editorial-atlas-region[data-region="3"] .editorial-map-label::after { content: " ☆☆"; }
+  html body.book-v51 #map .editorial-atlas-region .editorial-map-label::after { color: #d0201a !important; font-size: 1.15em !important; }
+}
