@@ -1,4 +1,5 @@
 import { mountPhilosophy, mountWorks } from './editorial-03.js';
+import { philosophyEssayHeads } from './editorial-03-data.js';
 import { mountEditorialIdentity } from './editorial-identity.js';
 
 const identity = document.querySelector('.v44-identity');
@@ -73,7 +74,19 @@ function displayEssay(index, control) {
   const title = document.createElement('h2');
   title.textContent = essay.title;
   const scrollMode = reader.classList.contains('is-scroll');
-  readerBody.replaceChildren(...(scrollMode ? [] : [title]), ...essay.paragraphs.map((paragraph, paragraphIndex) => {
+  // V5.3: 원문 앞에 자기소개서의 주제부(주제·캐치프레이즈·강조 문장)를 함께 표시
+  const head = philosophyEssayHeads[index];
+  const lead = [];
+  if (head) {
+    const box = document.createElement('header');
+    box.className = 'essay-head';
+    const topic = document.createElement('p'); topic.className = 'essay-topic'; topic.textContent = `0${index + 1} · ${head.topic}`;
+    const line = document.createElement('h3'); line.className = 'essay-headline'; line.textContent = head.headline;
+    const note = document.createElement('p'); note.className = 'essay-lead'; note.textContent = head.lead;
+    box.append(topic, line, note);
+    lead.push(box);
+  }
+  readerBody.replaceChildren(...(scrollMode ? [] : [title]), ...lead, ...essay.paragraphs.map((paragraph, paragraphIndex) => {
     const node = document.createElement('p');
     node.textContent = paragraph;
     if (essayEmphasis[index].includes(paragraphIndex)) node.classList.add('essay-emphasis');

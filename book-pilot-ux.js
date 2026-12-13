@@ -53,17 +53,3 @@
   new MutationObserver(() => { if (!q) q = requestAnimationFrame(() => { q = 0; label(); }); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
   addEventListener('hashchange', () => requestAnimationFrame(label));
 })();
-
-// 4) 기획 관점: 세부 사례 화면에 '네 가지 기획 관점으로' 돌아가기 버튼
-(() => {
-  const add = () => {
-    document.querySelectorAll('#philosophy > .s03-case-grid').forEach(p => {
-      if (p.querySelector(':scope > .bp-back')) return;
-      const a = document.createElement('a'); a.className = 'bp-back'; a.href = '#philosophy'; a.textContent = '← 네 가지 기획 관점으로';
-      p.prepend(a);
-    });
-  };
-  let q = 0;
-  new MutationObserver(() => { if (!q) q = requestAnimationFrame(() => { q = 0; add(); }); }).observe(document.documentElement, { childList: true, subtree: true });
-  add();
-})();

@@ -1,4 +1,4 @@
-import { stage03 } from './editorial-03-data.js';
+import { stage03, philosophyEssayHeads } from './editorial-03-data.js';
 import { bookPages } from './book-data.js';
 
 function make(tag, className, text) {
@@ -64,43 +64,50 @@ function mountSpreads(scene, labels, routes, panels, name) {
 }
 
 export function mountPhilosophy(scene, openEssay) {
-  const indexGrid = make('div', 's03-paper s03-index');
-  const details = Array.from({length: 2}, () => make('div', 's03-paper s03-case-grid'));
+  // V5.3 기획 관점 개편(사용자 요청 2026-12-13): 네 카드 → 고른 카드가 오른쪽 위 목차로 접히고
+  // 해당 이야기가 한 페이지 전체로 펼쳐짐. 오른쪽 아래 접힌 모서리를 누르면 다시 접혀 네 카드로 복귀.
+  // 기존 경로(#philosophy, #philosophy-detail-1·2, #philosophy-case-1~4)는 그대로 유지.
+  const stage = make('div', 's03-paper bp-phil');
+  const cards = make('div', 'bp-phil-cards');
+  const strip = make('nav', 'bp-phil-strip');
+  strip.setAttribute('aria-label', '네 가지 기획 관점');
   const original = scene.querySelector('.thoughts');
+  const cases = [];
   stage03.philosophy.forEach((item, index) => {
-    const ordinal = `0${index + 1} · ${item.title}`;
+    const head = philosophyEssayHeads[index];
+    const no = `0${index + 1}`;
     const jump = `#philosophy-case-${index + 1}`;
-    const card = make('article', 's03-index-card');
-    const art = link('', jump, 's03-index-art');
-    art.setAttribute('aria-label', item.title + ' 사례 펼치기');
+    const card = link('', jump, 'bp-phil-card');
+    card.setAttribute('aria-label', `${no} ${item.title} 펼치기`);
+    const ribbon = make('span', 'bp-phil-ribbon');
+    ribbon.append(make('b', '', no), make('span', '', item.title));
+    const art = make('span', 'bp-phil-art');
     art.append(picture(item.imagePath, item.alt));
-    const copy = make('div', 's03-index-copy');
-    const actions = make('div', 's03-actions');
-    actions.append(link('사례 펼치기', jump), essayButton(index, openEssay, '원문 읽기'));
-    copy.append(make('span', 's03-region-title', ordinal), make('h3', '', item.claim),
-      make('p', '', item.evidence), actions);
-    card.append(art, copy);
-    indexGrid.append(card);
+    card.append(ribbon, make('strong', 'bp-phil-headline', head.headline), make('span', 'bp-phil-lead', head.lead),
+      art, make('span', 'bp-phil-open', '펼쳐 읽기'));
+    cards.append(card);
 
-    const detail = make('article', 's03-case');
+    const tab = link('', jump, 'bp-phil-tab');
+    tab.append(make('b', '', no), make('span', '', item.title));
+    strip.append(tab);
+
+    const detail = make('article', 'bp-phil-case');
     detail.id = jump.slice(1);
     detail.tabIndex = -1;
-    const heading = make('header');
-    heading.append(make('span', 's03-region-title', ordinal), make('h3', '', item.claim));
-    const evidence = make('div', 's03-case-evidence');
-    const figure = make('figure', 's03-case-figure');
+    detail.hidden = true;
+    const side = make('div', 'bp-phil-side');
+    const bigRibbon = make('span', 'bp-phil-ribbon');
+    bigRibbon.append(make('b', '', no), make('span', '', item.title));
+    const figure = make('figure', 'bp-phil-figure');
     figure.append(picture(item.imagePath, item.alt), make('figcaption', '', item.evidence));
-    const originalProcess = original.children[index].querySelector('.process-mark');
-    if (originalProcess) {
-      originalProcess.className = 's03-mini-process';
-      figure.append(originalProcess);
-    }
-    const prose = make('div', 's03-case-text');
-    if (item.quote) prose.append(make('blockquote', '', item.quote));
-    prose.append(make('p', 's03-body', item.body));
-    if (item.note) prose.append(make('p', 's03-note', item.note));
-    evidence.append(figure, prose);
-    const flow = make('ol', 's03-flow');
+    side.append(bigRibbon, make('p', 'bp-phil-topic', head.topic), make('h3', 'bp-phil-headline', head.headline),
+      make('p', 'bp-phil-box', head.lead), figure);
+    const prose = make('div', 'bp-phil-prose');
+    head.paragraphs.forEach((text, i) => {
+      prose.append(make('p', '', text));
+      if (i === 0) prose.append(make('blockquote', 'bp-phil-pull', head.pull));
+    });
+    const flow = make('ol', 's03-flow bp-phil-flow');
     flow.setAttribute('aria-label', '기획 흐름');
     item.flow.forEach((step, i) => {
       const node = make('li');
@@ -109,14 +116,98 @@ export function mountPhilosophy(scene, openEssay) {
       node.append(number, make('span', '', step));
       flow.append(node);
     });
-    const related = make('div', 's03-actions');
+    const related = make('div', 's03-actions bp-phil-actions');
     related.append(link('관련 사례 보기', item.link), essayButton(index, openEssay, '자기소개서 원문'));
-    detail.append(heading, evidence, flow, related);
-    details[Math.floor(index / 2)].append(detail);
+    prose.append(flow, related);
+    const curl = link('', '#philosophy', 'bp-phil-curl');
+    curl.append(make('span', '', '접어 넣기'));
+    curl.setAttribute('aria-label', '접어서 네 가지 기획 관점으로 돌아가기');
+    detail.append(side, prose, curl);
+    stage.append(detail);
+    cases.push(detail);
   });
+  stage.prepend(strip, cards);
   original.remove();
-  mountSpreads(scene, ['네 가지 기획 관점', '기획 철학 · 시나리오', '캐릭터 · 실무'],
-    ['#philosophy', '#philosophy-detail-1', '#philosophy-detail-2'], [indexGrid, ...details], '기획 노트');
+
+  const header = scene.querySelector('.scene-head');
+  scene.prepend(header.querySelector('.v51-titleband'));
+  header.classList.add('s03-heading');
+  header.querySelector('.book-original-label')?.remove();
+  stage.id = 'editorial-philosophy-1';
+  header.after(stage);
+  scene.classList.add('editorial-ready', 's03');
+
+  let current = 0;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  function caseFromHash() {
+    const hash = location.hash.slice(1);
+    const m = /^philosophy-case-([1-4])$/.exec(hash);
+    if (m) return Number(m[1]);
+    if (hash === 'philosophy-detail-1') return 1;
+    if (hash === 'philosophy-detail-2') return 3;
+    return 0;
+  }
+  function show(open) {
+    const was = current;
+    current = open;
+    stage.dataset.open = String(open);
+    cases.forEach((c, i) => { c.hidden = i + 1 !== open; });
+    [...strip.children].forEach((t, i) => {
+      if (i + 1 === open) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+    });
+    cards.hidden = open !== 0;
+    strip.hidden = open === 0;
+    if (reduce.matches || was === open) return;
+    if (open && !was) {
+      strip.animate([{transform: 'translate(-30%, 40%) scale(1.6)', opacity: 0}, {transform: 'none', opacity: 1}],
+        {duration: 420, easing: 'cubic-bezier(.2,.75,.2,1)'});
+    }
+    if (open) {
+      cases[open - 1].animate([
+        {transform: 'perspective(1600px) rotateX(-78deg)', transformOrigin: 'top', opacity: .2},
+        {transform: 'perspective(1600px) rotateX(0)', transformOrigin: 'top', opacity: 1}
+      ], {duration: 520, easing: 'cubic-bezier(.2,.8,.25,1)'});
+    } else {
+      cards.animate([{transform: 'scale(.97)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: 320, easing: 'ease-out'});
+    }
+  }
+  let folding = false;
+  function foldBack() {
+    if (folding || !current) return;
+    const c = cases[current - 1];
+    if (reduce.matches) { location.hash = '#philosophy'; return; }
+    folding = true;
+    const anim = c.animate([
+      {transform: 'perspective(1600px) rotate(0) translate(0,0)', transformOrigin: 'bottom right', opacity: 1},
+      {transform: 'perspective(1600px) rotateX(70deg) rotateY(-20deg)', transformOrigin: 'bottom right', opacity: 0}
+    ], {duration: 380, easing: 'cubic-bezier(.5,0,.75,0)'});
+    let done = false;
+    const finish = () => { if (done) return; done = true; folding = false; location.hash = '#philosophy'; };
+    anim.onfinish = finish;
+    setTimeout(finish, 450);
+  }
+  stage.addEventListener('click', event => {
+    if (event.target.closest('.bp-phil-curl')) { event.preventDefault(); foldBack(); }
+  });
+  let wheel = 0, wheelTimer = 0;
+  stage.addEventListener('wheel', event => {
+    if (!current || !event.target.closest('.bp-phil-case')) return;
+    const box = scene.closest('#main') || document.scrollingElement;
+    const atEnd = Math.ceil(box.scrollTop + box.clientHeight) >= box.scrollHeight - 2
+      && Math.ceil(scene.scrollTop + scene.clientHeight) >= scene.scrollHeight - 2;
+    if (event.deltaY <= 0 || !atEnd) { wheel = 0; return; }
+    wheel += event.deltaY;
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => { wheel = 0; }, 500);
+    if (wheel > 260) { wheel = 0; foldBack(); }
+  }, {passive: true});
+  addEventListener('keydown', event => {
+    if (event.key === 'Escape' && current && !document.querySelector('dialog[open]')) foldBack();
+  });
+  show(caseFromHash());
+  document.addEventListener('portfolio:editorial-spread', event => {
+    if (event.detail.chapter === scene.id) show(caseFromHash());
+  });
 }
 
 export function mountWorks(scene) {
