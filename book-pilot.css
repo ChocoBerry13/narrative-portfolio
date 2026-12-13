@@ -2223,3 +2223,85 @@ html body.book-v51 svg.bp-map { overflow: hidden !important; }
   html body.book-v51 #main#main > #who .investigation-note .clue-label > span[aria-hidden] { width: 24px !important; height: 24px !important; background-size: 17px !important; }
   html body.book-v51 #main#main > #dawn .dawn-accepted .vn.dawn-popup { height: 200px !important; }
 }
+
+/* ===== V5.3 모바일 세로 전환 (≤600): PC 연출을 유지한 채 한 줄 세로 배치 ===== */
+@media (max-width: 600px) {
+  /* 대표작 핵심 기획 사례 띠: 도판 → 제목 → 요약 → 작품 보기 */
+  html body.book-v51 #main > #works.s03 .s03-proof { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: "plate" "stamp" "copy" "case" !important; text-align: left !important; }
+  html body.book-v51 #main > #works.s03 .s03-proof::before { grid-row: 2 / 5 !important; grid-column: 1 !important; }
+  html body.book-v51 #main > #works.s03 .s03-proof-stamp { align-items: flex-start !important; text-align: left !important; padding: 12px 12px 0 14px !important; }
+  html body.book-v51 #main > #works.s03 .s03-proof > p { text-align: left !important; padding: 2px 12px 6px 14px !important; }
+  html body.book-v51 #main > #works.s03 .s03-proof > a.s03-label:not(.bp-plate-exhibit) { justify-self: end !important; margin: 0 12px 12px 0 !important; position: relative !important; inset: auto !important; }
+
+  /* Who Am I 조사 공간: 폴더 세 개를 세로로, 스위치는 안내 아래 오른쪽 */
+  html body.book-v51 #main#main > #who .clue-view .room-strip { grid-template-columns: minmax(0, 1fr) !important; gap: 26px !important; padding-top: 22px !important; }
+  html body.book-v51 #main#main > #who .room-note-row { flex-wrap: wrap; justify-content: space-between; gap: 6px 10px; }
+  html body.book-v51 #main#main > #who .room-note-row > small { flex: 1 1 160px; text-align: left !important; }
+  html body.book-v51 #main#main > #who .inline-actions { grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; }
+  html body.book-v51 #main#main > #who .inline-actions > * { width: 100% !important; min-width: 0 !important; white-space: normal !important; }
+
+  /* FF14 경험 분석: 쪽지 → 연결선 → 인물 카드 세로 */
+  html body.book-v51 #main#main > #dawn .diagnoses .analysis-link { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: none !important; gap: 0 !important; }
+  html body.book-v51 #main#main > #dawn .diagnoses .analysis-link > * { grid-column: 1 !important; grid-row: auto !important; width: auto !important; }
+  html body.book-v51 #main#main > #dawn .diagnoses .analysis-link > .arrow { justify-self: center; width: 0 !important; height: 22px !important; border: 0 !important; border-left: 2px dashed #a8402a !important; background: none !important; margin: 0 !important; }
+  html body.book-v51 #main#main > #dawn .diagnoses .analysis-link > .arrow::before, html body.book-v51 #main#main > #dawn .diagnoses .analysis-link > .arrow::after { display: none !important; }
+  html body.book-v51 #main#main > #dawn .diagnoses .npc-ticket { display: grid !important; grid-template-columns: 70px minmax(0, 1fr) !important; gap: 12px !important; text-align: left !important; }
+  html body.book-v51 #main#main > #dawn .diagnoses .npc-ticket img { max-height: 96px !important; width: auto !important; justify-self: center; }
+  html body.book-v51 #main#main > #dawn .diagnoses .observation-slip .bp-hint { left: auto !important; right: 8px !important; bottom: 6px !important; top: auto !important; transform: none; }
+
+  /* FF14 인물 설계 무대: 두 인물 상반신, 고른 인물의 말풍선만 위쪽에 */
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup { height: 330px !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup .dawn-cutout { width: 47% !important; height: 82% !important; top: auto !important; bottom: 0 !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup .dawn-cutout.left { left: 1% !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup .dawn-cutout.right { right: 1% !important; }
+  html body.book-v51 #main#main > #dawn .dawn-bubble { top: 8px !important; left: 50% !important; right: auto !important; max-width: 82% !important; width: max-content; transform: translateX(-50%) !important; font-size: 13px; z-index: 6; }
+  html body.book-v51 #main#main > #dawn .dawn-bubble::after { top: auto !important; bottom: -9px; left: 30% !important; right: auto !important; transform: rotate(-45deg) !important; }
+  html body.book-v51 #main#main > #dawn .dawn-bubble-r::after { left: auto !important; right: 30% !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup:has(.dawn-cutout.left.active) .dawn-bubble-r,
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup:has(.dawn-cutout.right.active) .dawn-bubble-l { display: none !important; }
+  html body.book-v51 #main#main > #dawn .dawn-plate { bottom: 62px !important; min-width: 0; max-width: 46%; padding: 3px 8px; }
+  html body.book-v51 #main#main > #dawn .dawn-plate b { font-size: 12.5px; }
+  html body.book-v51 #main#main > #dawn .dawn-plate small { font-size: 10px; }
+  html body.book-v51 #main#main > #dawn .dawn-plate-l { left: 2%; }
+  html body.book-v51 #main#main > #dawn .dawn-plate-r { right: 2%; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup .quest-hud { bottom: 8px !important; max-width: 92% !important; width: 92% !important; display: flex !important; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px !important; font-size: 11px !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup .quest-hud .quest-accept { flex: none; white-space: nowrap; }
+  html body.book-v51 #main#main > #dawn .stage-hint, html body.book-v51 #main#main > #dawn .vn.dawn-popup .bp-hint { top: 62px !important; }
+
+  /* 월드맵(세로 섬 목록): 강세 별과 낙서 안내 */
+  html body.book-v51 #map .editorial-atlas-region[data-region="1"] .editorial-map-label::after { content: " ★★"; }
+  html body.book-v51 #map .editorial-atlas-region[data-region="2"] .editorial-map-label::after { content: " ★★★"; }
+  html body.book-v51 #map .editorial-atlas-region[data-region="3"] .editorial-map-label::after { content: " ★★"; }
+  html body.book-v51 #map .editorial-atlas-region .editorial-map-label::after { color: #b3261a; letter-spacing: -.5px; font-size: 1.05em; text-shadow: 0 0 1px #fff; }
+  html body.book-v51 #map .editorial-atlas::before { content: "게임처럼 탐색해보세요!"; display: block; margin: 2px 0 8px 10px; font: 22px/1.2 "BP Hand", cursive; color: #a8302a; transform: rotate(-3deg); transform-origin: left; text-decoration: underline wavy rgba(168, 48, 42, .55) 1.5px; text-underline-offset: 6px; }
+}
+@media (max-width: 600px) {
+  html body.book-v51 #main#main > #who .clue-view .room-strip { grid-auto-rows: auto !important; height: auto !important; max-height: none !important; }
+  html body.book-v51 #main#main > #who .clue-view .room-set .room-pair { height: auto !important; max-height: none !important; grid-auto-rows: auto !important; align-items: start !important; }
+  html body.book-v51 #main#main > #who .clue-view .room-set .room-pair .polaroid { height: auto !important; max-height: none !important; }
+  html body.book-v51 #main#main > #who .clue-view .room-set .room-pair .polaroid.sensitive:not(:has(img:not([hidden]))) { aspect-ratio: 4 / 3; }
+  html body.book-v51 #main#main > #who .clue-view .room-set .room-pair img { height: auto !important; aspect-ratio: 4 / 3; object-fit: cover !important; }
+  html body.book-v51 #main#main > #dawn .diagnoses .observation-slip .bp-hint { position: relative !important; display: inline-block !important; right: auto !important; bottom: auto !important; margin: 8px 0 0 !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup .quest-hud { padding: 5px 6px 5px 10px !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup .quest-hud > :not(.quest-accept) { white-space: nowrap; font-size: 10.5px !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup .quest-hud br { display: none; }
+  html body.book-v51 #main#main > #dawn .dawn-plate { bottom: 56px !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup > .bp-hint { top: 74px !important; left: auto !important; right: 8px !important; transform: none !important; }
+}
+@media (max-width: 600px) {
+  html body.book-v51 #main#main > #dawn .dawn-plate { bottom: 72px !important; }
+}
+@media (max-width: 600px) {
+  html body.book-v51 #main#main > #dawn .dawn-accepted .vn.dawn-popup, html body.book-v51 #main#main > #dawn .vn.dawn-popup { height: 330px !important; }
+  html body.book-v51 #main#main > #dawn .dawn-accepted [data-panel="npc"] .npc-intro { display: block !important; }
+  html body.book-v51 #main#main > #dawn.dawn-accepted [data-panel="npc"] .field-notes .notes, html body.book-v51 #main#main > #dawn .dawn-accepted [data-panel="npc"] .field-notes .notes { grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; }
+}
+@media (max-width: 600px) {
+  html body.book-v51 #main > #works.s03 .s03-proof { grid-template-areas: "stamp" "copy" "case" !important; row-gap: 0 !important; padding: 0 !important; overflow: hidden; }
+  html body.book-v51 #main > #works.s03 .s03-proof::before { grid-row: 1 / 4 !important; }
+  html body.book-v51 #main > #works.s03 .s03-proof > .s03-proof-stamp { grid-area: stamp !important; display: flex !important; flex-direction: column !important; justify-items: start !important; align-items: flex-start !important; }
+  html body.book-v51 #main > #works.s03 .s03-proof > .bp-strengths { grid-column: 1 !important; grid-row: 4 !important; }
+}
+@media (max-width: 600px) {
+  html body.book-v51 #main > #works.s03 .s03-proof > .s03-proof-stamp, html body.book-v51 #main > #works.s03 .s03-proof > .s03-proof-stamp *, html body.book-v51 #main > #works.s03 .s03-proof > p { text-align: left !important; }
+}

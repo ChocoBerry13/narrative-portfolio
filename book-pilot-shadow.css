@@ -589,3 +589,15 @@ dialog .dialog-head .close { float: none; flex: none; }
   .folio[data-work="archive"] .record-content .book-detail > .links { flex-direction: row !important; flex-wrap: wrap !important; }
   .folio[data-work="archive"] .record-content .book-detail > .links > * { width: auto !important; flex: 1 1 auto !important; }
 }
+/* V5.3 모바일: 열람대 원본·본문 버튼 세로 전폭 */
+@media (max-width: 900px) {
+  .folio[data-work="archive"] .book-detail .links { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 8px !important; width: 100% !important; margin: 10px 0 0 !important; padding: 0 !important; }
+  .folio[data-work="archive"] .book-detail .links > * { width: 100% !important; max-width: none !important; min-width: 0 !important; margin: 0 !important; box-sizing: border-box !important; justify-content: flex-start !important; white-space: normal !important; position: static !important; }
+  .folio[data-work="archive"] .book-detail .links > button.doc.doc-inbook { justify-content: center !important; }
+}
+@media (max-width: 900px) {
+  .folio[data-work="archive"] .book-detail .links > * { height: auto !important; min-height: 44px !important; flex: none !important; padding: 10px 14px !important; }
+}
+@media (max-width: 900px) {
+  .folio[data-work="archive"] .record-content .book-detail .links > :is(a, button).doc { flex: 0 0 auto !important; height: auto !important; min-height: 46px !important; }
+}
