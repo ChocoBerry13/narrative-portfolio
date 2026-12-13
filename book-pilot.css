@@ -1556,3 +1556,27 @@ html body.book-v51 #main .bp-phil .bp-phil-tab::before {
 .bp-phil-label { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 html body.book-v51 #main .bp-phil .bp-phil-label .bp-phil-topic { display: block; margin: 6px 0 0; font-size: 21px; transform: rotate(-2deg); white-space: nowrap; }
 html body.book-v51 #main .bp-phil .bp-phil-label .bp-phil-topic::before { content: "— "; color: #c58a72; }
+/* 접어 넣기: 종이(.bp-phil) 오른쪽 아래 귀퉁이 자체가 접혀 넘어간 모양으로 (2026-12-14) */
+@media (min-width: 901px) { html body.book-v51 #main .bp-phil .bp-phil-case { position: static; } }
+html body.book-v51 #main .bp-phil .bp-phil-curl {
+  right: -2px; bottom: -2px; width: 86px; height: 86px; border-radius: 0; box-shadow: none;
+  /* 아래쪽 삼각형 = 넘어간 귀퉁이 밑으로 드러난 책 바탕 */
+  background: linear-gradient(135deg, transparent 0 50%, #e9dcc0 50%) !important;
+}
+html body.book-v51 #main .bp-phil .bp-phil-curl::before {
+  /* 위쪽 삼각형 = 접혀 넘어간 종이 뒷면, 같은 종이색에서 그늘로 */
+  inset: 0; width: auto; height: auto;
+  background: linear-gradient(315deg, transparent 0 50%, #f3e7cd 50%, #fbf3df 78%, #fffaf0 100%) !important;
+  clip-path: polygon(0 0, 100% 0, 0 100%); transform-origin: 0 0;
+  filter: drop-shadow(2px 2px 3px rgba(70, 40, 10, .28));
+  border-top: 1px solid rgba(201, 173, 124, .55); border-left: 1px solid rgba(201, 173, 124, .55);
+}
+html body.book-v51 #main .bp-phil .bp-phil-curl:hover { width: 104px; height: 104px; }
+html body.book-v51 #main .bp-phil .bp-phil-curl > span { right: 92px; bottom: 10px; }
+html body.book-v51 #main .bp-phil .bp-phil-curl:hover > span { right: 110px; }
+html body.book-v51 #main .bp-phil .bp-phil-curl { background: linear-gradient(135deg, transparent 0 50%, #cdb68a 50%, #e2d0aa 85%) !important; }
+html body.book-v51 #main .bp-phil .bp-phil-curl::before {
+  border: 0 !important;
+  background: linear-gradient(315deg, transparent 0 50%, #d9c49c 50%, #efe2c4 70%, #fbf4e2 100%) !important;
+  filter: drop-shadow(3px 3px 4px rgba(60, 35, 10, .35));
+}
