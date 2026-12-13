@@ -1607,3 +1607,8 @@ html body.book-v51 #main > #works .bp-extra-fold > .s03-extra-grid { margin-top:
   html body.book-v51 #main > #works .bp-extra-fold > .s03-extra-grid { grid-template-columns: 1fr !important; }
   .bp-extra-hint { display: none; }
 }
+/* 추가 기획안 카드: 기획서 버튼을 오른쪽 끝, 출처 문구와 한 줄 */
+html body.book-v51 #main > #works .bp-extra-fold .s03-extra { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: end; }
+html body.book-v51 #main > #works .bp-extra-fold .s03-extra > :not(.s03-disclosure):not(.s03-actions) { grid-column: 1 / -1; }
+html body.book-v51 #main > #works .bp-extra-fold .s03-extra > .s03-disclosure { grid-column: 1; align-self: center; }
+html body.book-v51 #main > #works .bp-extra-fold .s03-extra > .s03-actions { grid-column: 2; justify-content: flex-end !important; margin: 0 !important; }
