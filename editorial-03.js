@@ -1,5 +1,6 @@
 import { stage03, philosophyEssayHeads } from './editorial-03-data.js';
 import { bookPages } from './book-data.js';
+import { works as recordWorks } from './editorial-records-data.js';
 
 function make(tag, className, text) {
   const node = document.createElement(tag);
@@ -245,7 +246,9 @@ export function mountWorks(scene) {
   const plateImage = make('img');
   plate.append(plateImage);
   const plateExhibit = link('전시 보기', stage03.works[0].link, 's03-label bp-plate-exhibit');
-  proof.append(plate, stamp, proofCopy, proofLink);
+  // 강점 요약 (사용자 요청 2026-12-14): 각 전시의 기록 탭 제목을 그대로 가져와 한눈에 보이게
+  const strengths = make('div', 'bp-strengths');
+  proof.append(plate, stamp, proofCopy, proofLink, strengths);
   const coverImages = [];
   main.append(groups, proof);
 
@@ -292,6 +295,20 @@ export function mountWorks(scene) {
     selectedName.textContent = work.title;
     proofCopy.textContent = work.proof;
     proofLink.href = work.link;
+    const rec = recordWorks.find(entry => '#' + entry.key === work.link);
+    strengths.replaceChildren();
+    if (rec) {
+      strengths.append(make('strong', 'bp-strengths-head', rec.memo));
+      const list = make('ol', 'bp-strengths-list');
+      rec.tabs.forEach(tab => {
+        const item = make('li');
+        const a = link('', '#' + tab.slug, 'bp-strength-link');
+        a.append(make('b', '', tab.label), make('span', '', tab.claim));
+        item.append(a);
+        list.append(item);
+      });
+      strengths.append(list);
+    }
     proofLink.setAttribute('aria-label', work.title + ' 작품 보기');
     plateImage.src = coverImages[index].currentSrc || coverImages[index].src;
     plateImage.alt = coverImages[index].alt;

@@ -1849,3 +1849,48 @@ html body.book-v51 #main#main > #who .clue-view [data-command="ending"]::after {
 @media (max-width: 1199px) { html body.book-v51 #main#main > #who .clue-view .polaroid figcaption { white-space: normal; line-height: 1.2; } }
 html body.book-v51 #main#main > #identity .editorial-contact-links { display: flex; flex-wrap: wrap; column-gap: 14px; row-gap: 0; }
 html body.book-v51 #main#main > #identity .editorial-contact-links a + a { margin-left: 0 !important; }
+/* 대표작 우측: 강점 요약 메모 (2026-12-14) */
+html body.book-v51 #main > #works .bp-strengths {
+  position: relative; margin-top: 14px; padding: 14px 16px 10px 18px; transform: rotate(-.6deg);
+  background: url("assets/v53-phil/torn-memo.svg") center / 100% 100% no-repeat; filter: drop-shadow(0 3px 4px rgba(60, 35, 10, .22));
+}
+html body.book-v51 #main > #works .bp-strengths::before { content: ""; position: absolute; top: -9px; left: 50%; width: 22px; height: 22px; margin-left: -11px; background: url("assets/v53-phil/pushpin.svg") center / contain no-repeat; }
+html body.book-v51 #main > #works .bp-strengths-head { display: block; margin-bottom: 6px; font-family: "BP Hand", cursive; font-size: 21px; font-weight: 400; color: #a8402a; }
+html body.book-v51 #main > #works .bp-strengths-list { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 2px; }
+html body.book-v51 #main > #works .bp-strengths-list li { counter-increment: s; }
+html body.book-v51 #main > #works .bp-strength-link { display: grid; grid-template-columns: 22px 78px minmax(0, 1fr); align-items: baseline; gap: 6px; padding: 5px 4px; color: #3d2a1c; text-decoration: none; border-bottom: 1px dashed rgba(120, 90, 40, .3); border-radius: 2px; }
+html body.book-v51 #main > #works .bp-strength-link::before { content: counter(s, decimal-leading-zero); font-size: 11px; font-weight: 900; color: #a8402a; }
+html body.book-v51 #main > #works .bp-strength-link b { font-size: 12.5px; font-weight: 900; color: #7a5a38; }
+html body.book-v51 #main > #works .bp-strength-link span { font-size: 14px; line-height: 1.45; }
+html body.book-v51 #main > #works .bp-strength-link:hover { background: rgba(168, 64, 42, .08); }
+html body.book-v51 #main > #works .bp-strength-link:hover span { color: #8e2a18; }
+@media (max-height: 820px), (max-width: 1199px) {
+  html body.book-v51 #main > #works .bp-strengths { margin-top: 8px; padding: 10px 12px 6px 14px; }
+  html body.book-v51 #main > #works .bp-strengths-head { font-size: 17px; margin-bottom: 2px; }
+  html body.book-v51 #main > #works .bp-strength-link { grid-template-columns: 20px 64px minmax(0, 1fr); padding: 3px 2px; }
+  html body.book-v51 #main > #works .bp-strength-link span { font-size: 12.5px; }
+}
+html body.book-v51 #main > #works .bp-strengths { grid-column: 1 / -1; }
+@media (max-width: 1199px) {
+  html body.book-v51 #main > #works .bp-strength-link { grid-template-columns: 18px minmax(0, 1fr); row-gap: 0; }
+  html body.book-v51 #main > #works .bp-strength-link span { grid-column: 2; }
+}
+/* 강점 메모가 들어갈 자리 확보: 도판 높이를 화면 높이에 맞춰 제한 */
+html body.book-v51 #main > #works.s03 .bp-plate img { width: auto !important; max-width: 100%; height: clamp(110px, calc(calc(100 * var(--vh, 1vh)) - 690px), 330px); margin: 0 auto; object-fit: cover; }
+html body.book-v51 #main > #works.s03 .bp-plate { justify-self: stretch; text-align: center; }
+html body.book-v51 #main > #works .bp-strength-link { grid-template-columns: 22px 96px minmax(0, 1fr); }
+@media (max-height: 820px), (max-width: 1199px) {
+  html body.book-v51 #main > #works .bp-strengths { margin-top: 4px; }
+  html body.book-v51 #main > #works .bp-strengths-head { font-size: 15px; }
+  html body.book-v51 #main > #works .bp-strength-link { padding: 2px; }
+  html body.book-v51 #main > #works .bp-strength-link b { font-size: 11.5px; }
+  html body.book-v51 #main > #works .bp-strength-link span { font-size: 12px; line-height: 1.35; }
+}
+@media (max-width: 1199px) { html body.book-v51 #main > #works .bp-strength-link { grid-template-columns: 18px minmax(0, 1fr); } }
+@media (max-height: 820px) { html body.book-v51 #main > #works.s03 .bp-plate img { height: 84px; } }
+@media (max-width: 1199px) {
+  html body.book-v51 #main > #works .bp-strengths { padding: 8px 10px 3px 12px; margin-top: 2px; }
+  html body.book-v51 #main > #works .bp-strengths-list { gap: 0; }
+  html body.book-v51 #main > #works .bp-strength-link { padding: 1px 2px; border-bottom: 0; }
+  html body.book-v51 #main > #works .bp-strengths-head { margin-bottom: 0; }
+}
