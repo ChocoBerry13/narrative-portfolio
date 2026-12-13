@@ -1847,3 +1847,5 @@ html body.book-v51 #main#main > #who .clue-view [data-command="ending"]::after {
   html body.book-v51 #main#main > #who .clue-view .inline-actions > button { height: 38px !important; }
 }
 @media (max-width: 1199px) { html body.book-v51 #main#main > #who .clue-view .polaroid figcaption { white-space: normal; line-height: 1.2; } }
+html body.book-v51 #main#main > #identity .editorial-contact-links { display: flex; flex-wrap: wrap; column-gap: 14px; row-gap: 0; }
+html body.book-v51 #main#main > #identity .editorial-contact-links a + a { margin-left: 0 !important; }

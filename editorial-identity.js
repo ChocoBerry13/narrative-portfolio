@@ -36,11 +36,15 @@ export function mountEditorialIdentity(scene, profile, openEssay) {
   const photo = portrait.querySelector('.photo');
   const name = make('div', 'editorial-profile-name');
   name.append(portrait.querySelector('h3'), portrait.querySelector('p'), portrait.querySelector('small'));
-  // 연락처 (사용자 요청 2026-12-14). 이메일은 원본 자기소개서에 공개된 주소
+  // 연락처 (사용자 요청 2026-12-14). 전화번호는 사용자 제공, 이메일은 원본 자기소개서에 공개된 주소
   const contact = make('address', 'editorial-profile-contact');
   const mail = make('a', '', 'shyiperian@gmail.com');
   mail.href = 'mailto:shyiperian@gmail.com';
-  contact.append(mail);
+  const phone = make('a', '', '010-8466-5617');
+  phone.href = 'tel:01084665617';
+  const links = make('span', 'editorial-contact-links');
+  links.append(phone, mail);
+  contact.append(links);
   name.append(contact);
   portrait.className = 'editorial-portrait';
   portrait.replaceChildren(photo, name);
