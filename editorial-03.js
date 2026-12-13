@@ -123,7 +123,7 @@ export function mountPhilosophy(scene, openEssay) {
     related.append(link('관련 사례 보기', item.link), essayButton(index, openEssay, '자기소개서 원문'));
     prose.append(flow, related);
     const curl = link('', '#philosophy', 'bp-phil-curl');
-    curl.append(make('span', '', '접어 넣기'));
+    curl.append(make('span', '', '목록으로'));
     curl.setAttribute('aria-label', '접어서 네 가지 기획 관점으로 돌아가기');
     detail.append(side, prose, curl);
     stage.append(detail);
@@ -161,29 +161,42 @@ export function mountPhilosophy(scene, openEssay) {
     cards.hidden = open !== 0;
     strip.hidden = open === 0;
     if (reduce.matches || was === open) return;
-    if (open && !was) {
-      strip.animate([{transform: 'translate(-30%, 40%) scale(1.6)', opacity: 0}, {transform: 'none', opacity: 1}],
-        {duration: 420, easing: 'cubic-bezier(.2,.75,.2,1)'});
-    }
-    if (open) {
-      cases[open - 1].animate([
-        {transform: 'perspective(1600px) rotateX(-78deg)', transformOrigin: 'top', opacity: .2},
-        {transform: 'perspective(1600px) rotateX(0)', transformOrigin: 'top', opacity: 1}
-      ], {duration: 520, easing: 'cubic-bezier(.2,.8,.25,1)'});
-    } else {
-      cards.animate([{transform: 'scale(.97)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: 320, easing: 'ease-out'});
-    }
+    if (open && !was) strip.animate([{opacity: 0}, {opacity: 1}], {duration: 360, easing: 'ease-out'});
+    if (open) type(cases[open - 1]);
+    else cards.animate([{opacity: 0, filter: 'blur(3px)'}, {opacity: 1, filter: 'blur(0)'}], {duration: 420, easing: 'ease-out'});
+  }
+  // 펼침: 제목이 타자로 쳐지듯 한 글자씩 나타나고, 나머지는 잉크가 번지듯 차례로 떠오름
+  let typing = 0;
+  function type(c) {
+    clearInterval(typing);
+    const h = c.querySelector('.bp-phil-side > .bp-phil-headline');
+    const rest = [...c.querySelectorAll('.bp-phil-label, .bp-phil-box, .bp-phil-figure, .bp-phil-prose > *, .bp-phil-curl')];
+    rest.forEach((n, i) => n.animate([{opacity: 0, transform: 'translateY(6px)', filter: 'blur(2px)'}, {opacity: 1, transform: 'none', filter: 'blur(0)'}],
+      {duration: 480, delay: 120 + i * 70, easing: 'ease-out', fill: 'backwards'}));
+    if (!h) return;
+    const full = h.dataset.full || (h.dataset.full = h.textContent);
+    h.setAttribute('aria-label', full);
+    h.classList.add('bp-typing');
+    let n = 0;
+    h.textContent = '';
+    typing = setInterval(() => {
+      n += 1;
+      h.textContent = full.slice(0, n);
+      if (n >= full.length) { clearInterval(typing); setTimeout(() => h.classList.remove('bp-typing'), 900); }
+    }, Math.max(18, Math.min(42, 900 / full.length)));
   }
   let folding = false;
+  // 닫힘: 접지 않고 잉크가 옅어지듯 자연스럽게 사라짐
   function foldBack() {
     if (folding || !current) return;
     const c = cases[current - 1];
     if (reduce.matches) { location.hash = '#philosophy'; return; }
     folding = true;
+    clearInterval(typing);
     const anim = c.animate([
-      {transform: 'perspective(1600px) rotate(0) translate(0,0)', transformOrigin: 'bottom right', opacity: 1},
-      {transform: 'perspective(1600px) rotateX(70deg) rotateY(-20deg)', transformOrigin: 'bottom right', opacity: 0}
-    ], {duration: 380, easing: 'cubic-bezier(.5,0,.75,0)'});
+      {opacity: 1, filter: 'blur(0)', transform: 'none'},
+      {opacity: 0, filter: 'blur(4px)', transform: 'translateY(-8px)'}
+    ], {duration: 360, easing: 'ease-in'});
     let done = false;
     const finish = () => { if (done) return; done = true; folding = false; location.hash = '#philosophy'; };
     anim.onfinish = finish;
@@ -224,14 +237,15 @@ export function mountWorks(scene) {
   const stamp = make('div', 's03-proof-stamp');
   const selectedName = make('strong');
   const proofCopy = make('p');
-  const proofLink = link('사례 보기', stage03.works[0].proofLink);
+  // 버튼 통합(2026-12-14): '근거 선택 · 사례 보기 · 전시 보기'를 행 선택 + '작품 보기' 하나로
+  const proofLink = link('작품 보기', stage03.works[0].link);
   stamp.append(make('small', '', '핵심 기획 사례'), selectedName);
   // V53 책 연출 시범: PC 차례 펼침면의 우면 삽화. 900px 이하에서는 CSS로 숨김
   const plate = make('figure', 'bp-plate');
   const plateImage = make('img');
   plate.append(plateImage);
   const plateExhibit = link('전시 보기', stage03.works[0].link, 's03-label bp-plate-exhibit');
-  proof.append(plate, stamp, proofCopy, proofLink, plateExhibit);
+  proof.append(plate, stamp, proofCopy, proofLink);
   const coverImages = [];
   main.append(groups, proof);
 
@@ -251,10 +265,9 @@ export function mountWorks(scene) {
       cover.className = 's03-cover';
       cover.querySelector('img').className = '';
       cover.querySelector('img').alt = item.alt;
-      cover.append(make('span', '', '전시 보기'));
+      cover.setAttribute('aria-label', item.title + ' 작품 보기');
       const button = make('button', 's03-work-name', item.title);
       button.type = 'button';
-      button.append(make('small', '', '근거 선택'));
       button.addEventListener('click', () => select(index));
       buttons.push(button);
       const meta = make('div', 's03-meta');
@@ -278,7 +291,8 @@ export function mountWorks(scene) {
     const work = stage03.works[index];
     selectedName.textContent = work.title;
     proofCopy.textContent = work.proof;
-    proofLink.href = work.proofLink;
+    proofLink.href = work.link;
+    proofLink.setAttribute('aria-label', work.title + ' 작품 보기');
     plateImage.src = coverImages[index].currentSrc || coverImages[index].src;
     plateImage.alt = coverImages[index].alt;
     plateExhibit.href = work.link;

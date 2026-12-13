@@ -1627,3 +1627,14 @@ svg.bp-map .bp-tree .bp-trunk { stroke: #6b5236; stroke-width: 1.3; fill: none; 
 svg.bp-map .bp-peak path { fill: #dcc597; stroke: #6b4e30; stroke-width: 1.1; stroke-linejoin: round; }
 svg.bp-map .bp-peak .bp-peak-shade { fill: #b89c6c; stroke: none; opacity: .7; }
 svg.bp-map .bp-peak .bp-peak-snow { fill: #fbf4e2; stroke: none; }
+/* 기획 관점 펼침: 타자 커서 */
+.bp-phil-headline.bp-typing::after { content: ""; display: inline-block; width: 2px; height: .95em; margin-left: 3px; vertical-align: -.08em; background: #a8402a; animation: bp-caret .7s steps(1) infinite; }
+@keyframes bp-caret { 50% { opacity: 0; } }
+/* 월드맵 첫 화면: 이름 · 직무 · 한 줄 소개 */
+html body.book-v51 #main#main > #map .map-head > p.bp-identity {
+  display: flex !important; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 4px 12px;
+  margin: 0 0 6px !important; letter-spacing: 0 !important; text-transform: none !important; color: #5a3a24 !important; font-size: 15px !important;
+}
+html body.book-v51 #main#main > #map .bp-identity strong { font-size: 21px; font-weight: 900; color: #3a2416; }
+html body.book-v51 #main#main > #map .bp-identity .bp-identity-role { font-weight: 800; color: #a8402a; }
+html body.book-v51 #main#main > #map .bp-identity .bp-identity-tag { padding-left: 12px; border-left: 1.5px solid #c9a874; font-weight: 700; }

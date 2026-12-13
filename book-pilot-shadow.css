@@ -556,3 +556,7 @@
   /* 기록 보관소: 서가 안내도가 같은 이동을 하므로 위쪽 분류 탭은 숨김(중복 버튼 정리) */
   .folio[data-work="archive"] .record-side:has(.shelf-guide) > .tabs, .folio[data-work="archive"] .spread-main:has(.shelf-guide) .record-side > .tabs { display: none !important; }
 }
+/* 긴 기록 창: 스크롤해도 제목과 닫기 버튼 고정 (2026-12-14) */
+dialog[open] { padding-top: 0; }
+dialog .dialog-head { position: sticky; top: 0; z-index: 3; margin: 0 -20px 12px; padding: 14px 20px 12px; background: #fff8e8; border-bottom: 1px solid #d8c5a6; box-shadow: 0 6px 8px -8px rgba(60, 40, 20, .35); }
+dialog .dialog-head .close { float: none; flex: none; }
