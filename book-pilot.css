@@ -2003,3 +2003,115 @@ svg.bp-map .bp-doodle.is-drawn .bp-doodle-under { stroke-dasharray: 240; }
 svg.bp-map .bp-doodle-x .bp-doodle-ring { fill: rgba(255, 246, 222, .55); stroke: #b3261a; stroke-width: 2; stroke-dasharray: 4 3; }
 svg.bp-map .bp-doodle-x path { stroke-width: 4; }
 svg.bp-map .bp-doodle.is-drawn .bp-doodle-x { animation-delay: calc(1.9s + var(--i) * .3s); }
+
+/* ===== FF14 황금의 유산 재설계 (2026-12-14) ===== */
+/* 02 인물 설계: 팝업북 무대 */
+html body.book-v51 #main#main > #dawn .choices[data-group="npc"],
+html body.book-v51 #main#main > #dawn [data-panel="npc"] .portrait-leaf { display: none !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup { position: relative; height: clamp(220px, calc(100vh - 560px), 330px) !important; margin: 0 0 12px !important; border: 1px solid #b98a5a; border-radius: 4px; box-shadow: 0 6px 12px -6px rgba(60, 35, 10, .45), inset 0 0 0 4px rgba(255, 248, 228, .5); }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .standing { cursor: pointer; transition: transform .25s ease, filter .25s ease; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .standing:not(.active) { filter: saturate(.55) brightness(.85); transform: scale(.94); }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .standing.active { filter: drop-shadow(0 6px 8px rgba(40, 20, 5, .45)); transform: translateY(-4px) scale(1.03); }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .standing:hover:not(.active) { filter: saturate(.85); }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .quest-hud .quest-accept { cursor: pointer; display: inline-block; margin-top: 4px; padding: 4px 12px; border: 1px solid #e8c77a; border-radius: 3px; color: #ffe7a8 !important; background: rgba(60, 35, 10, .45); font-weight: 800; animation: bp-hint-bob 2.4s ease-in-out infinite; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .quest-hud .quest-accept:is(:hover, :focus-visible) { background: #a8402a; color: #fffaf0 !important; animation: none; }
+html body.book-v51 #main#main > #dawn [data-panel="npc"] .npc-layout { display: block !important; }
+html body.book-v51 #main#main > #dawn [data-panel="npc"] .field-notes { padding: 12px 16px !important; background: #fffaf0; border: 1px solid #d3bb94; border-left: 5px solid #a8402a; border-radius: 2px; }
+html body.book-v51 #main#main > #dawn [data-panel="npc"] .field-notes .notes { display: none !important; }
+html body.book-v51 #main#main > #dawn .dawn-accepted [data-panel="npc"] .field-notes .notes { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; animation: bp-fade .35s ease-out; }
+html body.book-v51 #main#main > #dawn [data-panel="npc"] .npc-name { margin: 0 0 4px !important; font-size: 19px !important; }
+html body.book-v51 #main#main > #dawn [data-panel="npc"] .npc-intro { margin: 0 !important; font-size: 14px !important; line-height: 1.55; }
+
+/* 03 연계 퀘스트: 퀘스트 팻말 길 */
+html body.book-v51 #main#main > #dawn .choices[data-group="quest"],
+html body.book-v51 #main#main > #dawn .route-summary { display: none !important; }
+html body.book-v51 #main#main > #dawn .questpath.dawn-road {
+  position: relative; display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0 0 14px !important; padding: 10px 12px 26px !important;
+  background: linear-gradient(transparent calc(100% - 22px), transparent 0), #f2e6c8; border: 1px solid #d3bb94; border-radius: 4px;
+}
+html body.book-v51 #main#main > #dawn .questpath.dawn-road::before { content: ""; position: absolute; left: 20px; right: 20px; bottom: 12px; height: 8px; border-radius: 8px; background: repeating-linear-gradient(90deg, #c9a46a 0 14px, transparent 14px 22px); }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint {
+  position: relative; display: grid !important; grid-template-columns: 34px minmax(0, 1fr); column-gap: 8px; align-items: center; text-align: left; cursor: pointer;
+  padding: 10px 12px 10px 10px !important; background: linear-gradient(#e9cf98, #d9b878) !important; color: #3a2416 !important; border: 1px solid #8e6a40 !important; border-radius: 3px !important;
+  box-shadow: 0 3px 0 #8e6a40, 0 6px 10px -6px rgba(60, 35, 10, .5) !important; transform: rotate(-1deg); transition: transform .2s ease;
+}
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint:nth-child(2) { transform: rotate(1deg); }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint::after { content: ""; position: absolute; left: 50%; bottom: -24px; width: 8px; height: 22px; margin-left: -4px; background: #7a552e; z-index: -1; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint:hover { transform: translateY(-3px) rotate(0); }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint :is(.number) { grid-row: 1 / 4; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fffaf0; border: 2px solid #8e6a40; font-weight: 900; color: #8e6a40; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint b { font-size: 16px; line-height: 1.25; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint small { font-size: 12px; color: #6b4a2a; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint em { font-style: normal; font-size: 12px; font-weight: 700; color: #8c3220; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint:is(.active, [aria-pressed="true"]) { background: linear-gradient(#b8503a, #a8402a) !important; color: #fffaf0 !important; border-color: #6e2618 !important; box-shadow: 0 3px 0 #6e2618, 0 8px 12px -6px rgba(60, 35, 10, .6) !important; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint:is(.active, [aria-pressed="true"]) :is(small, em) { color: #ffe9cf; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint:is(.active, [aria-pressed="true"]) .number { background: #ffe7a8; color: #6e2618; border-color: #ffe7a8; }
+html body.book-v51 #main#main > #dawn .dawn-quest-desc { margin: 8px 0 6px !important; font-size: 13.5px !important; line-height: 1.55; }
+html body.book-v51 #main#main > #dawn .dawn-quest-extra .designflow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; color: #8c3220; }
+html body.book-v51 #main#main > #dawn .dawn-quest-extra .designflow b { padding: 2px 8px; border: 1px solid #c9a46a; border-radius: 12px; background: #fff6e2; color: #5a3a24; }
+
+/* 01 경험 분석: 조사 일지 */
+html body.book-v51 #main#main > #dawn .diagnoses .observation-slip {
+  position: relative; cursor: pointer; background: repeating-linear-gradient(#fffaf0 0 23px, #e8dcc2 23px 24px) !important; border: 1px solid #d3bb94 !important; border-left: 3px double #c96a5a !important;
+  box-shadow: 0 4px 8px -4px rgba(60, 35, 10, .35) !important; transform: rotate(-.8deg); transition: transform .2s ease;
+}
+html body.book-v51 #main#main > #dawn .diagnoses .analysis-link:nth-child(2) .observation-slip { transform: rotate(.7deg); }
+html body.book-v51 #main#main > #dawn .diagnoses .observation-slip::before { content: ""; position: absolute; top: -9px; left: 50%; width: 22px; height: 22px; margin-left: -11px; background: url(assets/v53-phil/pushpin.svg) center / contain no-repeat; }
+html body.book-v51 #main#main > #dawn .diagnoses .observation-slip:hover { transform: rotate(0) translateY(-2px); }
+html body.book-v51 #main#main > #dawn .diagnoses .arrow { color: transparent !important; position: relative; }
+html body.book-v51 #main#main > #dawn .diagnoses .arrow::before { content: ""; position: absolute; left: -6px; right: -6px; top: 50%; border-top: 2.5px dashed #a8302a; }
+html body.book-v51 #main#main > #dawn .diagnoses .arrow::after { content: ""; position: absolute; right: -6px; top: 50%; width: 9px; height: 9px; margin-top: -5px; border-radius: 50%; background: #a8302a; }
+html body.book-v51 #main#main > #dawn .diagnoses .npc-ticket { position: relative; }
+html body.book-v51 #main#main > #dawn .diagnoses .npc-ticket::after { content: "인물 설계에서 보기 →"; position: absolute; right: 10px; bottom: 8px; font-size: 11.5px; font-weight: 800; color: #8c3220; }
+html body.book-v51 #main#main > #dawn .diagnoses .is-linked .npc-ticket { outline: 2.5px solid #a8402a; outline-offset: 2px; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint:is(.active, [aria-pressed="true"]) b { color: #fffaf0 !important; }
+html body.book-v51 #main#main > #dawn .questpath.dawn-road { padding: 8px 12px 22px !important; margin-bottom: 10px !important; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint { padding: 7px 10px 7px 8px !important; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint::after { bottom: -20px; height: 18px; }
+html body.book-v51 #main#main > #dawn [data-panel="quest"] .portrait-stage.short { height: clamp(150px, calc(100vh - 690px), 220px) !important; }
+html body.book-v51 #main#main > #dawn [data-panel="quest"] .travel-entry > div:first-child > :is(h3, p) { margin: 6px 0 0 !important; }
+html body.book-v51 #main#main > #dawn [data-panel="quest"] .travel-entry > div:first-child > p { display: none !important; }
+html body.book-v51 #main#main > #dawn .diagnoses .npc-ticket { padding-bottom: 26px !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup { height: clamp(200px, calc(100vh - 620px), 300px) !important; }
+html body.book-v51 #main#main > #dawn .dawn-accepted [data-panel="npc"] .field-notes .notes { margin-top: 6px; }
+html body.book-v51 #main#main > #dawn [data-panel="npc"] .field-notes .notes article p { margin: 2px 0 0 !important; font-size: 13px !important; line-height: 1.45; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint small { display: none !important; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint { grid-template-rows: auto auto; row-gap: 2px; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint .number { grid-row: 1 / 3 !important; }
+html body.book-v51 #main#main > #dawn [data-panel="quest"] .travel-entry > div:first-child > h3 { font-size: 16px !important; }
+html body.book-v51 #main#main > #dawn .dawn-quest-desc { font-size: 13px !important; margin: 4px 0 !important; }
+@media (max-width: 1199px), (max-height: 820px) {
+  html body.book-v51 #main#main > #dawn .dawn-road .questpoint em { display: none !important; }
+  html body.book-v51 #main#main > #dawn .dawn-road .questpoint { grid-template-columns: 26px minmax(0, 1fr); padding: 5px 8px 5px 6px !important; }
+  html body.book-v51 #main#main > #dawn .dawn-road .questpoint .number { width: 24px; height: 24px; font-size: 12px; }
+  html body.book-v51 #main#main > #dawn .dawn-road .questpoint b { font-size: 14px; }
+  html body.book-v51 #main#main > #dawn .questpath.dawn-road { gap: 10px; padding: 6px 8px 18px !important; }
+  html body.book-v51 #main#main > #dawn .questpath.dawn-road::before { bottom: 8px; height: 6px; }
+  html body.book-v51 #main#main > #dawn .dawn-road .questpoint::after { bottom: -16px; height: 14px; }
+  html body.book-v51 #main#main > #dawn [data-panel="quest"] .portrait-stage.short { height: 112px !important; }
+  html body.book-v51 #main#main > #dawn [data-panel="quest"] .travel-entry > div:first-child > h3 { font-size: 14.5px !important; margin-top: 4px !important; }
+  html body.book-v51 #main#main > #dawn .dawn-quest-desc { font-size: 12.5px !important; line-height: 1.45; }
+  html body.book-v51 #main#main > #dawn .dawn-quest-extra .designflow { font-size: 11px; gap: 2px; }
+  html body.book-v51 #main#main > #dawn .dawn-quest-extra .designflow b { padding: 1px 6px; }
+  html body.book-v51 #main#main > #dawn [data-panel="quest"] :is(.proof, .notes article) { padding-top: 4px !important; padding-bottom: 4px !important; }
+  html body.book-v51 #main#main > #dawn [data-panel="quest"] :is(.proof h3) { font-size: 14px !important; margin: 0 !important; }
+  html body.book-v51 #main#main > #dawn [data-panel="quest"] :is(.proof p, .notes p) { font-size: 12.5px !important; margin: 0 !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup { height: 180px !important; }
+  html body.book-v51 #main#main > #dawn [data-panel="npc"] .field-notes { padding: 8px 12px !important; }
+  html body.book-v51 #main#main > #dawn [data-panel="npc"] .npc-name { font-size: 16px !important; }
+  html body.book-v51 #main#main > #dawn [data-panel="npc"] .npc-intro { font-size: 12.5px !important; line-height: 1.45; }
+  html body.book-v51 #main#main > #dawn [data-panel="npc"] .field-notes .notes article p { font-size: 12px !important; line-height: 1.35; }
+  html body.book-v51 #main#main > #dawn [data-panel="npc"] .field-notes .notes article { padding: 0 !important; }
+}
+@media (max-width: 1199px) {
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup { height: 150px !important; }
+  html body.book-v51 #main#main > #dawn .dawn-accepted [data-panel="npc"] .field-notes .notes { gap: 8px; margin-top: 4px; }
+}
+@media (max-width: 1199px) { html body.book-v51 #main#main > #dawn .dawn-accepted [data-panel="npc"] .npc-intro { display: none !important; } }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .standing, html body.book-v51 #main#main > #dawn .vn.dawn-popup .standing img { background: transparent !important; box-shadow: none !important; border: 0 !important; }
+@media (min-width: 1200px) and (min-height: 821px) {
+  html body.book-v51 #main#main > #dawn [data-panel="quest"] .portrait-stage.short { height: clamp(140px, calc(100vh - 730px), 200px) !important; }
+  html body.book-v51 #main#main > #dawn .dawn-quest-extra .designflow { font-size: 11.5px; gap: 3px; }
+}
+html body.book-v51 #main#main > #dawn .vn.dawn-popup > .bp-hint.is-inside { top: 10px; bottom: auto; right: 50%; transform: translateX(50%) rotate(-2deg); }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup > .bp-hint.is-inside::after { content: " \2194"; }
+#dawn .observation-slip > .bp-hint.is-inside::after { content: " \2192"; }

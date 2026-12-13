@@ -310,8 +310,36 @@ function configureDawn(scene, [analysis, npc, route], links) {
   const legacy = all(scene, '[data-character]');
   const observations = one(scene, '.dawnintro');
   for (const control of all(observations, 'button')) control.replaceWith(...control.childNodes);
-  appendOriginal(analysis, '유저 경험 분석 원문', observations);
-  appendOriginal(npc, '원본 인물 대사와 기획 설명', one(scene, '.vn'), one(scene, '#character-note'));
+  // 재설계(사용자 승인 2026-12-14): 원문 접기를 없애고 원문의 연출(팝업북 무대·퀘스트 팻말)을 본편으로 올림
+  const holder = node('div', 'dawn-legacy-holder');
+  holder.hidden = true;
+  holder.append(observations, one(scene, '#character-note'));
+  scene.append(holder);
+  const stage = one(scene, '.vn');
+  stage.classList.add('dawn-popup');
+  one(npc, '.record-content').prepend(stage);
+  const accept = one(stage, '.quest-accept');
+  accept.setAttribute('role', 'button');
+  accept.setAttribute('aria-expanded', 'false');
+  accept.addEventListener('click', event => {
+    event.preventDefault();
+    const open = npc.classList.toggle('dawn-accepted');
+    accept.setAttribute('aria-expanded', String(open));
+    accept.textContent = open ? '기획 설명 접기 ‹' : '기획 설명 보기 ›';
+    const card = all(npc, '[data-panel="npc"]').find(item => !item.hidden);
+    if (open && card) card.scrollIntoView({behavior: reduced.matches ? 'auto' : 'smooth', block: 'nearest'});
+  });
+  // 01 조사 일지: 쪽지를 누르면 연결된 NPC 카드 강조
+  all(analysis, '.analysis-link').forEach(link => {
+    const slip = one(link, '.observation-slip');
+    const ticket = one(link, '.npc-ticket');
+    slip.tabIndex = 0;
+    slip.setAttribute('role', 'button');
+    slip.setAttribute('aria-label', one(slip, 'h3').textContent + ' · 대응 인물 보기');
+    const flash = () => { all(analysis, '.analysis-link').forEach(item => item.classList.toggle('is-linked', item === link)); ticket.classList.remove('bp-ink'); void ticket.offsetWidth; ticket.classList.add('bp-ink'); };
+    slip.addEventListener('click', flash);
+    slip.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); flash(); } });
+  });
   const people = selection(npc, 'npc', index => legacy[index].dispatchEvent(new Event('click')));
   legacy.forEach((control, index) => control.addEventListener('click', event => { if (event.isTrusted) people.select(index); }));
   all(analysis, '[data-command^="npc-"]').forEach(control => {
@@ -322,13 +350,34 @@ function configureDawn(scene, [analysis, npc, route], links) {
     };
   });
   const path = one(quest, '#questpath');
-  appendOriginal(route, '원본 퀘스트 팻말과 상세', path, one(quest, '.questdetail'));
+  path.classList.add('dawn-road');
+  one(route, '.record-content').prepend(path);
+  holder.append(one(quest, '.questdetail'));
+  all(route, '[data-panel="quest"]').forEach(panel => {
+    const slot = node('div', 'dawn-quest-extra');
+    one(panel, '.travel-entry > div:first-child').append(slot);
+  });
   const stops = all(route, '.route-stop');
+  let syncing = false;
   const quests = selection(route, 'quest', index => {
     stops.forEach((stop, i) => stop.classList.toggle('current', i === index));
+    syncing = true;
     path.children[index].dispatchEvent(new Event('click'));
+    syncing = false;
+    const panel = all(route, '[data-panel="quest"]').find(item => Number(item.dataset.index) === index);
+    const slot = panel && one(panel, '.dawn-quest-extra');
+    const body = one(scene.ownerDocument, '#quest-body');
+    if (slot && body && !slot.childElementCount) {
+      const desc = one(body, ':scope > p');
+      const flow = one(body, '.designflow');
+      if (desc) slot.append(node('p', 'dawn-quest-desc', desc.textContent));
+      if (flow) slot.append(flow.cloneNode(true));
+    }
   });
-  [...path.children].forEach((control, index) => control.addEventListener('click', event => { if (event.isTrusted) quests.select(index); }));
+  path.addEventListener('click', event => {
+    const point = event.target.closest('.questpoint');
+    if (point && !syncing) quests.select([...path.children].indexOf(point));
+  });
 }
 
 function configureDungeon(scene, [routine, story, cases], links) {
