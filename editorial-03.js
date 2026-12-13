@@ -100,7 +100,10 @@ export function mountPhilosophy(scene, openEssay) {
     bigRibbon.append(make('b', '', no), make('span', '', item.title));
     const figure = make('figure', 'bp-phil-figure');
     figure.append(picture(item.imagePath, item.alt), make('figcaption', '', item.evidence));
-    side.append(bigRibbon, make('p', 'bp-phil-topic', head.topic), make('h3', 'bp-phil-headline', head.headline),
+    const label = make('div', 'bp-phil-label');
+    label.append(bigRibbon);
+    if (head.topic !== item.title) label.append(make('p', 'bp-phil-topic', head.topic));
+    side.append(label, make('h3', 'bp-phil-headline', head.headline),
       make('p', 'bp-phil-box', head.lead), figure);
     const prose = make('div', 'bp-phil-prose');
     head.paragraphs.forEach((text, i) => {
