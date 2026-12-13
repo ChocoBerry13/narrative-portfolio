@@ -1684,3 +1684,166 @@ html body.book-v51 #main#main > #who .record-native-who .vn-screen { height: cla
 /* 끈: 핀을 잇는 살짝 처진 줄 */
 html body.book-v51 #main#main > #who .choices[data-group="emotion"]::before { top: 4px !important; height: 14px; transform: none !important; border-top: 0 !important; border-bottom: 1.5px solid #8e6a40; border-radius: 0 0 50% 50% / 0 0 100% 100% !important; left: 8%; right: 8%; }
 html body.book-v51 #main#main > #who .choices[data-group="emotion"]::before { top: 12px !important; height: 10px !important; left: 6%; right: 6%; }
+
+/* ===== Who Am I 시나리오 설계: 수사 서류철 재설계 (사용자 요청 2026-12-14, 내용·동작 유지) ===== */
+html body.book-v51 #main#main > #who .clue-view { display: flex !important; flex-direction: column; gap: 12px; }
+/* 1) 세 층 = 세 개의 서류 폴더 */
+html body.book-v51 #main#main > #who .clue-view .room-strip { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px !important; padding: 14px 2px 0 !important; margin: 0 !important; background: none !important; border: 0 !important; }
+html body.book-v51 #main#main > #who .clue-view .room-set {
+  position: relative; display: flex !important; flex-direction: column; gap: 8px; padding: 14px 10px 10px !important; margin: 0 !important; height: auto !important; min-height: 0 !important;
+  background: linear-gradient(#e9d4a4, #dfc590) !important; border: 1px solid #b08a52 !important; border-radius: 0 6px 6px 6px !important;
+  box-shadow: 0 3px 0 #c6a66c, 0 5px 9px -4px rgba(60, 35, 10, .45) !important; transform: none !important; filter: none !important; cursor: pointer; text-align: left;
+  transition: transform .15s, box-shadow .15s;
+}
+html body.book-v51 #main#main > #who .clue-view .room-set > b {
+  position: absolute; top: -21px; left: -1px; padding: 3px 14px 2px; font-size: 13px !important; font-weight: 900; color: #5a3a1c !important; line-height: 1.3;
+  background: #dfc590; border: 1px solid #b08a52; border-bottom: 0; border-radius: 6px 6px 0 0;
+}
+html body.book-v51 #main#main > #who .clue-view .room-set:hover { transform: translateY(-2px) !important; }
+html body.book-v51 #main#main > #who .clue-view .room-set[aria-pressed="true"] { background: linear-gradient(#f6e6bf, #ecd6a2) !important; border-color: #8e3a25 !important; box-shadow: 0 3px 0 #a8402a, 0 8px 14px -6px rgba(60, 35, 10, .5) !important; transform: translateY(-3px) !important; }
+html body.book-v51 #main#main > #who .clue-view .room-set[aria-pressed="true"] > b { background: #a8402a; border-color: #8e3a25; color: #fff !important; }
+html body.book-v51 #main#main > #who .clue-view .room-pair { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; }
+html body.book-v51 #main#main > #who .clue-view .polaroid {
+  position: relative; margin: 0 !important; padding: 5px 5px 0 !important; background: #fffaf0 !important; border: 0 !important;
+  box-shadow: 0 2px 4px rgba(60, 35, 10, .35) !important; transform: rotate(-1.5deg); width: auto !important; height: auto !important;
+}
+html body.book-v51 #main#main > #who .clue-view .polaroid + .polaroid { transform: rotate(1.5deg); }
+html body.book-v51 #main#main > #who .clue-view .polaroid img { display: block; width: 100% !important; height: auto !important; aspect-ratio: 4 / 3; object-fit: cover; }
+html body.book-v51 #main#main > #who .clue-view .polaroid figcaption { padding: 4px 0 5px !important; font-size: 11.5px !important; font-weight: 800; letter-spacing: .02em; color: #5a3a1c !important; text-align: center; }
+/* 봉인 사진: 사선 덮개 + 큰 붉은 도장 */
+html body.book-v51 #main#main > #who .clue-view .polaroid.sensitive::before {
+  content: ""; display: block; aspect-ratio: 4 / 3; background: repeating-linear-gradient(45deg, #cdb88f 0 7px, #c2ab80 7px 14px);
+}
+html body.book-v51 #main#main > #who .clue-view .room-strip.reveal .polaroid.sensitive::before { display: none; }
+html body.book-v51 #main#main > #who .clue-view .room-seal-sticker {
+  position: absolute !important; left: 50% !important; top: 38% !important; right: auto !important; bottom: auto !important; transform: translate(-50%, -50%) rotate(-12deg) !important;
+  padding: 3px 9px !important; font-size: 15px !important; font-weight: 900 !important; letter-spacing: .04em; color: #b3301c !important; white-space: nowrap;
+  background: rgba(255, 248, 235, .82) !important; border: 2.5px double #b3301c !important; border-radius: 3px !important; box-shadow: none !important;
+}
+html body.book-v51 #main#main > #who .clue-view .room-strip.reveal .room-seal-sticker { display: none !important; }
+html body.book-v51 #main#main > #who .clue-view > small { align-self: flex-end; margin: -4px 4px 0 !important; font-family: "BP Hand", cursive; font-size: 16px !important; color: #7a5a38 !important; }
+
+/* 2) 기획 근거 = 타자 친 기록지 */
+html body.book-v51 #main#main > #who .clue-view .proof {
+  position: relative; margin: 0 !important; padding: 16px 22px 12px 40px !important; border: 1px solid #d2bb8e !important; border-radius: 2px !important;
+  background: linear-gradient(90deg, transparent 26px, rgba(190, 60, 40, .45) 26px 27.5px, transparent 27.5px), repeating-linear-gradient(0deg, transparent 0 27px, rgba(120, 90, 40, .13) 27px 28px), #fffaf0 !important;
+  box-shadow: 0 3px 8px -4px rgba(60, 35, 10, .4) !important;
+}
+html body.book-v51 #main#main > #who .clue-view .proof .eyebrow {
+  position: absolute; top: 12px; right: 16px; padding: 2px 8px; font-size: 11.5px !important; font-weight: 900; letter-spacing: .06em; color: #a8402a !important;
+  border: 1.5px solid #a8402a; border-radius: 2px; transform: rotate(3deg); background: transparent !important;
+}
+html body.book-v51 #main#main > #who .clue-view .proof h3 { margin: 0 0 6px !important; font-size: 22px !important; font-weight: 900; color: #3a2416 !important; }
+html body.book-v51 #main#main > #who .clue-view .proof p { margin: 0 !important; font-size: 16px !important; line-height: 1.75 !important; color: #3d2a1c !important; max-width: 46em; }
+html body.book-v51 #main#main > #who .clue-view .proof small { display: block; margin-top: 8px !important; padding-top: 6px; border-top: 1px dashed #c9a874; font-size: 12px !important; color: #7a5a38 !important; }
+html body.book-v51 #main#main > #who .clue-view .proof small::before { content: "출처 · "; font-weight: 800; }
+
+/* 3) 행동 버튼: 세 개를 같은 크기의 서류 꼬리표로 */
+html body.book-v51 #main#main > #who .clue-view .inline-actions { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html body.book-v51 #main#main > #who .clue-view .inline-actions > button {
+  position: relative; display: flex !important; align-items: center; justify-content: center; gap: 8px; width: 100% !important; height: 50px !important; min-height: 0 !important;
+  margin: 0 !important; padding: 0 14px !important; font-size: 14.5px !important; font-weight: 900 !important; line-height: 1.2 !important; letter-spacing: 0 !important;
+  border-radius: 4px !important; text-decoration: none !important; white-space: nowrap; cursor: pointer; transform: none !important; filter: none !important;
+  transition: transform .12s, box-shadow .12s, background-color .12s;
+}
+html body.book-v51 #main#main > #who .clue-view .inline-actions > button::before, html body.book-v51 #main#main > #who .clue-view .inline-actions > button::after { content: none; }
+html body.book-v51 #main#main > #who .clue-view .inline-actions > button:hover { transform: translateY(-2px) !important; }
+/* 봉인 열람: 붉은 밀랍 도장 */
+html body.book-v51 #main#main > #who .clue-view .room-reveal { background: #fff6e6 !important; color: #8e2a18 !important; border: 2px solid #a8402a !important; box-shadow: 0 3px 0 #a8402a !important; }
+html body.book-v51 #main#main > #who .clue-view .room-reveal .room-reveal-sticker { display: none !important; }
+html body.book-v51 #main#main > #who .clue-view .room-reveal::before { content: "" !important; display: block; width: 18px; height: 18px; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d45a40, #8e2a18) !important; box-shadow: 0 0 0 2px rgba(168, 64, 42, .25); }
+html body.book-v51 #main#main > #who .clue-view .room-reveal[aria-pressed="true"] { background: #a8402a !important; color: #fff !important; box-shadow: 0 3px 0 #6b2414 !important; }
+html body.book-v51 #main#main > #who .clue-view .room-reveal[aria-pressed="true"]::before { background: radial-gradient(circle at 35% 35%, #fff, #f1d9c8) !important; }
+/* 조사 영상: 어두운 필름 */
+html body.book-v51 #main#main > #who .clue-view .read-link { background: #3a2a20 !important; color: #fbf1dc !important; border: 0 !important; box-shadow: 0 3px 0 #1d140e !important;
+  background-image: repeating-linear-gradient(90deg, transparent 0 8px, rgba(255, 255, 255, .14) 8px 12px), repeating-linear-gradient(90deg, transparent 0 8px, rgba(255, 255, 255, .14) 8px 12px) !important;
+  background-size: 100% 4px, 100% 4px !important; background-position: 0 4px, 0 calc(100% - 4px) !important; background-repeat: no-repeat !important; }
+html body.book-v51 #main#main > #who .clue-view .read-link:hover { background-color: #4a362a !important; }
+/* 최종 판단 설계: 다음 서류로 */
+html body.book-v51 #main#main > #who .clue-view [data-command="ending"] { background: #e9d4a4 !important; color: #4a2e16 !important; border: 1px solid #b08a52 !important; box-shadow: 0 3px 0 #b08a52 !important; }
+html body.book-v51 #main#main > #who .clue-view [data-command="ending"]::after { content: "\2192" !important; font-size: 17px; }
+
+/* 4) 최종 판단 설계 화면 */
+html body.book-v51 #main#main > #who .ending-view { display: flex; flex-direction: column; gap: 10px; }
+html body.book-v51 #main#main > #who .ending-view[hidden] { display: none !important; }
+html body.book-v51 #main#main > #who .ending-view .subrecord-head { display: flex !important; align-items: center; justify-content: space-between; margin: 0 !important; }
+html body.book-v51 #main#main > #who .ending-view .subrecord-head > span { font-size: 18px !important; font-weight: 900; color: #a8402a !important; }
+html body.book-v51 #main#main > #who .ending-view [data-command="back-clue"] { height: 36px !important; padding: 0 14px !important; border-radius: 4px !important; background: #e9d4a4 !important; border: 1px solid #b08a52 !important; color: #4a2e16 !important; font-weight: 900 !important; box-shadow: 0 2px 0 #b08a52 !important; }
+html body.book-v51 #main#main > #who .ending-view .refine-ending { display: flex !important; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 14px !important; background: #fffaf0 !important; border: 1px solid #d2bb8e !important; }
+html body.book-v51 #main#main > #who .ending-view .refine-ending [role="group"] { display: inline-flex; border: 1.5px solid #8e6a40; border-radius: 4px; overflow: hidden; }
+html body.book-v51 #main#main > #who .ending-view .refine-ending [role="group"] button { height: 34px !important; min-height: 0 !important; padding: 0 16px !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: #fff6e6 !important; color: #5a3a1c !important; font-weight: 900 !important; box-shadow: none !important; }
+html body.book-v51 #main#main > #who .ending-view .refine-ending [role="group"] button[aria-pressed="true"] { background: #a8402a !important; color: #fff !important; }
+html body.book-v51 #main#main > #who .ending-view .refine-ending p { margin: 0 !important; font-size: 15px !important; font-weight: 800; color: #3d2a1c !important; }
+html body.book-v51 #main#main > #who .ending-view > p { margin: 0 !important; font-size: 15px !important; line-height: 1.7; color: #3d2a1c !important; }
+/* 봉인 봉투 */
+html body.book-v51 #main#main > #who .ending-view .seal-cover {
+  position: relative; display: flex !important; flex-direction: column; align-items: center; gap: 8px; padding: 34px 20px 22px !important; text-align: center;
+  background: linear-gradient(160deg, #ead7ad, #dcc391) !important; border: 1px solid #b08a52 !important; border-radius: 3px !important; overflow: hidden;
+  box-shadow: inset 0 0 0 6px rgba(255, 250, 240, .35), 0 4px 10px -5px rgba(60, 35, 10, .5) !important;
+}
+html body.book-v51 #main#main > #who .ending-view .seal-cover::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 58%; pointer-events: none;
+  background: linear-gradient(to bottom right, transparent 49.6%, rgba(140, 100, 50, .35) 50%, transparent 50.6%), linear-gradient(to bottom left, transparent 49.6%, rgba(140, 100, 50, .35) 50%, transparent 50.6%);
+}
+html body.book-v51 #main#main > #who .ending-view .seal-cover .stamp {
+  position: relative; z-index: 1; display: flex !important; align-items: center; justify-content: center; width: 86px; height: 86px; margin: 0 !important; padding: 0 !important;
+  border-radius: 50% !important; background: radial-gradient(circle at 35% 32%, #d75d42, #9a2c19 62%, #6b1c0e) !important; color: #fff3e6 !important;
+  font-size: 17px !important; font-weight: 900 !important; letter-spacing: .02em; border: 0 !important; transform: rotate(-8deg) !important;
+  box-shadow: 0 0 0 5px rgba(154, 44, 25, .25), 0 4px 8px rgba(60, 20, 10, .45) !important;
+}
+html body.book-v51 #main#main > #who .ending-view .seal-cover .seal-sticker { display: none !important; }
+html body.book-v51 #main#main > #who .ending-view .seal-cover h3 { position: relative; margin: 4px 0 0 !important; font-size: 20px !important; font-weight: 900; color: #3a2416 !important; }
+html body.book-v51 #main#main > #who .ending-view .seal-cover p { position: relative; margin: 0 !important; font-size: 14.5px !important; color: #5a3a24 !important; }
+html body.book-v51 #main#main > #who .ending-view .seal-cover .seal-toggle {
+  position: relative; height: 44px !important; padding: 0 26px !important; margin-top: 6px !important; border-radius: 4px !important; border: 0 !important;
+  background: #a8402a !important; color: #fff !important; font-size: 15px !important; font-weight: 900 !important; box-shadow: 0 3px 0 #6b2414 !important;
+}
+html body.book-v51 #main#main > #who .ending-view .seal-cover .seal-toggle:hover { background: #8e3220 !important; }
+html body.book-v51 #main#main > #who .ending-view .seal-head .seal-close { height: 34px !important; padding: 0 14px !important; border-radius: 4px !important; background: #fff6e6 !important; border: 1.5px solid #a8402a !important; color: #8e2a18 !important; font-weight: 900 !important; }
+
+/* 5) 원본 기록 = 부록 서류 */
+html body.book-v51 #main#main > #who .record-content > .record-original { margin-top: 2px !important; border: 1px solid #d2bb8e !important; border-radius: 3px !important; background: #fffaf0 !important; }
+html body.book-v51 #main#main > #who .record-content > .record-original > summary {
+  display: flex !important; align-items: center; gap: 10px; min-height: 44px !important; padding: 0 14px !important; cursor: pointer; list-style: none;
+  font-size: 15px !important; font-weight: 900 !important; color: #5a3a1c !important; background: linear-gradient(#f3e4c0, #ead6a8) !important;
+}
+html body.book-v51 #main#main > #who .record-content > .record-original > summary::-webkit-details-marker { display: none; }
+html body.book-v51 #main#main > #who .record-content > .record-original > summary::before { content: "부록" !important; padding: 1px 7px; font-size: 11.5px; color: #fff; background: #8e6a40; border-radius: 2px; }
+html body.book-v51 #main#main > #who .record-content > .record-original > summary::after { content: "펼쳐 보기 \25BE" !important; margin-left: auto; font-size: 12.5px; color: #8e6a40; }
+html body.book-v51 #main#main > #who .record-content > .record-original[open] > summary::after { content: "접기 \25B4" !important; }
+html body.book-v51 #main#main > #who .record-content > .record-original > p { margin: 0 !important; padding: 9px 16px !important; font-size: 14.5px !important; line-height: 1.7 !important; color: #3d2a1c !important; border-top: 1px dashed #e0cfa8; }
+html body.book-v51 #main#main > #who .clue-view[hidden] { display: none !important; }
+html body.book-v51 #main#main > #who .clue-view .room-reveal::before { display: block !important; }
+html body.book-v51 #main#main > #who .clue-view [data-command="ending"]::after { display: inline !important; position: static !important; }
+@media (max-height: 820px), (max-width: 1199px) {
+  html body.book-v51 #main#main > #who .clue-view { gap: 8px; }
+  html body.book-v51 #main#main > #who .clue-view .room-set { padding: 10px 8px 7px !important; }
+  html body.book-v51 #main#main > #who .clue-view .polaroid img, html body.book-v51 #main#main > #who .clue-view .polaroid.sensitive::before { aspect-ratio: 16 / 9; }
+  html body.book-v51 #main#main > #who .clue-view .polaroid figcaption { padding: 2px 0 3px !important; font-size: 10.5px !important; }
+  html body.book-v51 #main#main > #who .clue-view .room-seal-sticker { font-size: 12.5px !important; top: 36% !important; }
+  html body.book-v51 #main#main > #who .clue-view > small { display: none !important; }
+  html body.book-v51 #main#main > #who .clue-view .proof { padding: 10px 16px 8px 38px !important; }
+  html body.book-v51 #main#main > #who .clue-view .proof h3 { font-size: 18px !important; margin-bottom: 2px !important; }
+  html body.book-v51 #main#main > #who .clue-view .proof p { font-size: 14.5px !important; line-height: 1.6 !important; }
+  html body.book-v51 #main#main > #who .clue-view .proof small { margin-top: 4px !important; padding-top: 3px; }
+  html body.book-v51 #main#main > #who .clue-view .inline-actions > button { height: 42px !important; font-size: 13px !important; padding: 0 8px !important; }
+  html body.book-v51 #main#main > #who .ending-view { gap: 6px; }
+  html body.book-v51 #main#main > #who .ending-view .refine-ending { padding: 6px 10px !important; }
+  html body.book-v51 #main#main > #who .ending-view .seal-cover { padding: 14px 16px 12px !important; gap: 4px; }
+  html body.book-v51 #main#main > #who .ending-view .seal-cover .stamp { width: 58px; height: 58px; font-size: 13px !important; }
+  html body.book-v51 #main#main > #who .ending-view .seal-cover h3 { font-size: 17px !important; margin-top: 0 !important; }
+  html body.book-v51 #main#main > #who .ending-view .seal-cover .seal-toggle { height: 38px !important; margin-top: 2px !important; }
+  html body.book-v51 #main#main > #who .record-content > .record-original > summary { min-height: 38px !important; }
+}
+@media (max-width: 1199px) {
+  html body.book-v51 #main#main > #who .clue-view .room-strip { padding-top: 24px !important; gap: 10px !important; }
+  html body.book-v51 #main#main > #who .clue-view .room-set > b { font-size: 11.5px !important; padding: 2px 8px 1px; top: -19px; }
+  html body.book-v51 #main#main > #who .clue-view .room-pair { gap: 5px; }
+  html body.book-v51 #main#main > #who .clue-view .polaroid { padding: 3px 3px 0 !important; }
+  html body.book-v51 #main#main > #who .clue-view .polaroid figcaption { font-size: 9px !important; white-space: nowrap; overflow: hidden; }
+  html body.book-v51 #main#main > #who .clue-view .room-seal-sticker { font-size: 10.5px !important; padding: 1px 5px !important; border-width: 2px !important; }
+  html body.book-v51 #main#main > #who .clue-view .inline-actions { grid-template-columns: 1fr 1fr; gap: 7px !important; }
+  html body.book-v51 #main#main > #who .clue-view .inline-actions > [data-command="ending"] { grid-column: 1 / -1; }
+  html body.book-v51 #main#main > #who .clue-view .inline-actions > button { height: 38px !important; }
+}
+@media (max-width: 1199px) { html body.book-v51 #main#main > #who .clue-view .polaroid figcaption { white-space: normal; line-height: 1.2; } }
