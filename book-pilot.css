@@ -1618,3 +1618,12 @@ html body.book-v51 #main#main > #who .fixed > .links > .record-action:is(:hover,
   box-shadow: 0 3px 6px rgba(60, 35, 10, .25) !important; transform: translateY(-1px) !important;
 }
 html body.book-v51 #main#main > #who .fixed > .links > .record-action:active { transform: translateY(0) !important; box-shadow: 0 1px 0 rgba(90, 65, 30, .25) !important; }
+/* 월드맵: 가장자리에 몰린 원래 나무·산 기호와 장식 그림을 숨기고 섬 안쪽 숲·산맥으로 대체 (2026-12-14) */
+html body.book-v51 #main#main > #map svg.bp-map > path:is([fill="#a0ae87"], [fill="#d1b893"]) { display: none !important; }
+html body.book-v51 #main#main > #map .editorial-atlas-region::before, html body.book-v51 #main#main > #map .editorial-atlas-region::after { display: none !important; }
+svg.bp-map .bp-nature { pointer-events: none; }
+svg.bp-map .bp-tree path:not(.bp-trunk) { fill: #8a9d68; stroke: #4f5f3c; stroke-width: .9; stroke-linejoin: round; }
+svg.bp-map .bp-tree .bp-trunk { stroke: #6b5236; stroke-width: 1.3; fill: none; }
+svg.bp-map .bp-peak path { fill: #dcc597; stroke: #6b4e30; stroke-width: 1.1; stroke-linejoin: round; }
+svg.bp-map .bp-peak .bp-peak-shade { fill: #b89c6c; stroke: none; opacity: .7; }
+svg.bp-map .bp-peak .bp-peak-snow { fill: #fbf4e2; stroke: none; }

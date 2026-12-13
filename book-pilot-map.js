@@ -56,6 +56,53 @@ function coast(path, seed) {
   return {pts: out, c, rand};
 }
 
+
+// 섬 안쪽 숲·산맥 (사용자 요청 2026-12-14): 가장자리에 몰려 있던 원래 나무·산 기호를 숨기고,
+// 등고선 사이 저지대에 숲 군락, 안쪽 등고선을 따라 산맥을 자연스럽게 배치. 스티커에 일부 가려져도 됨.
+function nature(g, pts, c, rand) {
+  const inside = el('path', {d: smooth(scaled(pts, c, .84)), fill: 'none', stroke: 'none'}, g);
+  const ok = (x, y) => { const p = g.ownerSVGElement.createSVGPoint(); p.x = x; p.y = y; return inside.isPointInFill(p); };
+  const glyphs = [];
+  const ring = scaled(pts, c, .7);
+  // 숲 군락 2~3곳
+  const clusters = 2 + Math.floor(rand() * 2);
+  for (let k = 0; k < clusters; k++) {
+    const base = ring[Math.floor(rand() * ring.length)];
+    const n = 7 + Math.floor(rand() * 7);
+    const spread = 18 + rand() * 12;
+    for (let j = 0, t = 0; j < n && t < 60; t++) {
+      const a = rand() * Math.PI * 2, r = Math.sqrt(rand()) * spread;
+      const x = base[0] + Math.cos(a) * r * 1.4, y = base[1] + Math.sin(a) * r * .8;
+      if (!ok(x, y + 4) || glyphs.some(q => Math.abs(q.x - x) < 8 && Math.abs(q.y - y) < 5)) continue;
+      glyphs.push({type: 'tree', x, y, s: 1.2 + rand() * .5}); j++;
+    }
+  }
+  // 산맥 1줄: 안쪽 등고선을 따라 3~5봉우리
+  const inner = scaled(pts, c, .6);
+  const start = Math.floor(rand() * inner.length), peaks = 3 + Math.floor(rand() * 3), step = 3 + Math.floor(rand() * 2);
+  for (let j = 0; j < peaks; j++) {
+    const p = inner[(start + j * step) % inner.length];
+    if (!ok(p[0], p[1])) continue;
+    glyphs.push({type: 'peak', x: p[0], y: p[1], s: (j === Math.floor(peaks / 2) ? 2 : 1.3 + rand() * .45)});
+  }
+  inside.remove();
+  glyphs.sort((a, b) => a.y - b.y);
+  const layer = el('g', {class: 'bp-nature', 'aria-hidden': 'true'}, g);
+  for (const q of glyphs) {
+    const t = `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) scale(${q.s.toFixed(2)})`;
+    if (q.type === 'tree') {
+      const tr = el('g', {class: 'bp-tree', transform: t}, layer);
+      el('path', {d: 'M0 4 V7', class: 'bp-trunk'}, tr);
+      el('path', {d: 'M0 -9 L4.6 -1.5 H2.4 L5.6 4.4 H-5.6 L-2.4 -1.5 H-4.6 Z'}, tr);
+    } else {
+      const pk = el('g', {class: 'bp-peak', transform: t}, layer);
+      el('path', {d: 'M-13 6 L-1 -12 L12 6 Z'}, pk);
+      el('path', {d: 'M-1 -12 L12 6 H3 L1 -2 Z', class: 'bp-peak-shade'}, pk);
+      el('path', {d: 'M-4.6 -6.6 L-1 -12 L2.8 -6.4 L0.6 -7.6 L-1.6 -5.8 Z', class: 'bp-peak-snow'}, pk);
+    }
+  }
+}
+
 function decorate(svg) {
   if (svg.dataset.bpMap) return;
   const regions = [...svg.querySelectorAll('g.land-region')];
@@ -109,6 +156,7 @@ function decorate(svg) {
       el('path', {d: smooth(islet), class: 'bp-islet'}, g);
       k++;
     }
+    nature(g, pts, c, rand);
     const m = user(g);
     const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
     centers.push({x: m.a * cx + m.c * cy + m.e, y: m.b * cx + m.d * cy + m.f, bx: m.a * box.x + m.c * box.y + m.e, by: m.b * box.x + m.d * box.y + m.f});
