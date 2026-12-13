@@ -1644,3 +1644,43 @@ html body.book-v51 #main#main > #identity .editorial-profile-name > address::bef
 html body.book-v51 #main#main > #identity .editorial-profile-name > address a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(168, 64, 42, .35); }
 html body.book-v51 #main#main > #identity .editorial-profile-name > address a:hover { color: #a8402a; }
 html body.book-v51 #main#main > #identity .editorial-profile-name > address a + a { margin-left: 14px; }
+/* Who Am I 추억·공감·판단: 크게, 끈에 핀으로 순서대로 꽂힌 사진 (2026-12-14) */
+html body.book-v51 #main#main > #who .choices[data-group="emotion"] { position: relative; justify-content: center; gap: 30px !important; padding: 20px 10px 6px !important; }
+html body.book-v51 #main#main > #who .choices[data-group="emotion"]::before {
+  content: "" !important; display: block !important; position: absolute; left: 4%; right: 4%; top: 16px; height: 14px; z-index: 0;
+  border-top: 1.5px solid #8e6a40; border-radius: 50% 50% 0 0 / 100% 100% 0 0; transform: scaleY(-1); transform-origin: top; opacity: .75; background: none !important;
+}
+html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button {
+  width: 172px !important; height: 98px !important; margin: 0 !important; z-index: 1;
+  background-origin: border-box, padding-box !important; background-clip: border-box, padding-box !important;
+}
+html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button[data-choice="0"] { background: url("assets/v53-phil/pushpin.svg") center top -6px / 22px no-repeat, url("assets/who-exhibit/emotion-calendar.webp") center / cover no-repeat, #d9c9a4 !important; transform: rotate(-3deg); }
+html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button[data-choice="1"] { background: url("assets/v53-phil/pushpin.svg") center top -6px / 22px no-repeat, url("assets/who-exhibit/emotion-phone-room.webp") center / cover no-repeat, #d9c9a4 !important; transform: rotate(2deg) translateY(4px); }
+html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button[data-choice="2"] { background: url("assets/v53-phil/pushpin.svg") center top -6px / 22px no-repeat, repeating-linear-gradient(45deg, #c9b48a 0 6px, #bfa97e 6px 12px) !important; transform: rotate(-1.5deg) translateY(1px); }
+html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button:hover { transform: translateY(-2px) rotate(0) !important; }
+html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button[aria-pressed="true"] { transform: translateY(-3px) rotate(0) scale(1.04) !important; }
+html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button::before { top: auto; bottom: -15px; left: 50%; transform: translateX(-50%) rotate(-2deg); }
+html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button[data-choice="2"]::after { width: 40px; height: 40px; margin: -20px 0 0 -20px; font-size: 11px; }
+@media (max-height: 820px) {
+  html body.book-v51 #main#main > #who .choices[data-group="emotion"] { gap: 22px !important; padding-top: 16px !important; }
+  html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button { width: 138px !important; height: 76px !important; border-bottom-width: 12px !important; }
+  html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button[data-choice="2"]::after { width: 30px; height: 30px; margin: -15px 0 0 -15px; font-size: 9.5px; }
+}
+/* 사진 줄: 칸 폭에 맞춰 크기 조절, 늘어난 높이만큼 장면 높이 보정 */
+html body.book-v51 #main#main > #who .choices[data-group="emotion"] { flex-wrap: nowrap !important; }
+html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button { flex: 1 1 0 !important; width: auto !important; max-width: 172px; min-width: 0 !important; height: auto !important; aspect-ratio: 172 / 104; }
+html body.book-v51 #main#main > #who .record-native-who .vn-screen { height: clamp(190px, calc(calc(100 * var(--vh, 1vh)) - 680px), 350px) !important; }
+@media (max-height: 940px) {
+  html body.book-v51 #main#main > #who .record-native-who .vn-screen { height: clamp(140px, calc(calc(100 * var(--vh, 1vh)) - 690px), 230px) !important; }
+}
+@media (max-height: 820px) {
+  html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button { max-width: 138px; }
+  html body.book-v51 #main#main > #who .record-native-who .vn-screen { height: 140px !important; min-height: 140px !important; }
+}
+@media (max-height: 940px) {
+  html body.book-v51 #main#main > #who .choices[data-group="emotion"] { padding-top: 14px !important; padding-bottom: 0 !important; }
+  html body.book-v51 #main#main > #who .choices[data-group="emotion"]::before { top: 10px; }
+}
+/* 끈: 핀을 잇는 살짝 처진 줄 */
+html body.book-v51 #main#main > #who .choices[data-group="emotion"]::before { top: 4px !important; height: 14px; transform: none !important; border-top: 0 !important; border-bottom: 1.5px solid #8e6a40; border-radius: 0 0 50% 50% / 0 0 100% 100% !important; left: 8%; right: 8%; }
+html body.book-v51 #main#main > #who .choices[data-group="emotion"]::before { top: 12px !important; height: 10px !important; left: 6%; right: 6%; }
