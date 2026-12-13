@@ -1347,6 +1347,12 @@
   html body.book-v51 #main#main > #map .editorial-sticker > span { background: rgba(240, 224, 186, .78) !important; border-color: rgba(120, 84, 44, .22) !important; box-shadow: none !important; color: #5a3d22 !important; }
   html body.book-v51 #main#main > #map .editorial-sticker:is(:hover, :focus-visible) > span { background: #fffaf0 !important; color: #3a2414 !important; box-shadow: 0 2px 3px rgba(60, 35, 10, .2) !important; }
 
+  /* 월드맵: 넓은 화면에서 지도·안내서가 책 안을 채우도록 648px 상한 해제 */
+  html body.book-v51.v51-shell-repair #main #map .editorial-atlas { max-height: clamp(360px, calc(100 * var(--vh, 1vh) - 356px), 1400px) !important; }
+  @media (min-width: 901px) {
+    html body.book-v51.v51-shell-repair #main #map .editorial-atlas-spread { width: 100% !important; max-width: none !important; justify-self: stretch !important; justify-content: center; grid-template-columns: minmax(0, calc((100 * var(--vh, 1vh) - 356px) * 1000 / 690)) minmax(300px, 400px) !important; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
     html body.book-v51 > .book-index .book-tab { transition: none !important; }
