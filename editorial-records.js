@@ -263,7 +263,19 @@ function configureWho(scene, [emotion, clue, writing], links) {
   };
   const roomImages = all(clue, '.sensitive img').map(image => [image, image.getAttribute('src')]);
   const toggle = one(clue, '[data-command="reveal-rooms"]');
+  // 후반 객실 가림: 안내 문구 옆 열기/닫기 스위치로 이동 (사용자 요청 2026-12-14)
+  const roomNote = one(clue, '.room-strip + small') || one(clue, ':scope small');
+  if (roomNote) {
+    const row = node('div', 'room-note-row');
+    roomNote.replaceWith(row);
+    toggle.classList.add('room-switch');
+    toggle.replaceChildren(node('span', 'room-switch-label', '후반 객실'), node('span', 'room-switch-track'), node('span', 'room-switch-state', '닫힘'));
+    toggle.setAttribute('aria-label', '후반 객실 가림 열기/닫기');
+    row.append(roomNote, toggle);
+  }
   function rooms(open) {
+    const state = one(toggle, '.room-switch-state');
+    if (state) state.textContent = open ? '열림' : '닫힘';
     one(clue, '.room-strip').classList.toggle('reveal', open);
     toggle.setAttribute('aria-pressed', String(open));
     roomImages.forEach(([image, src]) => {
@@ -318,6 +330,22 @@ function configureDawn(scene, [analysis, npc, route], links) {
   const stage = one(scene, '.vn');
   stage.classList.add('dawn-popup');
   one(npc, '.record-content').prepend(stage);
+  // 팝업북 무대 재구성 (사용자 요청 2026-12-14): 양쪽 상반신 + 인물별 말풍선·역할 명패
+  all(stage, '.standing').forEach((standing, i) => {
+    const side = i ? 'r' : 'l';
+    standing.classList.add('dawn-cutout');
+    const panel = all(npc, '[data-panel="npc"]')[i];
+    const speech = panel && one(panel, '.speech');
+    const bubble = node('div', `dawn-bubble dawn-bubble-${side}`);
+    if (speech) bubble.append(node('b', '', one(speech, 'b').textContent), node('span', '', one(speech, 'p').textContent));
+    const plate = node('div', `dawn-plate dawn-plate-${side}`);
+    const tag = one(stage, `.vntag.${side}`);
+    plate.append(node('b', '', one(panel, '.npc-name').textContent), node('small', '', tag ? tag.textContent : ''));
+    if (tag) tag.remove();
+    bubble.setAttribute('aria-hidden', 'true');
+    plate.setAttribute('aria-hidden', 'true');
+    stage.append(bubble, plate);
+  });
   const accept = one(stage, '.quest-accept');
   accept.setAttribute('role', 'button');
   accept.setAttribute('aria-expanded', 'false');
@@ -328,6 +356,18 @@ function configureDawn(scene, [analysis, npc, route], links) {
     accept.textContent = open ? '기획 설명 접기 ‹' : '기획 설명 보기 ›';
     const card = all(npc, '[data-panel="npc"]').find(item => !item.hidden);
     if (open && card) card.scrollIntoView({behavior: reduced.matches ? 'auto' : 'smooth', block: 'nearest'});
+  });
+  // 01 NPC 카드 재구성 (사용자 문구 2026-12-14): 보완법 → 역할 한 줄 → 신규 NPC·이름·특징
+  const npcTraits = ['건국왕의 오른팔이자 왕궁 실무자', '도시의 주민 · 소문으로 들은 모험가에게 먼저 다가감'];
+  const npcRoles = ['세계의 규칙을 이해시키는 인물', '플레이어와 세계를 연결하는 인물'];
+  all(analysis, '.npc-ticket').forEach((ticket, i) => {
+    const box = one(ticket, ':scope > div');
+    const name = one(box, 'h3').textContent;
+    const fix = node('div', 'npc-fix');
+    fix.append(node('span', 'npc-fix-label', '보완법'), node('strong', 'npc-fix-role', npcRoles[i]));
+    const who = node('div', 'npc-who');
+    who.append(node('span', 'eyebrow', '신규 NPC'), node('b', 'npc-who-name', name), node('small', 'npc-who-trait', npcTraits[i]));
+    box.replaceChildren(fix, who);
   });
   // 01 조사 일지: 쪽지를 누르면 연결된 NPC 카드 강조
   all(analysis, '.analysis-link').forEach(link => {

@@ -111,12 +111,6 @@ function doodle(svg) {
   const t = el('text', {x: 0, y: 0}, note);
   t.textContent = '게임처럼 탐색해보세요!';
   el('path', {class: 'bp-doodle-under', d: 'M-2 9 C 70 14, 150 4, 232 10'}, note);
-  // 보물 추정지: 기획 관점·대표작·창작 경험 (사용자 지정 2026-12-14)
-  [[582, 133], [680, 149], [538, 295]].forEach(([x, y], i) => {
-    const m = el('g', {class: 'bp-doodle-x', transform: `translate(${x} ${y})`, style: `--i:${i}`}, g);
-    el('circle', {r: 15, class: 'bp-doodle-ring'}, m);
-    el('path', {d: 'M -8 -8 L 8 8 M 8 -8 L -8 8'}, m);
-  });
   return g;
 }
 function replayDoodle(svg) {
@@ -216,14 +210,16 @@ function decorate(svg) {
   }
   doodle(svg);
   requestAnimationFrame(() => replayDoodle(svg));
-  // 번호 인장: 섬 윤곽 왼쪽 위
-  const seals = el('g', {class: 'bp-seals', 'aria-hidden': 'true'}, svg);
+  // 강세 별 (사용자 지정 2026-12-14): 번호 인장 대신 붉은 손그림 별. 02 기획 관점 ★★, 03 대표작 ★★★, 04 창작 경험 ★★
+  const doodles = svg.querySelector('.bp-doodle') || svg;
+  const counts = {1: 2, 2: 3, 3: 2};
+  const star = 'M0 -11 L3.2 -3.6 L11 -3.4 L4.9 1.6 L7 9.4 L0 4.9 L-7 9.4 L-4.9 1.6 L-11 -3.4 L-3.2 -3.6 Z';
+  let k = 0;
   centers.forEach((c, i) => {
-    const s = el('g', {class: 'bp-seal', transform: `translate(${(c.bx + 14).toFixed(1)} ${(c.by + 16).toFixed(1)})`}, seals);
-    el('circle', {r: 13}, s);
-    el('circle', {r: 10, class: 'bp-seal-ring'}, s);
-    const t = el('text', {'text-anchor': 'middle', y: 5}, s);
-    t.textContent = String(i + 1);
+    for (let j = 0; j < (counts[i] || 0); j++) {
+      const g = el('g', {class: 'bp-doodle-x bp-star', transform: `translate(${(c.bx + 20 + j * 36).toFixed(1)} ${(c.by + 22 + (j % 2) * 4).toFixed(1)}) rotate(${(j * 11 - 8)}) scale(1.55)`, style: `--i:${k++}`}, doodles);
+      el('path', {d: star}, g);
+    }
   });
 }
 

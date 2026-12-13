@@ -2115,3 +2115,111 @@ html body.book-v51 #main#main > #dawn .vn.dawn-popup .standing, html body.book-v
 html body.book-v51 #main#main > #dawn .vn.dawn-popup > .bp-hint.is-inside { top: 10px; bottom: auto; right: 50%; transform: translateX(50%) rotate(-2deg); }
 html body.book-v51 #main#main > #dawn .vn.dawn-popup > .bp-hint.is-inside::after { content: " \2194"; }
 #dawn .observation-slip > .bp-hint.is-inside::after { content: " \2192"; }
+svg.bp-map .bp-doodle .bp-star path { fill: rgba(179, 38, 26, .12); stroke: #b3261a; stroke-width: 2.4; stroke-linejoin: round; }
+svg.bp-map .bp-doodle.is-drawn .bp-star { animation-delay: calc(1.8s + var(--i) * .18s); }
+/* 1. 감정의 단서 돋보기: 제목 앞 인라인 배치 (위 라벨 가림 해소) */
+html body.book-v51 #main#main > #who .investigation-note .clue-label { padding-left: 0 !important; }
+html body.book-v51 #main#main > #who .investigation-note .clue-label > span[aria-hidden] { position: static !important; flex: none; width: 30px !important; height: 30px !important; background-size: 22px !important; border-width: 2px !important; transform: rotate(-8deg); }
+/* 2. 후반 객실 가림: 안내 문구 옆 스위치 */
+html body.book-v51 #main#main > #who .room-note-row { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin: 4px 0 6px; }
+html body.book-v51 #main#main > #who .room-note-row > small { margin: 0 !important; }
+html body.book-v51 #main#main > #who .room-note-row > button.room-switch.room-reveal {
+  display: inline-flex !important; align-items: center; gap: 7px; width: auto !important; height: 30px !important; min-height: 0 !important; padding: 0 10px !important;
+  background: #fffaf0 !important; color: #5a2a18 !important; border: 1px solid #b98a5a !important; border-radius: 16px !important; box-shadow: 0 1px 2px rgba(60, 35, 10, .2) !important; font-size: 12.5px !important; font-weight: 800 !important;
+}
+html body.book-v51 #main#main > #who .room-note-row > button.room-switch.room-reveal::before { display: none !important; }
+html body.book-v51 #main#main > #who .room-switch-track { position: relative; width: 34px; height: 18px; border-radius: 10px; background: #cbb89a; transition: background .2s; }
+html body.book-v51 #main#main > #who .room-switch-track::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .3); transition: left .2s; }
+html body.book-v51 #main#main > #who .room-switch[aria-pressed="true"] .room-switch-track { background: #a8402a; }
+html body.book-v51 #main#main > #who .room-switch[aria-pressed="true"] .room-switch-track::after { left: 18px; }
+html body.book-v51 #main#main > #who .room-switch-state { min-width: 2em; color: #8c3220; }
+html body.book-v51 #main#main > #who .inline-actions { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+html body.book-v51 #main#main > #who .inline-actions [data-command="ending"] { grid-column: auto !important; }
+/* 3. FF14 경험 분석: 간격, NPC 카드 구성 */
+html body.book-v51 #main#main > #dawn .diagnoses { display: grid !important; row-gap: 26px !important; }
+html body.book-v51 #main#main > #dawn .diagnoses .analysis-link { padding: 6px 0 !important; border: 0 !important; }
+html body.book-v51 #main#main > #dawn .diagnoses .npc-ticket { align-items: center !important; }
+html body.book-v51 #main#main > #dawn .diagnoses .npc-ticket > div { display: grid; gap: 8px; text-align: left; }
+html body.book-v51 #main#main > #dawn .npc-fix { display: grid; gap: 2px; padding-bottom: 7px; border-bottom: 1px dashed #9fb3a3; }
+html body.book-v51 #main#main > #dawn .npc-fix-label { justify-self: start; padding: 1px 8px; font-size: 11px; font-weight: 900; letter-spacing: .04em; color: #fffaf0; background: #a8402a; border-radius: 2px; }
+html body.book-v51 #main#main > #dawn .npc-fix-role { font-size: 17px; line-height: 1.3; color: #2e2418; }
+html body.book-v51 #main#main > #dawn .npc-who { display: grid; gap: 1px; }
+html body.book-v51 #main#main > #dawn .npc-who .eyebrow { font-size: 11px !important; color: #4e6b58 !important; }
+html body.book-v51 #main#main > #dawn .npc-who-name { font-size: 15px; color: #3a2416; }
+html body.book-v51 #main#main > #dawn .npc-who-trait { font-size: 12.5px; color: #5a4a3a; line-height: 1.4; }
+/* 4. FF14 인물 설계 팝업북 무대 재구성: 상반신 컷아웃 + 인물별 말풍선·명패 */
+html body.book-v51 #main#main > #dawn .vn.dawn-popup { overflow: hidden !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; z-index: 3; pointer-events: none;
+  background: linear-gradient(transparent, rgba(244, 230, 200, .96) 55%), repeating-linear-gradient(90deg, transparent 0 46px, rgba(120, 80, 40, .18) 46px 47px); box-shadow: 0 -1px 0 rgba(120, 80, 40, .35); }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup #character-dialogue { display: none !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .dawn-cutout {
+  position: absolute !important; top: auto !important; bottom: 0 !important; width: 26% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; z-index: 2;
+  transform: none !important; filter: none !important; background: transparent !important;
+}
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .dawn-cutout.left { left: 3% !important; right: auto !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .dawn-cutout.right { right: 3% !important; left: auto !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .dawn-cutout img {
+  position: absolute !important; left: 50% !important; top: 7% !important; bottom: auto !important; width: auto !important; height: 205% !important; max-width: none !important; max-height: none !important;
+  transform: translateX(-50%) !important; filter: drop-shadow(0 0 0 #fff) drop-shadow(4px 6px 6px rgba(30, 15, 5, .45)) !important; transition: transform .3s ease, filter .3s ease;
+}
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .dawn-cutout:not(.active) img { filter: saturate(.6) brightness(.82) drop-shadow(3px 4px 5px rgba(30, 15, 5, .35)) !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .dawn-cutout.active img { transform: translateX(-50%) translateY(-3%) scale(1.03) !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .dawn-cutout:hover:not(.active) img { filter: saturate(.9) brightness(.95) !important; }
+html body.book-v51 #main#main > #dawn .dawn-bubble {
+  position: absolute; top: 9%; z-index: 4; max-width: 25%; padding: 9px 13px; background: #fffaf0; border: 2px solid #3a2416; border-radius: 14px; box-shadow: 3px 4px 0 rgba(58, 36, 22, .3);
+  display: grid; gap: 2px; font-size: 14px; line-height: 1.4; color: #2e2418; pointer-events: none; transition: opacity .25s, transform .25s;
+}
+html body.book-v51 #main#main > #dawn .dawn-bubble b { font-size: 11.5px; color: #a8402a; }
+html body.book-v51 #main#main > #dawn .dawn-bubble::after { content: ""; position: absolute; top: 24px; width: 14px; height: 14px; background: #fffaf0; border: 2px solid #3a2416; border-width: 0 0 2px 2px; }
+html body.book-v51 #main#main > #dawn .dawn-bubble-l { left: 28%; transform: rotate(-1.5deg); }
+html body.book-v51 #main#main > #dawn .dawn-bubble-l::after { left: -9px; transform: rotate(45deg); }
+html body.book-v51 #main#main > #dawn .dawn-bubble-r { right: 28%; transform: rotate(1.5deg); }
+html body.book-v51 #main#main > #dawn .dawn-bubble-r::after { right: -9px; transform: rotate(-135deg); }
+html body.book-v51 #main#main > #dawn .dawn-plate {
+  position: absolute; bottom: 10px; z-index: 5; display: grid; gap: 1px; padding: 5px 12px; min-width: 20%; text-align: center; pointer-events: none;
+  background: #f6e7c4; border: 1px solid #8e6a40; border-radius: 2px; box-shadow: 0 3px 5px rgba(40, 20, 5, .35);
+}
+html body.book-v51 #main#main > #dawn .dawn-plate b { font-size: 15px; color: #3a2416; }
+html body.book-v51 #main#main > #dawn .dawn-plate small { font-size: 11.5px; font-weight: 700; color: #8c3220; }
+html body.book-v51 #main#main > #dawn .dawn-plate-l { left: 4%; transform: rotate(-2deg); }
+html body.book-v51 #main#main > #dawn .dawn-plate-r { right: 4%; transform: rotate(2deg); }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup:has(.dawn-cutout.left.active) .dawn-bubble-r,
+html body.book-v51 #main#main > #dawn .vn.dawn-popup:has(.dawn-cutout.right.active) .dawn-bubble-l { opacity: .55; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .quest-hud { z-index: 6 !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup { height: clamp(250px, calc(100vh - 560px), 340px) !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .dawn-cutout { width: 30% !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .dawn-cutout img { height: 150% !important; top: 5% !important; }
+html body.book-v51 #main#main > #dawn .dawn-bubble { max-width: 23%; font-size: 13.5px; }
+html body.book-v51 #main#main > #dawn .dawn-bubble-l { left: 31%; top: 7%; }
+html body.book-v51 #main#main > #dawn .dawn-bubble-r { right: 31%; top: 30%; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .dawn-cutout img { left: 0 !important; right: 0 !important; width: 100% !important; height: 150% !important; object-fit: cover !important; object-position: 50% 0 !important; transform: none !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .dawn-cutout.active img { transform: translateY(-2%) scale(1.03) !important; transform-origin: 50% 20%; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup :is(.dawn-cutout, .quest-hud) { grid-area: auto !important; grid-column: auto !important; grid-row: auto !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .quest-hud { position: absolute !important; left: 50% !important; right: auto !important; top: auto !important; bottom: 12px !important; transform: translateX(-50%) !important; width: max-content !important; max-width: 34% !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup .dawn-cutout img { top: 2% !important; }
+html body.book-v51 #main#main > #dawn .dawn-accepted .vn.dawn-popup { height: clamp(220px, calc(100vh - 650px), 290px) !important; }
+@media (max-width: 1199px) {
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup .dawn-cutout { width: 33% !important; }
+  html body.book-v51 #main#main > #dawn .dawn-bubble { max-width: 30%; font-size: 12px; padding: 6px 9px; }
+  html body.book-v51 #main#main > #dawn .dawn-bubble-l { left: 30%; }
+  html body.book-v51 #main#main > #dawn .dawn-bubble-r { right: 30%; top: 40%; }
+  html body.book-v51 #main#main > #dawn .dawn-plate b { font-size: 13px; }
+  html body.book-v51 #main#main > #dawn .dawn-plate small { font-size: 10.5px; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup .quest-hud { max-width: 30% !important; font-size: 11px; }
+}
+html body.book-v51 svg.bp-map { overflow: hidden !important; }
+@media (max-width: 1199px), (max-height: 820px) {
+  html body.book-v51 #main#main > #dawn .diagnoses { row-gap: 12px !important; }
+  html body.book-v51 #main#main > #dawn .diagnoses .analysis-link { padding: 2px 0 !important; }
+  html body.book-v51 #main#main > #dawn .diagnoses .observation-slip :is(h3) { font-size: 14px !important; margin: 0 !important; }
+  html body.book-v51 #main#main > #dawn .diagnoses .observation-slip p { font-size: 12.5px !important; line-height: 1.4 !important; margin: 2px 0 0 !important; }
+  html body.book-v51 #main#main > #dawn .diagnoses .npc-ticket { padding-top: 6px !important; padding-bottom: 22px !important; }
+  html body.book-v51 #main#main > #dawn .diagnoses .npc-ticket img { max-height: 80px !important; width: auto !important; }
+  html body.book-v51 #main#main > #dawn .npc-fix { padding-bottom: 4px; }
+  html body.book-v51 #main#main > #dawn .npc-fix-role { font-size: 14px; }
+  html body.book-v51 #main#main > #dawn .npc-who-name { font-size: 13.5px; }
+  html body.book-v51 #main#main > #dawn .npc-who-trait { font-size: 11.5px; }
+  html body.book-v51 #main#main > #dawn .diagnoses .npc-ticket > div { gap: 4px; }
+  html body.book-v51 #main#main > #who .investigation-note .clue-label > span[aria-hidden] { width: 24px !important; height: 24px !important; background-size: 17px !important; }
+  html body.book-v51 #main#main > #dawn .dawn-accepted .vn.dawn-popup { height: 200px !important; }
+}
