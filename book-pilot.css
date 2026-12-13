@@ -2000,3 +2000,6 @@ html body.book-v51 #main#main > #who #dialogue-next:hover { filter: brightness(1
 svg.bp-map .bp-doodle-note text { font-size: 30px; }
 svg.bp-map .bp-doodle.is-drawn .bp-doodle-under { stroke-dasharray: 240; }
 @keyframes bp-draw { from { stroke-dashoffset: 240; } to { stroke-dashoffset: 0; } }
+svg.bp-map .bp-doodle-x .bp-doodle-ring { fill: rgba(255, 246, 222, .55); stroke: #b3261a; stroke-width: 2; stroke-dasharray: 4 3; }
+svg.bp-map .bp-doodle-x path { stroke-width: 4; }
+svg.bp-map .bp-doodle.is-drawn .bp-doodle-x { animation-delay: calc(1.9s + var(--i) * .3s); }

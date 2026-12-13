@@ -111,12 +111,12 @@ function doodle(svg) {
   const t = el('text', {x: 0, y: 0}, note);
   t.textContent = '게임처럼 탐색해보세요!';
   el('path', {class: 'bp-doodle-under', d: 'M-2 9 C 70 14, 150 4, 232 10'}, note);
-  el('path', {class: 'bp-doodle-arrow', d: 'M 724 500 C 690 520, 660 540, 622 560'}, g);
-  el('path', {class: 'bp-doodle-head', d: 'M 626 546 L 610 564 L 632 572'}, g);
-  const x = el('g', {class: 'bp-doodle-x', transform: 'translate(590 576)'}, g);
-  el('path', {d: 'M -11 -11 L 11 11 M 11 -11 L -11 11'}, x);
-  const hint = el('text', {class: 'bp-doodle-hint', x: 614, y: 606, transform: 'rotate(5 614 606)'}, g);
-  hint.textContent = '보물은 여기에…?';
+  // 보물 추정지: 기획 관점·대표작·창작 경험 (사용자 지정 2026-12-14)
+  [[582, 133], [680, 149], [538, 295]].forEach(([x, y], i) => {
+    const m = el('g', {class: 'bp-doodle-x', transform: `translate(${x} ${y})`, style: `--i:${i}`}, g);
+    el('circle', {r: 15, class: 'bp-doodle-ring'}, m);
+    el('path', {d: 'M -8 -8 L 8 8 M 8 -8 L -8 8'}, m);
+  });
   return g;
 }
 function replayDoodle(svg) {
