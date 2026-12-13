@@ -1904,3 +1904,10 @@ html body.book-v51 #main > #works.s03 .s03-proof > a.s03-label:not(.bp-plate-exh
   html body.book-v51 #main > #works.s03 .s03-proof { grid-template-areas: "plate plate" "stamp stamp" "copy copy" "case case" !important; }
   html body.book-v51 #main > #works.s03 .s03-proof > a.s03-label:not(.bp-plate-exhibit) { justify-self: end; height: 36px !important; }
 }
+/* 감정선 사진 핀·끈 시인성 (2026-12-14) */
+html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button[data-choice="0"] { background: url("assets/v53-phil/pushpin.svg") center top 3px / 30px no-repeat, url("assets/who-exhibit/emotion-calendar.webp") center / cover no-repeat, #d9c9a4 !important; }
+html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button[data-choice="1"] { background: url("assets/v53-phil/pushpin.svg") center top 3px / 30px no-repeat, url("assets/who-exhibit/emotion-phone-room.webp") center / cover no-repeat, #d9c9a4 !important; }
+html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button[data-choice="2"] { background: url("assets/v53-phil/pushpin.svg") center top 3px / 30px no-repeat, repeating-linear-gradient(45deg, #c9b48a 0 6px, #bfa97e 6px 12px) !important; }
+html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button { background-origin: border-box !important; background-clip: border-box !important; }
+html body.book-v51 #main#main > #who .choices[data-group="emotion"]::before { top: 14px !important; height: 16px !important; border-bottom: 2.5px solid #5e3e1c !important; opacity: .9 !important; filter: drop-shadow(0 1px 0 rgba(255, 250, 240, .7)); }
+html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button[data-choice="2"]::after { top: 64% !important; }
