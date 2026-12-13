@@ -1,0 +1,36 @@
+/* Stage 3: exhibit-specific hierarchy, original copy and interactions retained. */
+#works .cover-btn{display:block;overflow:hidden;aspect-ratio:16/9;border-radius:8px;transition:transform .18s,box-shadow .18s}
+#works .cover-btn .cover{width:100%;height:100%;object-fit:contain;background:#e9ddc8}
+#works .cover-btn:is(:hover,:focus-visible){transform:translateY(-3px);box-shadow:0 5px 14px #60432e35}
+#works .supp-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+#works .supp-actions :is(button,a){display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:5px 9px;box-sizing:border-box;border:1px solid #c7aa87;border-radius:5px;background:#fffaf0;font-size:13px;text-decoration:none;color:#68482f}
+#works .supp-actions :is(button,a):hover{background:#f4dfca}
+#works .supp-ai{display:block;color:#735a47;line-height:1.5;font-size:12px}
+#who .nameflow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#who .nameflow button{min-height:44px;flex:1 1 65px;border:1px solid #bca17d;border-radius:6px;transition:transform .18s,background .18s}
+#who .nameflow button[aria-pressed=true]{background:#f2d2bd;color:#713b2c;box-shadow:inset 0 -3px #b65e47;transform:translateY(-2px)}
+#who .nameflow .hint{flex-basis:100%}
+#who .milestones,#cats .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#cats .steps{grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}
+#who .milestone,#cats .steps button{min-width:0;min-height:70px;padding:8px;border:1px solid #c7ad89;border-radius:6px;background:#fff9ed;transition:transform .18s,background .18s}
+#who .milestone[aria-pressed=true],#cats .steps button[aria-pressed=true]{background:#f1d7bc;box-shadow:inset 0 -3px #ad624c;transform:translateY(-3px)}
+#who-design #spoiler-detail img{display:block;width:100%;max-width:640px;height:auto;margin:12px auto;border-radius:5px}
+#who-design #spoiler-detail[hidden]{display:none}
+#cats .compare button,#cats-play .cat-modes button{transition:transform .18s,box-shadow .18s,filter .18s;min-width:0}
+#cats .compare button[aria-pressed=true],#cats-play .cat-modes button[aria-pressed=true]{box-shadow:0 0 0 2px #a95743,0 5px 12px #79563733;transform:translateY(-3px);filter:saturate(1.08)}
+#cats .compare button:not([aria-pressed=true]) img,#cats-play .cat-modes button:not([aria-pressed=true]) img{filter:saturate(.72)}
+@media(max-width:600px){#who .milestones{grid-template-columns:repeat(2,minmax(0,1fr))}#works .supp-actions :is(button,a){min-height:44px}#cats .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#works *,#who *,#who-design *,#cats *,#cats-play *{transition:none!important;animation:none!important}}
+
+#main > #works .supp-image::after { content:none; }
+#works .supp-cta {
+  position:absolute; left:7px; bottom:7px; padding:4px 6px;
+  border:1px solid #c8ab8b; border-radius:4px; background:#fffaf0;
+  color:#66482f; font-size:11px; font-weight:750; white-space:nowrap;
+}
+#main > #works .supp-actions .doc-primary {
+  background:#a95743; border-color:#a95743; color:#fffdf7;
+}
+#main > #works .supp-actions .doc-primary:is(:hover,:focus-visible) {
+  background:#8d4837; border-color:#8d4837;
+}

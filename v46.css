@@ -1,0 +1,146 @@
+/* V4.6 exhibit controls, illustration treatments and reader layout. */
+.v45-journey :is(.prev,.next) { min-inline-size:44px; }
+#main > #dawn .dawnintro h3 { margin:0; color:#794934; font-size:clamp(13px,calc(1.25 * var(--vw, 1vw)),17px); }
+#main > :is(#dawn,#tarot,#story) :is(.standing,.tarot-card,.cast-person)::after { content:none; }
+#main > #dawn .standing { transition:transform 210ms ease,filter 210ms ease; }
+#main > #dawn.stage-current .standing { animation:none; }
+#main > #dawn .standing[aria-pressed=true] { transform:translateY(-5px); }
+#main > #dawn :is(.standing.left,.standing.right) { max-width:40%; }
+#main > #dawn #character-dialogue,
+#main > #dawn-quests #quest-quote {
+  background:#fff8e8;
+  border:1px solid #b89a70;
+  border-radius:12px;
+  color:#382921;
+  box-shadow:0 3px 10px #32251822;
+  text-wrap:pretty;
+}
+#main > #dawn #character-dialogue::after,
+#main > #dawn-quests #quest-quote::after {
+  content:""; position:absolute; left:14px; bottom:-11px; width:19px; height:15px;
+  background:url("assets/v46/bubble.svg") 8% 67% / 148px 104px;
+  clip-path:polygon(0 0,100% 0,12% 100%);
+}
+#main > #dawn #character-dialogue[data-side=right]::after { left:auto; right:14px; transform:scaleX(-1); }
+#main > #dawn #character-note {
+  display:grid;
+  grid-template-columns:56px minmax(110px,.75fr) minmax(0,2fr);
+  gap:12px;
+  align-items:center;
+  min-height:94px;
+  padding:9px 14px;
+  border-radius:8px;
+  background:#fff7eaf0;
+  border:1px solid #d7bda1;
+  box-shadow:none;
+}
+#character-note img { width:56px;height:66px;object-fit:contain; }
+#character-note :is(b,span) { display:block; }
+#character-note span { color:#81513e;font-size:.85rem; }
+#character-note p { margin:0; }
+#main > #dawn-quests .questpath { gap:clamp(5px,calc(1.5 * var(--vw, 1vw)),22px); isolation:isolate; }
+#main > #dawn-quests .questpath::before { background:#b87561;left:16.67%;right:16.67%;top:25%;z-index:-1; }
+#main > #dawn-quests .questpoint {
+  min-width:0;
+  min-height:110px;
+  padding:20px 9px 8px;
+  text-align:center;
+  background:#f7ead7 url("assets/v46/quest-sign.svg") center -3px / 100% 112% no-repeat;
+  border:1px solid #ba946d;
+  border-radius:7px;
+}
+#main > #dawn-quests .questpoint .number { margin:0 auto 3px; width:25px;height:25px;font-size:12px;border-width:2px; }
+#main > #dawn-quests .questpoint.active { box-shadow:inset 0 -4px #bb7159,0 2px 4px #5e32262a; background-color:#f6d6c5; }
+#main > #dawn-quests .questpoint.active.pop { animation:v46-sign-shake 320ms ease both; }
+@keyframes v46-sign-shake {
+  25% { transform:rotate(-1.4deg); }
+  65% { transform:rotate(1.4deg); }
+}
+#main > #dawn-quests #quest-quote { left:5%;right:5%;bottom:7%; }
+#main > #dungeon .game-hud { background:radial-gradient(ellipse,#514c37,#302f26 80%); }
+#main > #dungeon .game-hud > #dungeon-art {
+  display:block;position:absolute;inset:0;margin:auto;
+  width:auto;height:auto;max-width:74%;max-height:91%;object-fit:contain;
+  object-position:center;filter:none;
+}
+#main > #dungeon .game-hud > #dungeon-art[src$="rest-illustrated.webp"] {
+  width:78%;height:92%;max-width:none;max-height:none;
+}
+#proposal-dialog .detail-grid img.hero { object-fit:contain; }
+#main > #tarot .tarot-card { outline:none; transition:transform 210ms ease,box-shadow 210ms ease; }
+#main > #tarot .tarot-card[aria-pressed=true] {
+  outline:none; transform:translateY(-6px) rotate(-2deg);box-shadow:0 9px 15px #58422455;
+}
+#main > #tarot .tarot-card:focus-visible { outline:2px solid #a95743;outline-offset:3px; }
+#main > #tarot #question-note { min-height:72px; }
+#question-note p { margin:2px 0 0; }
+#main > #bot .post { padding-block:5px;margin-block:0; }
+#main > #bot .metrics { white-space:nowrap; line-height:1.35; }
+#main > #bot .account { position:relative;border-inline-start:2px solid #8c7968; }
+#main > #bot .account.active { border-inline-start-color:#a95743;box-shadow:inset 0 -1px #a95743; }
+#main > #bot .account.active::before {
+  content:"";position:absolute;inset-inline-start:4px;top:5px;width:6px;height:6px;border-radius:50%;
+  background:#a95743;box-shadow:0 0 5px #a95743;
+}
+#main > #story .cast-person { transition:transform 210ms ease; }
+#main > #story .cast-person[aria-pressed=true] { transform:translateY(-5px); }
+#main > #story .cast-person[aria-pressed=true] b { color:#984935; }
+#portfolio-reader .game-log-scroll { max-block-size:calc(48 * var(--vh, 1dvh));overflow:auto;border:1px solid var(--line);border-radius:5px; }
+#portfolio-reader .game-log-scroll th { position:sticky;top:0;background:#fff5e5;z-index:1; }
+#archive .book-visual { aspect-ratio:16/9; }
+#archive .folder-cover { grid-template-columns:clamp(50px,calc(6 * var(--vw, 1vw)),75px) minmax(0,1fr); }
+#archive .folder-cover img { width:100%;height:clamp(55px,calc(6 * var(--vw, 1vw)),76px); }
+#archive .note-cover img { width:100%;height:clamp(52px,calc(6 * var(--vw, 1vw)),68px); }
+#archive .drawer-stack { padding:4px;background:#e8d6bc;border:1px solid #c8ad88;border-radius:4px; }
+#archive .drawer-stack .drawer { border:0;box-shadow:none; }
+@media(max-width:620px) {
+  #main > #dawn #character-note { grid-template-columns:44px minmax(72px,.7fr) minmax(0,1.4fr);gap:7px;padding:7px;min-height:104px; }
+  #character-note img { width:44px;height:56px; }
+  #character-note p { font-size:.78rem; }
+  #main > #dawn-quests .questpoint { padding-inline:3px;min-height:132px;overflow-wrap:anywhere; }
+  #portfolio-reader .game-log-scroll table,#portfolio-reader .game-log-scroll tbody { display:block; }
+  #portfolio-reader .game-log-scroll thead { position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden; }
+  #portfolio-reader .game-log-scroll tbody tr { display:block;margin:6px;padding:5px;border:1px solid var(--line);border-radius:5px; }
+  #portfolio-reader .game-log-scroll td { display:grid;grid-template-columns:6em minmax(0,1fr);gap:5px;border:0;overflow-wrap:anywhere; }
+  #portfolio-reader .game-log-scroll td::before { content:attr(data-label);font-weight:700;color:#795039; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #main > :is(#dawn,#dawn-quests,#tarot,#story) :is(.standing,.questpoint,.tarot-card,.cast-person) {
+    animation:none!important;transition:none;transform:none;
+  }
+}
+#main > #dawn .dawnintro { grid-template-columns:1fr 1fr 1fr;column-gap:clamp(8px,calc(1.6 * var(--vw, 1vw)),22px);row-gap:5px; }
+#main > #dawn .dawnintro h2 { grid-column:1;grid-row:1/3; }
+#main > #dawn .dawnintro h3 { grid-column:2/-1; }
+.v45-journey .journey-side span::before {
+  content:"";display:inline-block;width:20px;height:14px;margin-inline-end:3px;
+  vertical-align:middle;background:url("assets/v46/arrow.svg") center / contain no-repeat;
+}
+.v45-journey [data-stage-next] span::before { transform:scaleX(-1); }
+@media(max-width:620px) {
+  #main > #dawn .dawnintro { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #main > #dawn .dawnintro :is(h2,h3) { grid-column:1/-1;grid-row:auto; }
+}
+#main > #dawn-quests #quest-quote { top:auto;max-width:none; }
+#main > #dawn-quests .questpath::before { top:19px; }
+#main > #dawn-quests .questpoint {
+  padding-top:31px;
+  background-image:linear-gradient(#fff8ebaa,#fff8ebaa),url("assets/v46/quest-sign.svg");
+  background-position:center,center bottom;
+  background-size:100% 100%,100% 79%;
+}
+#main > #dawn-quests .questpoint .number {
+  position:absolute;top:6px;left:50%;margin:0;transform:translateX(-50%);
+}
+#main > #dawn-quests .questpath { isolation:auto; }
+#main > #dawn-quests .questpath::before { z-index:1;pointer-events:none; }
+#main > #dawn-quests .questpoint .number { z-index:2; }
+
+#main > #dungeon .dungeon-story-art {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-block:6px;
+}
+#main > #dungeon .dungeon-story-art figure {
+  display:grid;grid-template-columns:minmax(0,84px) 1fr;gap:7px;align-items:center;margin:0;
+}
+#main > #dungeon .dungeon-story-art img { display:block;width:100%;aspect-ratio:2/1;object-fit:contain; }
+#main > #dungeon .dungeon-story-art figcaption { font-size:12px;line-height:1.3; }

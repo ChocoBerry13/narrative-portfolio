@@ -1,0 +1,202 @@
+/* V5.1 C12: load AFTER every existing style. Production adapter for the historical
+   direct-body #main / .book-index / .journey structure. Do not add to other DOMs blindly. */
+html body.book-study.book-v51.v51-shell-repair {
+  --shell-max:1920px; --shell-margin:max(12px,calc((calc(100 * var(--vw, 1vw)) - var(--shell-max))/2));
+  --shell-rail:clamp(138px,calc(9 * var(--vw, 1vw)),174px); --shell-insert:8px;
+  --shell-edge-x:24px; --shell-edge-top:14px; --shell-edge-bottom:19px;
+  --shell-safe:clamp(15px,calc(1.5 * var(--vw, 1vw)),28px); --shell-in:calc(var(--shell-edge-x) + var(--shell-safe));
+  box-sizing:border-box; width:100%; max-width:none!important; height:auto!important; min-height:calc(100 * var(--vh, 1dvh))!important;
+  margin:0!important; padding:0 var(--shell-margin) 6px!important;
+  display:grid!important; grid-template-columns:minmax(0,1fr) var(--shell-rail)!important;
+  grid-template-rows:auto minmax(min-content,1fr) auto!important; gap:0!important;
+  align-items:stretch; overflow:visible!important; position:relative; isolation:isolate;
+}
+html body.book-study.book-v51.v51-shell-repair > .v51-shell-frame {
+  grid-column:1;grid-row:2/4; align-self:stretch;justify-self:stretch;
+  min-width:0;min-height:0;position:relative;z-index:0;pointer-events:none;
+  border:solid transparent;border-width:var(--shell-edge-top) var(--shell-edge-x) var(--shell-edge-bottom);
+  border-image:url('assets/book51/book-frame.png') 64 96 75 96 stretch;
+  background:#fffdf8 url('assets/book51/paper.webp') repeat padding-box;
+  box-shadow:0 8px 24px #523b2525;
+}
+html body.book-study.book-v51.v51-shell-repair > .top {
+  grid-column:1/-1!important;grid-row:1!important;position:relative!important;
+  inset:auto!important;width:100%!important;max-width:none!important;margin:0!important;
+  align-self:start;z-index:5;
+}
+html body.book-study.book-v51.v51-shell-repair > #main {
+  grid-column:1!important;grid-row:2!important;position:relative!important;inset:auto!important;
+  width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;height:auto!important;
+  margin:0!important;padding:var(--shell-edge-top) var(--shell-edge-x) 0!important;
+  border:0!important;border-image:none!important;box-shadow:none!important;background:transparent!important;
+  display:flex;flex-direction:column;overflow:visible!important;z-index:1;
+}
+html body.book-study.book-v51.v51-shell-repair > #main > .polish-stage:not([hidden]) {
+  /* Keep each scene's display/grid definition; allow honest page growth if content needs it. */
+  width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;height:auto!important;
+  max-height:none!important;flex:1 0 auto; margin:0!important;
+  padding-inline:var(--shell-safe)!important;overflow:visible!important;scrollbar-gutter:auto!important;
+}
+html body.book-study.book-v51.v51-shell-repair > #main > .polish-stage[hidden]{display:none!important}
+html body.book-study.book-v51.v51-shell-repair > .book-index {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  position: fixed !important;
+  inset: clamp(16px,calc((calc(100 * var(--vh, 1svh)) - 450px)/2),240px) var(--shell-margin) auto auto !important;
+  width: calc(var(--shell-rail) + var(--shell-insert)) !important;
+  min-width: 0;
+  max-width: none !important;
+  min-height: 0;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  z-index: 3;
+}
+.v51-shell-repair > .book-index .book-chapters{width:100%;min-width:0;gap:5px}
+.v51-shell-repair > .book-index .book-tab{width:100%!important;max-width:none!important;margin:0!important;min-height:44px!important;height:44px!important;transform-origin:left center}
+.v51-shell-repair > .book-index .book-tab:is(:hover,:focus-visible){transform:translateX(3px)}
+.v51-shell-repair > .book-index .book-tab:is(.active,[aria-current=location]){transform:translateX(6px)}
+html body.book-study.book-v51.v51-shell-repair > .journey {
+  grid-column:1!important;grid-row:3!important;position:relative!important;inset:auto!important;
+  width:auto!important;max-width:none!important;min-width:0!important;height:auto!important;
+  align-self:end;justify-self:stretch; margin:0 var(--shell-in) var(--shell-edge-bottom)!important;
+  padding:6px 0 2px!important;background:transparent!important;border:0!important;border-top:1px solid #d8c8ae!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr)!important;
+  gap:8px;align-items:center;z-index:2;min-height:54px!important;box-shadow:none!important;
+}
+.v51-shell-repair > .journey :is(#prev,#next,.compass){
+  box-sizing:border-box; min-width:0!important; min-height:44px!important;max-width:100%!important;
+  width:clamp(124px,calc(13 * var(--vw, 1vw)),182px);display:flex!important;align-items:center!important;justify-content:center!important;
+  border:0!important;border-radius:0!important;background:var(--nav-art) center/100% 100% no-repeat!important;
+  padding:6px 14px 6px 40px!important;box-shadow:none!important;line-height:1.25;text-align:center!important;
+  color:#624731!important;white-space:normal;word-break:keep-all;overflow-wrap:break-word; text-decoration:none;
+}
+.v51-shell-repair > .journey #prev{--nav-art:url('assets/editorial-00-02/button-prev-default.svg');--nav-hover:url('assets/editorial-00-02/button-prev-hover.svg');--nav-active:url('assets/editorial-00-02/button-prev-active.svg');justify-self:start}
+.v51-shell-repair > .journey #next{--nav-art:url('assets/editorial-00-02/button-next-default.svg');--nav-hover:url('assets/editorial-00-02/button-next-hover.svg');--nav-active:url('assets/editorial-00-02/button-next-active.svg');justify-self:end;padding:6px 40px 6px 14px!important;color:#fff8e8!important}
+.v51-shell-repair > .journey .compass{--nav-art:url('assets/editorial-00-02/button-home-default.svg');--nav-hover:url('assets/editorial-00-02/button-home-hover.svg');--nav-active:url('assets/editorial-00-02/button-home-active.svg');width:130px;}
+.v51-shell-repair > .journey :is(#prev,#next,.compass):is(:hover,:focus-visible){background-image:var(--nav-hover)!important;color:#624731!important}
+.v51-shell-repair > .journey :is(#prev,#next,.compass):active{background-image:var(--nav-active)!important}
+.v51-shell-repair > .journey #next:is(:hover,:focus-visible,:active){color:#fff8e8!important}
+.v51-shell-repair > .journey .journey-side::before{display:none!important;content:none!important}
+.v51-shell-repair > .journey .compass img[alt=""]{display:none!important}
+.v51-shell-repair > .journey .journey-side > span{position:absolute!important;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.v51-shell-repair > .journey .journey-side > b{font-size:clamp(12px,calc(1 * var(--vw, 1vw)),15px);color:inherit!important;max-width:100%;line-height:1.25}
+.v51-shell-repair > .journey .nav-mid{display:grid;justify-items:center;gap:2px;min-width:0}
+.v51-shell-repair > .journey :is(#prev,#next):is(:disabled,[aria-disabled=true]){opacity:.42}
+.v51-shell-repair > .journey :is(button,a):focus-visible{outline:2px solid #824b35;outline-offset:2px}
+/* Only the primary chapter titleband; never recolor inner labels / record tabs. */
+html body.book-study.book-v51.v51-shell-repair #main .v51-titleband{
+  display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important;gap:16px!important;
+  align-items:center;min-width:0;width:100%;flex-shrink:0;
+}
+html body.book-study.book-v51.v51-shell-repair #main .v51-titleband > .book-ribbon{
+  background:url('assets/book51/ribbon.png') center/100% 100% no-repeat!important;
+  width:100%!important;max-width:none!important;min-width:0;min-height:clamp(58px,calc(6.8 * var(--vh, 1vh)),76px)!important;
+  padding:9px 17% 13px!important;justify-content:center!important;align-items:center!important;text-align:center!important;
+  color:#fff7e8!important;line-height:1.2!important;gap:8px;overflow:visible;
+}
+.v51-shell-repair #main .v51-titleband > .book-ribbon :is(.book-chapter-no,.book-chapter-title){color:#fff7e8!important;word-break:keep-all}
+html body.book-study.book-v51.v51-shell-repair #main .v51-titleband > .v51-memo{
+  min-width:0;width:100%;min-height:clamp(58px,calc(6.8 * var(--vh, 1vh)),76px);padding:12px 10% 9px!important;
+  align-items:center;justify-content:center;text-align:center;
+}
+@media (max-width:900px){
+ html body.book-study.book-v51.v51-shell-repair{--shell-margin:6px;--shell-edge-x:11px;--shell-edge-top:9px;--shell-edge-bottom:13px;--shell-safe:8px;grid-template-columns:minmax(0,1fr)!important}
+ html body.book-study.book-v51.v51-shell-repair > .book-index{display:none!important}
+ .v51-shell-repair > .top .book-mobile{display:block!important;width:100%;padding-bottom:0!important;margin-bottom:-3px!important;position:relative;z-index:5;min-width:0}
+ .v51-shell-repair > .top .book-mobile .book-chapters{overflow-x:auto!important;overflow-y:hidden;max-width:100%;scrollbar-width:thin}
+ html body.book-study.book-v51.v51-shell-repair > .journey{gap:4px;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr)!important;padding-top:5px!important}
+ .v51-shell-repair > .journey :is(#prev,#next,.compass){width:100%;min-height:44px!important;padding:6px 7px 6px 24px!important;font-size:11px}
+ .v51-shell-repair > .journey #next{padding:6px 24px 6px 7px!important}
+ .v51-shell-repair > .journey .journey-side > b{font-size:11px}
+ html body.book-study.book-v51.v51-shell-repair #main .v51-titleband{grid-template-columns:minmax(0,1fr)!important;gap:3px!important}
+ html body.book-study.book-v51.v51-shell-repair #main .v51-titleband > .book-ribbon{min-height:54px!important;font-size:23px!important}
+ html body.book-study.book-v51.v51-shell-repair #main .v51-titleband > .v51-memo{min-height:48px;display:flex;flex-direction:column;gap:0}
+}
+@media(prefers-reduced-motion:reduce){.v51-shell-repair > .book-index .book-tab{transition:none!important}}
+@media(min-width:801px) and (max-width:900px){
+ .v51-shell-repair > .top .v51-mobile-index{display:grid!important;grid-template-columns:30px minmax(0,1fr) 30px;gap:2px;align-items:center}
+ .v51-shell-repair > .top .book-mobile .book-chapters{display:flex!important;flex-direction:row!important;gap:3px;min-width:0}
+ .v51-shell-repair > .top .book-mobile .book-tab{flex:0 0 142px!important;width:142px!important;min-height:44px;height:44px;transform:none!important}
+ .v51-shell-repair > .top .book-mobile-subpages{display:flex;gap:5px;overflow-x:auto;min-width:0}
+ .v51-shell-repair > .top .book-mobile-subpages[hidden]{display:none!important}
+}
+@media(min-width:901px) and (max-height:1100px){
+ .v51-shell-repair #map .editorial-atlas{max-height:clamp(360px,calc(calc(100 * var(--vh, 1svh)) - 360px),648px)!important}
+}
+@media(min-width:901px) and (max-height:860px){
+ .v51-shell-repair #main .s03-index-art img{max-height:174px;object-fit:contain}
+ .v51-shell-repair #main .s03-work .s03-cover img{aspect-ratio:16/9;max-height:176px;object-fit:contain}
+ .v51-shell-repair #main .s03-paper{padding-block:9px}
+ .v51-shell-repair #main .s03-index-card{padding-block:5px}
+}
+
+/* Longer pages scroll in the document, so the last content and navigation stay inside the sheet. */
+html:has(body.v51-shell-repair) { overflow-y: auto; }
+html:has(body.v51-shell-repair dialog[open]) { overflow: hidden; }
+.v51-shell-repair #main > section[hidden] { display: none !important; }
+html body.v51-shell-repair .journey .nav-mid .compass { display: flex !important; }
+html body.v51-shell-repair .book-index .book-tab { justify-content: center; }
+html body.v51-shell-repair .book-index .book-tab > span { pointer-events: none; }
+@media (min-width: 901px) {
+  html body.v51-shell-repair .book-index .book-chapters { gap: 2px; }
+  html body.v51-shell-repair .book-index .book-subpages { gap: 0; }
+  html body.v51-shell-repair .book-index .book-subpages a { min-height: 19px; padding-block: 1px; }
+}
+@media (max-width: 900px) {
+  html body.v51-shell-repair .top .book-mobile .book-mobile-subpages a { min-height: 44px; }
+  html body.v51-shell-repair #main > .polish-stage:not([hidden]) { line-height: 1.5; }
+}
+@media (min-width:901px) and (max-height:860px) {
+  html body.book-study.book-v51.v51-shell-repair > #main > .polish-stage:not([hidden]) {
+    padding-block: 5px 6px !important;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 820px) {
+  html body.book-study.book-v51.v51-shell-repair {
+    --shell-edge-top: 9px;
+    --shell-edge-bottom: 12px;
+  }
+  html body.book-study.book-v51.v51-shell-repair > .journey {
+    min-height: 50px !important;
+    padding-top: 3px !important;
+  }
+}
+/* Compact the furniture, keeping a full-size text column and 44px controls. */
+html body.book-study > .skip:not(:focus){transform:translateY(-180%)!important;top:0!important}
+@media(min-width:901px) and (max-height:1010px){
+ html body.book-study.book-v51.v51-shell-repair > .journey .nav-mid{display:flex;gap:12px;align-items:center}
+ html body.book-study.book-v51.v51-shell-repair > .journey{min-height:48px!important;padding:2px 0!important}
+ html body.book-study.book-v51.v51-shell-repair > .top{padding-block:1px!important;min-height:32px!important;height:auto!important}
+ html body.book-study.book-v51.v51-shell-repair #main > .polish-stage:is(.has-records,#philosophy){padding-block:2px!important;row-gap:3px!important}
+ html body.book-study.book-v51.v51-shell-repair #main .v51-titleband{margin-block:0 3px!important}
+ html body.book-study.book-v51.v51-shell-repair #main .v51-titleband > :is(.book-ribbon,.v51-memo){min-height:50px!important;padding-block:6px 8px!important}
+ #main .has-records .record-paper .record-nav{margin-top:3px}
+}
+@media(min-width:901px) and (max-height:1010px){
+ html body.book-study.book-v51.v51-shell-repair > .top > div{min-height:32px!important;padding-block:0!important;height:auto!important}
+ #main > #dungeon .record-native-hud .game-hud{padding:5px;gap:4px;grid-template-rows:auto auto auto!important;min-height:0!important}
+ #main > #dungeon .record-native-hud .game-hud :is(.hud-left,.hud-right,.hud-bottom){padding:4px 7px;gap:2px}
+ #main > #dungeon .record-native-hud .game-hud #dungeon-art{height:clamp(166px,calc(23 * var(--vh, 1vh)),207px)!important;max-height:100%;object-fit:contain!important}
+ #main > #dungeon .record-native-hud .loop-caption{padding:4px 7px}
+}
+@media(min-width:901px) and (max-height:820px){
+ #main > .has-records .record-paper .record-nav{margin-top:0}
+ #main > #dawn .journey-route{padding-block:1px}
+ #main > #cats .delivery-evidence .output-visual img{height:90px}
+}
+@media(min-width:901px) and (max-height:820px){
+ #main>#dungeon .record-content .journal-flow{margin-block:3px!important}
+ #main>#dungeon .record-content .system-duo{padding-block:1px!important}
+}
+/* Keep the atlas independent of the dynamic guide's intrinsic text width. */
+@media(max-width:900px){
+ #main #map.editorial-ready .editorial-atlas-spread{width:100%;min-width:0;max-width:100%;align-self:stretch;justify-self:stretch}
+ #map .editorial-map-label{position:relative;touch-action:manipulation}
+ #map .editorial-map-label::before{content:"";position:absolute;inset:-10px 0 -3px}
+}
+@media(min-width:761px) and (max-width:900px){
+ #main #map.editorial-ready .editorial-atlas{max-height:none;aspect-ratio:1000/690}
+}

@@ -1,0 +1,177 @@
+/* Rev2.1 assets apply only to the identity details and their scroll reader. */
+:is(#identity,#philosophy).editorial-ready {
+  --rev21-paper: url("assets/editorial-rev21/paper-label-default.svg");
+  --rev21-paper-hover: url("assets/editorial-rev21/paper-label-hover.svg");
+  --rev21-paper-selected: url("assets/editorial-rev21/paper-label-active.svg");
+}
+
+:is(#identity,#philosophy .is-scroll) .rev21-label {
+  appearance: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent var(--rev21-paper) center / 100% 100% no-repeat;
+  color: #64452f;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+:is(#identity,#philosophy .is-scroll) .rev21-label:is(:hover,:focus-visible) { background-image: var(--rev21-paper-hover); }
+:is(#identity,#philosophy .is-scroll) .rev21-label[aria-pressed="true"], :is(#identity,#philosophy .is-scroll) .rev21-label:active {
+  background-image: var(--rev21-paper-selected);
+  color: #61391f;
+}
+:is(#identity,#philosophy .is-scroll) .rev21-label[aria-pressed="true"] { box-shadow: inset 0 -3px #a56b45; }
+:is(#identity,#philosophy .is-scroll) .rev21-label:disabled { opacity: .48; }
+:is(#identity,#philosophy .is-scroll) .rev21-label:focus-visible { outline: 2px solid #8b5035; outline-offset: 2px; }
+
+#identity .rev21-icon { width: 20px; height: 20px; flex: 0 0 20px; object-fit: contain; }
+#identity .rev21-filters { gap: 5px; }
+#identity .rev21-filters .rev21-label { gap: 5px; padding-inline: 6px; font-size: 12px; }
+#identity .rev21-filters .rev21-icon { width: 17px; height: 17px; flex-basis: 17px; }
+#identity .rev21-organization {
+  display: block;
+  margin-bottom: 3px;
+  color: #65452f;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+#identity :is(.rev21-proof-groups,.rev21-tools) { display: grid; gap: 7px; }
+#identity :is(.rev21-proof-group,.rev21-tool) {
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid #d7bd97;
+  border-radius: 5px;
+  background: #fffbf1;
+}
+#identity .rev21-group-heading { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; }
+#identity .rev21-group-heading h4 { margin: 0; color: #805238; font-size: 13px; }
+#identity .rev21-proof-group .rev21-group-heading { border-bottom: 1px solid #e2d1b5; padding-bottom: 3px; }
+#identity .rev21-proof-group img { width: 29px; height: 25px; object-fit: contain; }
+#identity .rev21-proof-group .editorial-detail { color: #604f3e; word-break: keep-all; text-wrap: pretty; }
+#identity .rev21-tools { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#identity .rev21-tool-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+#identity .rev21-tool-chips span {
+  border: 1px solid #dfc9a6;
+  border-radius: 3px;
+  background: #eee1c9;
+  padding: 2px 6px;
+  color: #563e2d;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+#main > :is(#identity,#philosophy).editorial-ready .rev21-tool p { margin: 4px 0 0; font-size: 12px; line-height: 1.45; }
+#identity .rev21-scroll-cta { min-width: min(178px,100%); max-width: 100%; }
+#identity .rev21-scroll-cta .rev21-icon { width: 24px; height: 24px; flex-basis: 24px; }
+
+#main > :is(#identity,#philosophy) dialog.reader.is-scroll[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(840px,calc(calc(100 * var(--vw, 1vw)) - 40px));
+  height: calc(calc(100 * var(--vh, 1dvh)) - 24px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #4c3828;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: visible;
+  animation: none;
+}
+:is(#identity,#philosophy) dialog.reader.is-scroll::backdrop { background: #312b25a8; }
+html:has(:is(#identity,#philosophy) dialog.is-scroll[open]) :is(#main,#identity,#philosophy) { overflow-y: hidden; }
+.is-scroll .rev21-scroll-roll {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 34px;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 3px 3px #42301f35);
+  pointer-events: none;
+}
+.is-scroll .rev21-scroll-top { margin-bottom: -9px; background-image: url("assets/editorial-rev21/scroll-top.svg"); }
+.is-scroll .rev21-scroll-bottom { margin-top: -9px; background-image: url("assets/editorial-rev21/scroll-bottom.svg"); }
+.is-scroll .rev21-scroll-sheet {
+  flex: 1;
+  min-height: 0;
+  margin-inline: 19px;
+  padding: 17px 34px 15px;
+  border: 1px solid #ac8758;
+  background: linear-gradient(90deg,#e0c397,#faf0d7 5%,#fff9e9 14% 86%,#f4e4c3 95%,#dfc296);
+  box-shadow: 0 8px 35px #38231555;
+  display: grid;
+  grid-template-rows: auto auto minmax(0,1fr) auto;
+}
+:is(#identity,#philosophy) .is-scroll .reader-top { padding: 0 0 9px; border-bottom: 1px solid #c7ad84; }
+#editorial-essay-title { font-size: 22px; color: #76492d; line-height: 1.22; text-wrap: balance; min-width: 0; }
+.is-scroll .rev21-essay-chapters {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 6px;
+  padding: 9px 0;
+  border-bottom: 1px solid #d2bb93;
+}
+:is(#identity,#philosophy) .is-scroll .reader-body {
+  min-height: 0;
+  max-height: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 18px 12px 8px 0;
+  scrollbar-color: #b79b70 #f4e7ce;
+  scrollbar-width: thin;
+}
+#main > :is(#identity,#philosophy).editorial-ready .is-scroll .reader-body p {
+  margin: 0 0 17px;
+  font-size: 16px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+:is(#identity,#philosophy) .is-scroll .reader-bottom { border-color: #d2bb93; padding-top: 9px; gap: 5px; }
+:is(#identity,#philosophy) .is-scroll .close-reader { flex: 0 0 auto; }
+:is(#identity,#philosophy) .is-scroll .reader-bottom .rev21-label { min-width: min(85px,38%); }
+
+@media (max-width: 760px) {
+  #identity .rev21-tool:first-child { grid-column: 1 / -1; }
+  #main > :is(#identity,#philosophy) dialog.reader.is-scroll[open] { width: calc(calc(100 * var(--vw, 1vw)) - 12px); height: calc(calc(100 * var(--vh, 1dvh)) - 24px); }
+  .is-scroll .rev21-scroll-sheet { margin-inline: 10px; padding: 12px 13px; }
+  .is-scroll .rev21-scroll-roll { flex-basis: 27px; }
+  .is-scroll .rev21-essay-chapters { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
+  #editorial-essay-title { font-size: 19px; }
+  :is(#identity,#philosophy) .is-scroll .reader-body { padding-right: 7px; }
+  #main > :is(#identity,#philosophy).editorial-ready .is-scroll .reader-body p { font-size: 15px; line-height: 1.8; }
+  :is(#identity,#philosophy) .is-scroll .reader-bottom .rev21-label { font-size: 12px; padding-inline: 5px; }
+}
+@media (max-width: 350px) {
+  #identity .rev21-tools { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 260px) {
+  :is(#identity,#philosophy .is-scroll) .rev21-label { gap: 3px; padding-inline: 4px; font-size: 11px; overflow-wrap: anywhere; }
+  #identity .rev21-filters .rev21-label { gap: 2px; padding-inline: 2px; font-size: 11px; }
+  #identity .rev21-filters .rev21-icon { width: 13px; height: 13px; flex-basis: 13px; }
+  #editorial-essay-title { font-size: 15px; }
+  .is-scroll .rev21-scroll-sheet { padding-inline: 6px; }
+}
+@media (min-width: 901px) and (max-height: 800px) {
+  #identity .editorial-history-panel .editorial-timeline-note { padding-block: 3px; }
+  #identity .rev21-organization { margin-bottom: 0; }
+  #identity .rev21-proof-group { padding-block: 4px; }
+}

@@ -1,0 +1,86 @@
+{
+  "who": [
+    [
+      "시나리오 기획서 PDF",
+      "who-plan"
+    ],
+    [
+      "전체 시나리오 대본 PDF",
+      "who-script"
+    ]
+  ],
+  "cats": [
+    [
+      "게임 제작 및 모드 상세",
+      "study/cats.html"
+    ]
+  ],
+  "dawn": [
+    [
+      "유저 경험 분석 및 퀘스트 기획서 PDF",
+      "dawn"
+    ]
+  ],
+  "tarot": [
+    [
+      "타로 캐릭터 분석 PDF",
+      "tarot"
+    ]
+  ],
+  "bot": [
+    [
+      "연재 의도 및 설정 PDF",
+      "bot"
+    ],
+    [
+      "실제 연재 스크립트 XLSX",
+      "bot-script"
+    ]
+  ],
+  "story": [
+    [
+      "캐릭터 및 스토리 PDF",
+      "story"
+    ],
+    [
+      "상세 창작 스토리 PDF",
+      "story-detail"
+    ]
+  ],
+  "identity": [
+    [
+      "자기소개서 PDF",
+      "essay"
+    ]
+  ],
+  "dungeon": [
+    [
+      "최종 제안서 PDF",
+      "dungeon"
+    ],
+    [
+      "가공 전 기획 원안",
+      "dungeon-original"
+    ]
+  ],
+  "jane": [
+    [
+      "최종 제안서 PDF",
+      "jane"
+    ],
+    [
+      "가공 전 기획 원안",
+      "jane-original"
+    ]
+  ],
+  "field": [
+    [
+      "최종 제안서 PDF",
+      "field"
+    ],
+    [
+      "가공 전 기획 원안",
+      "field-original"
+    ]
+  ]
+}

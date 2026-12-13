@@ -1,0 +1,162 @@
+{
+  "who-plan": {
+    "title": "Who Am I · 시나리오 기획서",
+    "url": "https://drive.google.com/file/d/1V9MMp_oAti4kJVUcXv1TR75Jc1Pa10k7/view",
+    "kind": "pdf",
+    "publication": "verified anonymous original",
+    "preview": {
+      "base": "docs/who-plan/",
+      "pages": 17,
+      "sha256": "a2f178ababaada36a29b0d6408d4628270ab12500652d60dd5da3fb8f1e0050d"
+    }
+  },
+  "who-script": {
+    "title": "Who Am I · 전체 대본",
+    "url": "https://drive.google.com/file/d/1XwZT_e4_HC0tUinds0LY_hNrqmP3iwWP/view",
+    "kind": "pdf",
+    "publication": "verified anonymous original",
+    "preview": {
+      "base": "docs/who-script/",
+      "pages": 66,
+      "sha256": "ae8b0462b4a297d90b4b36a2cc4406e01d6a5447b8f52f955285aaa8b4c52b51"
+    }
+  },
+  "dawn": {
+    "title": "황금의 유산 · 전체 기획서",
+    "url": "https://drive.google.com/file/d/14oajwFVSRc0yM3zrW1DLKu-8ecVR0oX7/view",
+    "kind": "pdf",
+    "publication": "verified anonymous original",
+    "preview": {
+      "base": "docs/dawn/",
+      "pages": 33,
+      "sha256": "565feed2081064da31f6b3ef7eb59f41010b2144ad5421f69860723c912b456d"
+    }
+  },
+  "dungeon": {
+    "title": "던전밥 · 최종 기획서",
+    "url": "https://drive.google.com/file/d/1DHDh4iKZ4XYnJhLPVHox6sjJ5jpDbpOV/view",
+    "kind": "pdf",
+    "publication": "verified anonymous original",
+    "preview": {
+      "base": "docs/dungeon/",
+      "pages": 31,
+      "sha256": "5f291d6fdeac074bde74ff84f3f4b37b3f286137aefe9e94fd723de4791ca4f6"
+    }
+  },
+  "jane": {
+    "title": "사이퍼즈 · 최종 제안서",
+    "url": "https://drive.google.com/file/d/1BI0wMWgmuZ2IJuAf1HmLAzyBoobOJ26d/view",
+    "kind": "pdf",
+    "publication": "verified anonymous original",
+    "preview": {
+      "base": "docs/jane/",
+      "pages": 19,
+      "sha256": "372a57cd012e914417fc3de01454d9a71ef8f9d943caa92441f22109b3d96276"
+    }
+  },
+  "field": {
+    "title": "FF14 신규 필드 · 최종 제안서",
+    "url": "https://drive.google.com/file/d/1C55qf6SfWcHBSgimOphXR8uRT7SeEV8d/view",
+    "kind": "pdf",
+    "publication": "verified anonymous original",
+    "preview": {
+      "base": "docs/field/",
+      "pages": 26,
+      "sha256": "2358ca658e520dd07738809ee4242c0ca334e4baa7f89867d6e971d6f05b4669"
+    }
+  },
+  "tarot": {
+    "title": "타로 창작 · 방법론",
+    "url": "https://drive.google.com/file/d/1RAU5LOcht34OCokLAEdVe02wDC5oJ1WK/view",
+    "kind": "pdf",
+    "publication": "verified anonymous original",
+    "preview": {
+      "base": "docs/tarot/",
+      "pages": 23,
+      "sha256": "03383d3f9a72f509f5a5545f35d29655470e5a968720e3112653a680311c1da1"
+    }
+  },
+  "bot": {
+    "title": "콘셉트 봇 · 설정",
+    "url": "https://drive.google.com/file/d/1-2ToAmM17TnqXKB0Tx7mXZOl-aX4dIOp/view",
+    "kind": "pdf",
+    "publication": "verified anonymous original",
+    "preview": {
+      "base": "docs/bot/",
+      "pages": 17,
+      "sha256": "e5f17a6e792f95db6f37fad2c74620c58891ffe6219883132c903b4d5453c38c"
+    }
+  },
+  "story": {
+    "title": "창작 캐릭터 및 스토리 · 요점",
+    "url": "https://drive.google.com/file/d/1JR3nAEbi5MJT0SI3LAmSNlM-K-s3wbSM/view",
+    "kind": "pdf",
+    "publication": "verified anonymous original",
+    "preview": {
+      "base": "docs/story/",
+      "pages": 24,
+      "sha256": "03c3ceb4d58db872241b0db05ea59a2821418b8af05cc36652760944a6f64d83"
+    }
+  },
+  "story-detail": {
+    "title": "창작 캐릭터 및 스토리 · 상세",
+    "url": "https://drive.google.com/file/d/1u4BR9_9HdZv3iQuSYy-oqUYm48NGEMyT/view",
+    "kind": "pdf",
+    "publication": "verified anonymous original",
+    "preview": {
+      "base": "docs/story-detail/",
+      "pages": 129,
+      "sha256": "ecabbc05c6192ca78c17f5165841397a54e5b0c8a8bc6bd91bac475ceb24d4ad"
+    }
+  },
+  "dungeon-original": {
+    "title": "던전밥 · 가공 전 원안",
+    "url": "https://drive.google.com/file/d/1NVSfG8wc-yg3xuh-uA-AkxbNDa7hyMuQ/view",
+    "kind": "pdf",
+    "publication": "verified anonymous original",
+    "preview": {
+      "base": "docs/dungeon-original/",
+      "pages": 9,
+      "sha256": "0a89649c75d18a58f59891265377656c9edb20c0dd729f07b445016c74a90c98"
+    }
+  },
+  "jane-original": {
+    "title": "사이퍼즈 · 가공 전 원안",
+    "url": "https://drive.google.com/file/d/1rR6TwhaOMFugJuMUVMsJMBT2UzxpB9Iv/view",
+    "kind": "pdf",
+    "publication": "verified anonymous original",
+    "preview": {
+      "base": "docs/jane-original/",
+      "pages": 7,
+      "sha256": "bf0313b01c90a3568c53f4212399fc0dc73101901679b9493b211a2450e70f79"
+    }
+  },
+  "field-original": {
+    "title": "FF14 신규 필드 · 가공 전 원안",
+    "url": "https://drive.google.com/file/d/1p8q6E58yxmxqKUbXVbq3LTl1vNc91EC3/view",
+    "kind": "pdf",
+    "publication": "verified anonymous original",
+    "preview": {
+      "base": "docs/field-original/",
+      "pages": 5,
+      "sha256": "bef201d46e7ba55036719bb6351e0250abd4bb3357030012b41dce7e3b0f76bc"
+    }
+  },
+  "essay": {
+    "title": "자기소개서 PDF · 기존 연결",
+    "url": "https://drive.google.com/file/d/1QMLb-3tMlEkDvPnUSjux7nVPGiY_qUGB/view",
+    "kind": "pdf",
+    "publication": "verified anonymous original",
+    "preview": {
+      "base": "docs/essay/",
+      "pages": 11,
+      "sha256": "3b81b60b24f42390bcfa7aa1240c4aedd706d9639b0cbf04f448f5a15eeedbe3"
+    }
+  },
+  "bot-script": {
+    "title": "콘셉트 봇 · 실제 스크립트",
+    "url": "https://docs.google.com/spreadsheets/d/1OZrnMOIC2vTcDn2XkhBrZm-0dsbj6wZ6/edit",
+    "kind": "xlsx",
+    "publication": "public spreadsheet viewer"
+  }
+}

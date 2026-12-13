@@ -1,0 +1,448 @@
+
+/* v28 final-polish reference delta. All 18 sections remain in the document.
+   Use this AFTER the approved 00~06-D styles. Do not paste demo navigation into Sites. */
+:root{
+ --pp-top:56px;--pp-bottom:78px;--pp-frame:calc(calc(100 * var(--vh, 1dvh)) - var(--pp-top) - var(--pp-bottom));
+ --pp-pad:clamp(18px,calc(4 * var(--vw, 1vw)),64px);--pp-paper:#faf8f1;--pp-ink:#312c27;--pp-rust:#a54d3d;--pp-line:#d9cfbd;
+ --pp-gap:clamp(8px,calc(1.4 * var(--vh, 1vh)),16px);
+}
+html{scroll-padding-top:var(--pp-top);scroll-padding-bottom:var(--pp-bottom)}
+html[data-v44-current] #main{width:100%;max-width:1440px;margin-inline:auto;padding-inline:var(--pp-pad);padding-bottom:var(--pp-bottom)!important}
+html .site-head{position:sticky;top:0;background:var(--pp-paper);z-index:20}
+html .v45-journey{background:var(--pp-paper);z-index:20;min-height:64px;padding-inline:calc((calc(100 * var(--vw, 1vw)) - min(calc(100 * var(--vw, 1vw)),1440px))/2 + var(--pp-pad));padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+html .site-head>div{padding-inline:var(--pp-pad)}
+#main > .polish-stage{scroll-margin:0;position:relative;box-sizing:border-box;min-width:0;margin-block:0;max-width:100%;border:0;}
+#main > .polish-stage :where(.head,.who-head,.scene-head,.heading){min-width:0;flex-shrink:0;margin-top:0}
+#main > .polish-stage :where(.head,.who-head,.scene-head,.heading) h1{line-height:1.18;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}
+#main > .polish-stage :where(.links,.docbar,.qbottom,.who-bottom){flex-shrink:0}
+#main > .polish-stage :where(button,a){touch-action:manipulation}
+#main > .polish-stage :where(.doc-chip,.primary,.secondary,.textlink){min-height:44px}
+#main > .polish-stage :where(.doc-chip,.primary,.secondary){border-radius:5px;font-weight:700;gap:6px}
+#main > .polish-stage :where(.doc-chip,.primary,.secondary) .ui-icon{width:18px;height:18px;object-fit:contain;flex:none}
+#main > .polish-stage :where(.doc-chip,.primary,.secondary):focus-visible{outline:2px solid var(--pp-rust);outline-offset:2px}
+#main > .polish-stage :where(.doc-chip,.primary,.secondary):hover{filter:brightness(.96)}
+/* Fit modes. At 320×520 and zoomed/reflow widths use natural scroll, never clip.
+   Normal desktop, tablet and 390×844: measured chrome, not a guessed calc(100 * var(--vh, 1vh)). */
+@media(min-width:1000px) and (min-height:700px),
+       (min-width:360px) and (min-height:790px){
+ html:not(.fixed-stage) #main > section[data-v44].polish-stage:not([hidden]){
+   height:var(--pp-frame)!important;min-height:0!important;
+   padding:clamp(7px,calc(1.5 * var(--vh, 1vh)),16px) 0!important;gap:var(--pp-gap)!important;
+   display:flex;flex-direction:column;overflow:visible;
+ }
+ html:not(.fixed-stage) #main > #map[data-v44].polish-stage:not([hidden]){display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+ #map .atlas-stage{min-height:0;container-type:size;display:grid;place-items:center}
+ #map .atlas-stage .atlas{width:min(100cqw,calc(100cqh * 1600 / 650),1230px);max-width:100%;margin:0}
+ #identity .identity-layout{min-height:0;flex:1}
+ #philosophy .thoughts{min-height:0;flex:1}
+ #works .hub-groups{min-height:0;flex:1}
+ #main > .polish-stage.creative-stage .page{height:100%;min-height:0;width:100%;padding:8px 0;gap:var(--pp-gap);border:0;box-shadow:none;background:none}
+ #main > .polish-stage.creative-stage .page:before,#main > .polish-stage.creative-stage .page:after{content:none}
+ #main > .polish-stage.creative-stage .page>.ribbon{flex:none}
+ #main > .polish-stage.creative-stage .page>footer{flex:none;margin:0}
+ #main > .polish-stage.creative-stage :is(.tarot-layout,.bot-layout,.story-layout){flex:1;min-height:0;align-items:start;gap:clamp(12px,calc(2 * var(--vw, 1vw)),28px)}
+ #main > .polish-stage.late-stage :is(.work-grid,.game-grid,.social-grid,.library){flex:1;min-height:0}
+ #main > .polish-stage.late-stage .bottom-note{flex:none;margin-top:0}
+}
+@media(min-width:1000px) and (max-height:800px){
+ :root{--pp-gap:7px}
+ #main > .polish-stage :where(.head,.who-head,.scene-head,.heading) h1{font-size:30px!important}
+ #main > .polish-stage :where(.head,.who-head,.scene-head,.heading) :where(p,.lead){font-size:13px;line-height:1.4}
+ #map .map-head h1{font-size:34px}
+ #map .map-footer{min-height:44px}
+ #works .cover-btn{width:100%;max-width:250px}
+ #works .hub-groups{gap:18px}
+ #works .hub-note{min-height:60px}
+ .team-fit .team-pane{padding:0 2px 3px}
+ #dawn .vn{min-height:150px}
+ #dawn #character-note{min-height:68px;padding:3px 0}
+ #dawn #character-note img{height:50px}
+ #dungeon .dungeon-main{align-items:start}
+ #main > .polish-stage.creative-stage .heading h1{font-size:30px!important}
+ #main > .polish-stage.creative-stage .heading{padding-bottom:5px}
+ #tarot .tarot-card img{max-height:128px}
+ #bot .bot-stage{min-height:0;height:min(330px,calc(43 * var(--vh, 1vh)))}
+ #story .cast{height:185px}
+ #story .cast-person img{max-height:150px}
+ #professional .project{padding-block:3px}
+ #professional .blueprint{padding-block:5px}
+ #player .game-card img{max-height:100px}
+ #player-social .raid-cover{max-height:88px}
+ #player-social .session img{max-height:40px}
+}
+@media(min-width:360px) and (max-width:800px) and (min-height:790px){
+ :root{--pp-gap:7px}
+ #main > .polish-stage :where(.head,.who-head,.scene-head,.heading) h1{font-size:25px!important;line-height:1.2}
+ #main > .polish-stage :where(.head,.who-head,.scene-head,.heading) :where(p,.lead,.meta){font-size:12px;line-height:1.35}
+ #map .atlas-stage .atlas{width:min(100cqw,calc(100cqh * 520 / 490),520px)}
+ #map .map-footer{gap:4px}
+ #map .map-preview{min-height:30px}
+ #map .start{min-height:44px}
+ #works .hub-groups{align-content:start;gap:8px}
+ #works .section-label{margin-bottom:4px}
+ #works .cover-btn{width:100%;max-height:100px}
+ #works .work-summary{gap:2px}
+ #works .work-summary h2{margin:0;min-height:44px}
+ #works .work-summary .meta,#works .work-summary small{font-size:11px;line-height:1.25}
+ #works .work-summary p{font-size:12px;line-height:1.35}
+ #dawn .vn{height:170px;min-height:165px;flex:none}
+ #dawn .analysis-select{min-height:44px}
+ #dungeon .dungeon-main[data-pane="0"]{overflow:visible}
+ #dungeon .dungeon-left{display:flex;flex-direction:column;gap:4px}
+ #dungeon .game-hud{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 145px auto;gap:4px;padding:5px}
+ #dungeon .hud-left{grid-column:1;grid-row:1}
+ #dungeon .hud-right{grid-column:2;grid-row:1}
+ #dungeon #dungeon-art{grid-column:1/-1;grid-row:2;width:100%;height:100%;max-height:145px;object-fit:contain;margin:0}
+ #dungeon .hud-bottom{grid-column:1/-1;grid-row:3}
+ #dungeon .loop{margin:0}
+ #dungeon .loop-step{min-height:44px}
+ #dungeon .loop-caption{min-height:46px;padding:5px 7px;line-height:1.4}
+ #dungeon .dungeon-main[data-pane="1"]{overflow:auto;overscroll-behavior:contain}
+ #dungeon .docbar{margin-top:auto;flex:none}
+}
+@media(max-width:359px),(max-height:699px) and (min-width:1000px),(max-height:789px) and (max-width:999px){
+ html:not(.fixed-stage) #main > section[data-v44].polish-stage:not([hidden]){height:auto!important;min-height:var(--pp-frame)!important;padding:12px 0 18px!important;overflow:visible}
+ #dungeon .dungeon-main,#dawn-quests .qbody,.team-fit .team-pane{overflow:visible;max-height:none}
+}
+/* P2: visible function labels; no new text baked into art, no decorative new imagery. */
+#map .r-works .ribbon{filter:none;color:#793e2d;background:linear-gradient(180deg,#f4d8ba,#e4b598);text-shadow:none}
+#map .r-works:has(a:hover) .ribbon,#map .r-works:focus-within .ribbon{color:#fff9ed;background:linear-gradient(180deg,#be7858,#a54d3d)}
+#map .refine-quick{border:1px solid #aa654d;background:#f3dfc8;font-weight:800;color:#783d2e}
+#map .refine-quick:hover{background:#edd0b5}
+#works .cover-btn{position:relative}
+#works .polish-cover-action{position:absolute;right:5px;bottom:5px;background:#2f2923dc;color:#fff9ee;padding:3px 7px;border-radius:3px;font-size:11px;line-height:1.5;pointer-events:none}
+#works .work-summary h2 .refine-work-title{width:100%;justify-content:space-between;text-align:left;gap:4px;min-height:44px}
+#works .work-summary h2 .refine-work-title span{white-space:nowrap;font-size:11px;font-weight:600;letter-spacing:0;color:#87513b}
+#works .work-summary .role{min-height:2.6em;display:block;line-height:1.3}
+#works .work-summary p{min-height:2.7em}
+#works .work-pair{align-items:stretch}
+#dawn .standing.left{left:7%;height:85%;max-width:35%}
+#dawn .standing.right{right:7%;height:78%;max-width:35%}
+#dawn .standing img{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:center bottom}
+#dawn .standing:not([aria-pressed=true]){filter:brightness(.95)}
+#dawn .standing[aria-pressed=true]{filter:brightness(1.04);transform:translateY(-3px)}
+#dawn .dialogue{max-width:40%;font-size:13px}
+#dawn-quests .questpoint{background:#f6e8d2 url('assets/v46/quest-sign.svg') center/100% 100% no-repeat;border:1px solid #b89470;min-height:84px;padding:8px}
+#dawn-quests .questpoint.active{border-color:#a54d3d;box-shadow:0 3px 0 #a54d3d;background-color:#f2d8bf}
+#dawn-quests .questpath:before{height:2px;left:10%;right:10%;background:#b18163}
+#dawn-quests .questpoint:hover{transform:translateY(-2px)}
+@media(max-width:800px){
+ #dawn .standing.left{left:3%;height:84%}
+ #dawn .standing.right{right:3%;height:77%}
+ #dawn .dialogue{max-width:47%;font-size:11px}
+ #works .work-summary .role,#works .work-summary p{min-height:0}
+ #works .work-summary h2 .refine-work-title span{font-size:10px}
+ #dawn-quests .questpoint{min-height:78px;padding:5px 3px}
+}
+/* 07/08: use existing contents, never new character artwork. */
+.polish-tabs{display:none;gap:4px;flex:none;border-bottom:1px solid var(--pp-line)}
+.polish-tabs button{flex:1;min-width:0;min-height:44px;padding:4px 6px!important;background:transparent;border:0;border-bottom:2px solid transparent!important;text-align:center!important;font-weight:700!important;font-size:13px!important;line-height:1.3}
+.polish-tabs button[aria-pressed=true]{border-bottom-color:var(--pp-rust)!important;color:var(--pp-rust)!important;background:#eadbc426!important}
+.archive-tabs{display:flex}
+#archive .library{display:flex;flex-direction:column;gap:12px;min-height:0}
+#archive [data-polish-pane=archive]:not([data-polish-active=true]){display:none!important}
+#archive [data-polish-pane=archive]{margin:0;min-width:0;flex:1;min-height:0;padding:8px 0;overflow:auto;overscroll-behavior:contain}
+#archive .shelf-books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+#archive .book-cover{display:flex;flex-direction:column;min-width:0;padding:10px;gap:7px}
+#archive .book-title{min-height:48px;flex:1}
+#archive .book-visual{width:100%;height:auto;aspect-ratio:16/9}
+#archive .book-art{object-fit:contain}
+#archive .book-actions{display:flex;align-items:stretch;gap:5px;margin-top:auto;min-height:44px}
+#archive .book-actions .doc-chip{flex:1;justify-content:center;min-height:44px;min-width:0;font-size:12px}
+#archive .notebooks{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#archive .note-cover>img{width:110px;height:110px}
+#archive .drawers{gap:10px}
+#archive .drawer-stack>.doc-chip{width:100%}
+#archive .drawer-stack{height:auto;min-height:0}
+#archive .drawer{min-height:0}
+#archive .doc-chip .ui-icon{width:16px;height:16px}
+#tarot .tarot-card{outline:0;box-shadow:none;border:0;background:transparent}
+#tarot .tarot-card[aria-pressed=true] img{filter:drop-shadow(0 4px 5px #7b553e55)}
+#tarot .tarot-card:focus-visible{outline:2px solid var(--pp-rust);outline-offset:3px}
+#bot .account[aria-pressed=true]{border-color:#6cae99;color:#e4f6ee;box-shadow:inset 3px 0 #82c6ad;background:#304c44}
+#bot .account[aria-pressed=true] small{color:#d4ece1}
+#bot :is(.post-actions,.tweet-actions,.reactions){display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-width:0}
+#story .cast-person[aria-pressed=true]{filter:brightness(1.04);transform:translateY(-2px)}
+#player .game-card img{clip-path:none;border-radius:5px;object-fit:contain;max-width:100%}
+@media(max-width:800px){
+ .polish-tabs{display:flex}
+ [data-polish-pane]:not([data-polish-active=true]){display:none!important}
+ #tarot .tarot-layout,#story .story-layout,#professional .work-grid,#player .game-grid,#player-social .social-grid{display:block;min-height:0;flex:1;overflow:auto;overscroll-behavior:contain}
+ #tarot .tarot-left,#tarot .reading-table,#story .cast-stage,#story .story-copy,#professional .project-sheet,#professional .work-case,#player .analysis-area,#player .mmo,#player-social .raid-area,#player-social .trpg-area{width:100%;max-width:none}
+ #archive .library{gap:6px}
+ #archive .archive-tabs button{font-size:12px!important}
+ #archive .shelf-books{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #archive .book-cover{padding:6px;gap:3px}
+ #archive .book-title{min-height:40px}
+ #archive .book-title h2{font-size:15px}
+ #archive .book-title small{font-size:11px}
+ #archive .book-actions{display:flex;gap:3px}
+ #archive .book-actions .doc-chip{font-size:11px;padding:4px 3px}
+ #archive .book-actions .doc-chip .ui-icon{width:14px;height:14px}
+ #archive .book-visual{aspect-ratio:16/9}
+ #archive .notebooks{grid-template-columns:1fr}
+ #archive .note-cover>img{width:60px;height:60px}
+ #archive .shelf-bottom .drawers>*{min-height:100px}
+ #archive .drawer>img{width:58px;height:58px}
+ #archive .drawer-stack>.drawer{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Final 07/08 fit correction: retain controls, scroll record text only. */
+@media(min-width:1000px) and (min-height:700px),
+       (min-width:360px) and (min-height:790px){
+ #bot .bot-layout{grid-template-rows:auto minmax(0,1fr);align-items:stretch;min-height:0}
+ #bot .account-options{grid-row:1;min-height:0}
+ #bot .bot-stage{grid-row:2;min-height:0;height:100%;align-items:stretch;grid-template-rows:minmax(0,1fr);overflow:visible}
+ #bot .bot-copy{grid-row:2;min-height:0;overflow:auto;overscroll-behavior:contain}
+ #bot .chat,#bot .feed{height:100%;min-height:0;max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+ #bot .chat-head,#bot .chat-foot,#bot .feed-head,#bot .feed>small{flex:none}
+ #bot #chat-messages,#bot #feed-posts{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+ #bot .chat-foot{padding:3px 7px}
+ #bot .chat-foot button{min-height:44px}
+ #story .story-copy{min-height:0;display:flex;flex-direction:column;gap:5px}
+ #story .story-copy .section-label{margin-bottom:2px}
+ #story .relationship{margin-bottom:3px;flex:none}
+ #story .relationship svg{max-height:clamp(90px,calc(16 * var(--vh, 1vh)),150px)}
+ #story .event-path{margin:3px 0;gap:4px}
+ #story .event-path span{padding:3px;line-height:1.3}
+ #story .case-notes{flex:none;margin:0}
+ #story .case-notes button{min-height:44px;padding:5px}
+ #story .case-detail{flex:1;min-height:36px;padding:3px 0;overflow:auto;overscroll-behavior:contain;line-height:1.45}
+ #story .cast-stage{min-height:0}
+ #story .cast-person{grid-template-rows:clamp(105px,calc(22 * var(--vh, 1vh)),235px) auto auto}
+ #story .cast-note{min-height:64px;padding:6px 8px;margin-top:6px}
+ #player .analysis-area{min-height:0;display:flex;flex-direction:column}
+ #player .game-cards{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px}
+ #player .game-card{display:flex;flex-direction:column;min-height:0;gap:3px;justify-content:start}
+ #player .game-card img{height:clamp(62px,calc(11 * var(--vh, 1vh)),130px);aspect-ratio:auto;flex:none}
+ #player .game-caption{padding:4px 7px;line-height:1.35}
+ #player .game-caption :is(small,p,span){line-height:1.35}
+ #player .mmo-cover{height:clamp(72px,calc(13 * var(--vh, 1vh)),140px);aspect-ratio:auto}
+ #player .bottom-note{padding-block:4px}
+ #player .bottom-note img{width:34px;height:34px}
+ #player-social .raid-cover{height:clamp(65px,calc(11 * var(--vh, 1vh)),115px);aspect-ratio:auto}
+ #player-social .party{min-height:44px;padding:4px;gap:2px}
+ #player-social .tags{gap:4px;margin:4px 0}
+ #player-social .tags button{min-height:44px;padding:4px 6px;font-size:12px}
+ #player-social .bottom-note{padding-block:4px}
+ #player-social .bottom-note img{width:34px;height:34px}
+ #player-social .session img{height:36px}
+}
+@media(max-width:800px) and (min-height:790px) and (min-width:360px){
+ #bot .bot-layout{grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:1fr;gap:6px}
+ #bot .bot-stage{grid-row:2;grid-column:1;grid-template-rows:44px minmax(0,1fr);padding:6px;gap:4px}
+ #bot .bot-copy{grid-row:3;grid-column:1;max-height:100px;overflow:auto}
+ #bot .bot-copy h2{font-size:15px}
+ #bot .bot-copy .chips{margin:0}
+ #bot .bot-stage .record-switch{grid-row:1;grid-column:1}
+ #bot .bot-stage :is(.chat,.feed){grid-row:2;grid-column:1}
+ #bot .bot-stage[data-view="0"] .feed,#bot .bot-stage[data-view="1"] .chat{display:none}
+ #bot .account-options .account{min-height:44px}
+ #bot .chat-head{padding:4px 6px}
+ #bot .chat-head button{min-height:44px}
+ #bot .chat-messages,#bot #chat-messages{padding:5px;gap:4px}
+ #bot .chat-foot{padding:2px 4px}
+ #player .game-cards{grid-template-rows:auto}
+ #player .game-card img{height:75px}
+ #player-social .raid-cover{height:105px}
+ #story .cast-person{grid-template-rows:clamp(105px,calc(21 * var(--vh, 1vh)),200px) auto auto}
+ #story .case-detail{min-height:0}
+}
+
+/* Prevent tarot source preview from leaking into the following scene. */
+@media(min-width:1000px) and (min-height:700px),
+       (min-width:360px) and (min-height:790px){
+ #tarot .tarot-left{min-height:0;max-height:100%;display:flex;flex-direction:column}
+ #tarot .question-orbit{flex:none;gap:3px 6px}
+ #tarot .question-orbit button{min-height:44px;padding:4px}
+ #tarot .question-note{min-height:66px;flex:none;padding:6px 0;line-height:1.4}
+ #tarot .method{flex:none;padding:6px 0;gap:5px}
+ #tarot .tarot-bottom{flex:1;min-height:0;margin-top:6px;gap:8px;overflow:auto;overscroll-behavior:contain;align-items:start}
+ #tarot .tarot-bottom img{max-height:100px;object-fit:contain;width:36%;flex:none}
+ #tarot .reading-table{max-height:100%;min-height:0;padding:12px;overflow:auto;overscroll-behavior:contain}
+ #tarot .cards{margin:6px 0}
+ #tarot .reading-result{min-height:74px;padding:7px 0 3px;line-height:1.4}
+}
+#bot .bot-layout>.record-switch{display:none}
+#bot .feed .metrics{display:flex;white-space:nowrap;flex-wrap:nowrap;gap:6px}
+@media(max-width:800px) and (min-height:790px) and (min-width:360px){
+ #bot .page .heading{padding-bottom:4px;gap:2px}
+ #bot .page .heading .meta{font-size:11px;line-height:1.3}
+ #bot .page .heading .meta br{display:none}
+ #bot .bot-claim{font-size:13px;line-height:1.4}
+ #bot .account-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ #bot .account-options .account{display:flex;gap:4px;min-height:54px;padding:5px;align-items:center}
+ #bot .account-options .account img{width:24px;height:24px;flex:none}
+ #bot .account-options .account b{font-size:12px;line-height:1.2;white-space:normal}
+ #bot .account-options .account small{font-size:10px;line-height:1.2}
+ #bot .bot-layout{grid-template-rows:auto 44px minmax(0,1fr);gap:5px}
+ #bot .bot-layout>.record-switch{display:flex;grid-row:2;grid-column:1;gap:4px;margin:0}
+ #bot .bot-layout>.record-switch button{flex:1;min-height:44px;font-size:12px;padding:4px 6px;border:1px solid #68897b;border-radius:4px;color:#28483d;background:#e8eee4;font-weight:700}
+ #bot .bot-layout>.record-switch button[aria-pressed=true]{background:#304c44;color:#fff;border-color:#82c6ad}
+ #bot .bot-stage{grid-row:3;grid-column:1;grid-template-rows:minmax(0,1fr);min-height:0;height:100%;padding:5px;gap:0}
+ #bot .bot-stage :is(.chat,.feed){grid-row:1;grid-column:1}
+ #bot .bot-copy{display:none;grid-row:3;grid-column:1;max-height:none;overflow:auto;align-self:stretch;padding:10px;border:1px solid #d9cfbd;background:#f6eee1}
+ #bot .bot-layout:has(.bot-stage[data-view="2"]) .bot-stage{display:none}
+ #bot .bot-layout:has(.bot-stage[data-view="2"]) .bot-copy{display:block}
+ #bot .bot-copy h2{font-size:20px}
+ #bot .bot-copy .chips{margin-bottom:8px}
+ #bot .chat-head{min-height:44px}
+ #bot .chat-foot{flex-wrap:nowrap}
+ #bot .chat-foot button{min-width:44px;min-height:44px}
+}
+@media(max-width:800px) and (max-height:789px),(max-width:359px){
+ #bot .bot-layout>.record-switch{display:flex;grid-column:1;gap:4px}
+ #bot .bot-layout>.record-switch button{min-height:44px;flex:1}
+ #bot .bot-stage{grid-template-rows:auto;min-height:260px}
+ #bot .bot-stage :is(.chat,.feed){grid-row:1}
+ #bot .bot-layout:has(.bot-stage[data-view="2"]) .bot-stage{display:none}
+}
+/* Geometry for the production document and its existing navigation. */
+html { scroll-padding-top: var(--pp-top); }
+html[data-v44-current] #main { display:block; padding-inline:var(--pp-pad); }
+html:not(.fixed-stage) #main > section[data-v44].polish-stage { scroll-margin:0; border:0; }
+html[data-v44-current] body { padding-bottom:0; }
+#main > .polish-stage > :is(.scene-head,.head,.who-head,.map-head) { margin:0; }
+#main > .polish-stage > :is(.ribbon,.links,.docbar,.who-bottom,.qbottom) { flex:none; }
+#main > .polish-stage :is(.exhibit-switch,.thought-selector) { flex:none; }
+#main > .polish-stage .exhibit-switch button { min-height:44px; }
+#main > .polish-stage :is(.doc-chip,.refine-secondary,.refine-work-title) { min-height:44px; }
+#main > .polish-stage .doc-chip .ui-icon { width:18px;height:18px; }
+#map .map-footer { display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap; }
+#map .map-footer > * { margin-block:0; }
+#map .atlas-stage > .atlas { max-height:100%; }
+#works .polish-cover-action { z-index:1; }
+#archive .shelf-middle { display:contents; }
+#archive :is(.archive-tabs,.library) { width:100%; }
+
+@media (min-width:1000px) and (min-height:700px), (min-width:360px) and (min-height:790px) {
+  #main > .polish-stage > :is(.who-grid,.clue-grid,.catslayout,.cat-grid,.dungeon-main,.work-grid,.game-grid,.social-grid,.library,.thoughts) {
+    flex:1; min-height:0; margin:0;
+  }
+  #main > .polish-stage > :is(.who-grid,.clue-grid,.catslayout,.cat-grid,.dungeon-main,.work-grid,.game-grid,.social-grid) > * { min-height:0; }
+  #main > .polish-stage > :is(.who-grid,.clue-grid,.catslayout,.cat-grid,.work-grid,.game-grid,.social-grid) > :not(.exhibit-inactive) {
+    max-height:100%; overflow:auto; overscroll-behavior:contain;
+  }
+  #main > .polish-stage > :is(.timeline,.fold) { margin:0; }
+  #main > #map .atlas-stage .atlas { width:min(100cqw,calc(100cqh * 1600 / 650),1230px); margin:0; }
+  #main > #identity .identity-layout { overflow:auto;overscroll-behavior:contain; }
+  #main > #philosophy .thoughts { overflow:auto;overscroll-behavior:contain; }
+  #main > #dawn .dawnintro { margin:0; }
+  #main > #dawn .vn { flex:1;min-height:150px;margin:0; }
+  #main > #dawn .character-scroll { min-height:0;max-height:140px;overflow:auto;margin:0; }
+  #main > #dawn-quests .questdetail { flex:1;min-height:0;margin:0; }
+  #main > #dawn-quests .questdetail .qbody { max-height:100%;overflow:auto;overscroll-behavior:contain; }
+  #main > #dungeon .dungeon-main { align-items:stretch; }
+  #main > #dungeon .dungeon-main > * { min-height:0;max-height:100%;overflow:auto;overscroll-behavior:contain; }
+  #main > #dungeon .docbar { margin:0; }
+  #main > #archive .library { overflow:hidden; }
+  #main > .creative-stage.polish-stage .page { display:flex;flex-direction:column;overflow:visible;box-sizing:border-box; }
+  #main > .creative-stage.polish-stage .page > :is(.heading,.ribbon,footer) { flex:none;margin:0; }
+}
+@media(max-width:800px) and (min-width:360px) and (min-height:790px) {
+  #main > #map .atlas-stage .atlas { width:min(100cqw,calc(100cqh * 520 / 490),520px); }
+  #main > #map .map-footer { gap:4px; }
+  #main > #map .map-footer .refine-map-preview { flex-basis:100%; }
+  #main > #dungeon .game-hud { grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 145px auto; }
+  #main > #dungeon .game-hud #dungeon-art { grid-area:2 / 1 / 3 / 3; }
+  #main > #dungeon .loop { display:grid;grid-template-columns:repeat(4,minmax(0,1fr)); }
+  #main > #dungeon .loop-step { min-width:0;min-height:44px; }
+  #main > #dawn-quests .questdetail { overflow:auto; }
+  #main > #dawn-quests .questdetail .qbody { max-height:none;overflow:visible; }
+  #main > #works .hub-groups { overflow:auto;overscroll-behavior:contain; }
+}
+@media(max-width:359px),(max-height:699px) and (min-width:1000px),(max-height:789px) and (max-width:999px) {
+  #main > .polish-stage :is(.work-grid,.game-grid,.social-grid,.dungeon-main,.library,.thoughts) { overflow:visible;max-height:none; }
+}
+#main > #archive .shelf-middle > *,#main > #archive .shelf-bottom > * { width:100%; }
+@media(max-width:800px) {
+  #bot .bot-layout:has(.bot-stage[data-view="2"]) .bot-stage { display:none; }
+  #bot .bot-layout .bot-copy:not(.refine-bot-inactive) { display:block;max-height:none; }
+  #bot .bot-layout .bot-copy.refine-bot-inactive { display:none; }
+  #bot .refine-bot-views { display:flex;align-items:stretch;gap:4px; }
+  #bot .refine-bot-views button { flex:1;min-height:44px; }
+}
+html[data-v44-current] { scroll-padding-top:var(--pp-top); }
+html[data-v44-current]:not(.fixed-stage) #main > section[data-v44].polish-stage { scroll-margin:0; }
+@media(min-width:1000px) and (min-height:700px), (min-width:360px) and (min-height:790px) {
+  #main > #who-design .clue-grid > * { box-sizing:border-box; }
+  #main > #bot .bot-layout { grid-template-rows:minmax(0,1fr); align-items:stretch; }
+  #main > #bot .bot-stage, #main > #bot .bot-copy { grid-row:1; }
+}
+
+#main > .expanded-hub .cover-btn::after { content:none; }
+#main > #archive .shelf-bottom { display:block; }
+#main > #archive .shelf-bottom .drawers { width:100%; }
+#main > #bot .refine-bot-views { flex:none; }
+#main > #bot .account-options { flex:none; }
+
+@media(min-width:1000px) and (min-height:700px), (min-width:360px) and (min-height:790px) {
+  html:not(.fixed-stage) #main > #map[data-v44].polish-stage { grid-template-columns:minmax(0,1fr); }
+  #main > #map .atlas-stage { width:100%;height:100%;min-width:0; }
+  #main > #bot .bot-layout { flex:1;min-height:0;align-items:stretch; }
+  #main > #bot .bot-stage { height:100%;min-height:0;max-height:100%;grid-template-rows:minmax(0,1fr); }
+  #main > #bot .bot-stage :is(.chat,.feed) { box-sizing:border-box; }
+  #main > #who-design .clue-grid > * { padding-bottom:4px; }
+}
+@media(max-width:800px) and (min-width:360px) and (min-height:790px) {
+  #main > #map .atlas-stage .atlas { width:min(100%,520px);padding:5px;gap:4px;--map-icon-size:clamp(38px,calc(12 * var(--vw, 1vw)),62px); }
+  #main > #map .atlas .region { padding-block:3px;gap:2px; }
+  #main > #dawn .head :is(h1,h2) { font-size:23px;line-height:1.16; }
+  #main > #dawn .head :is(p,small) { font-size:11px;line-height:1.35; }
+  #main > #dawn .dawnintro { grid-template-columns:repeat(2,minmax(0,1fr));gap:5px; }
+  #main > #dawn .dawnintro > * { grid-column:auto;min-width:0; }
+  #main > #dawn .dawnintro > h2 { grid-column:1/-1;font-size:17px;line-height:1.2; }
+  #main > #dawn .dawnintro > :has(.analysis-select) { grid-column:1/-1; }
+  #main > #dawn .analysis-select { font-size:11px;line-height:1.25;padding:4px 6px; }
+  #main > #dawn .character-scroll { max-height:98px; }
+  #main > #dawn .vn { flex:1;min-height:165px;height:165px; }
+  #main > #bot .bot-layout { grid-template-rows:minmax(0,1fr); }
+  #main > #bot .bot-stage,#main > #bot .bot-copy { grid-row:1; }
+  #main > #dungeon .game-hud > #dungeon-art { height:145px;max-height:145px; }
+  #main > #dungeon .loop { position:relative;inset:auto;transform:none;grid-column:1/-1; }
+  #main > #dungeon .loop-step img { height:28px;width:28px; }
+}
+#portfolio-reader .reader-head { position:sticky;top:0;z-index:1; }
+#portfolio-reader #close-reader { min-height:44px;min-width:44px; }
+
+#main > #who-design > .docs { display:flex;flex:none;justify-content:flex-end;gap:6px;margin:0; }
+@media(max-width:800px) and (min-width:360px) and (min-height:790px) {
+  #main > #dawn .character-scroll { max-height:76px; }
+  #main > #dawn .links { margin:0; }
+  #main > #dawn .dawnintro { padding-block:4px; }
+  #main > #dungeon .dungeon-left > :is(.game-hud,.loop,.loop-caption) { flex:none; }
+  #main > #dungeon .game-hud { height:auto;align-content:start; }
+  #main > #dungeon .game-hud :is(.hud-left,.hud-right,.hud-bottom) { margin:0; }
+  #main > #dungeon > .refine-claim { margin:0;line-height:1.22;font-size:19px; }
+  #main > #dungeon .dungeon-main { margin:0; }
+  #main > #dungeon .docbar { margin:0; }
+}
+@media(max-width:800px) and (min-width:360px) and (min-height:790px) {
+  #main > #dungeon .exhibit-switch { margin:0; }
+  #main > #dungeon .game-hud { padding:5px;gap:4px; }
+  #main > #dungeon .game-hud :is(.hud-left,.hud-right,.hud-bottom) { padding:4px 6px; }
+  #main > #dungeon .loop-caption { min-height:38px; }
+}
+@media(max-width:800px) and (min-width:360px) and (min-height:790px) {
+  #main > #cats > .timeline { flex:1;min-height:0;overflow:auto;overscroll-behavior:contain; }
+}
+@media(max-width:800px) and (min-width:360px) and (min-height:790px) {
+  #main > #dungeon .scene-head { margin-bottom:0; }
+  #main > #dungeon .scene-head .lead { font-size:12px;line-height:1.35; }
+  #main > #dungeon .loop { margin:4px 0 0; }
+  #main > #dungeon .loop-step { gap:1px;padding:3px 2px;line-height:1.2; }
+  #main > #dungeon .loop-step img { width:24px;height:24px; }
+  #main > #dungeon .loop-caption { margin:0; }
+  #main > #dungeon .docbar { padding-top:4px; }
+}
+@media(max-width:800px) and (min-width:360px) and (min-height:790px) {
+  #main > #dungeon .scene-head > .ribbon { margin-bottom:4px; }
+  #main > #dungeon .game-hud :is(.hud-left,.hud-right) { line-height:1.2; gap:2px; }
+  #main > #dungeon .docbar small { font-size:11px;line-height:1.35; }
+}
+@media(max-width:800px) and (min-width:360px) and (min-height:790px) {
+  #main > #dungeon .dungeon-left { gap:2px; }
+  #main > #dungeon .loop-caption { padding:3px 7px; }
+  #main > #dungeon .docbar { padding-top:0; }
+}

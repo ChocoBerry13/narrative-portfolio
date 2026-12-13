@@ -1,0 +1,354 @@
+:root { --refine-gutter:clamp(18px,calc(4 * var(--vw, 1vw)),64px); }
+.stage-enabled .v45-journey { padding-inline:calc(max(0px,(100% - 1440px)/2) + var(--refine-gutter)); }
+.stage-enabled .v45-journey nav { grid-template-columns:minmax(0,1fr) 116px minmax(0,1fr); }
+#main > section[data-v44] .doc-chip { min-height:44px; }
+#map .map-tip { display:none; }
+#map .refine-map-preview { display:block; min-height:2.2em; color:#685d50; font-size:13px; }
+.refine-quick,.refine-secondary {
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px;
+  padding:7px 12px; border:1px solid #a78b6c; border-radius:5px;
+  background:#fffaf0; color:#674a36; font-weight:700; font-size:13px;
+}
+#map .map-head .refine-quick { width:max-content; background:#a54d3d; color:#fff; border-color:#a54d3d; }
+#works .refine-work-title { display:inline-flex; gap:6px; align-items:center; text-align:left; min-height:44px; padding:0; }
+#works .refine-work-title[aria-pressed=true] { color:#984935; text-decoration:underline; text-underline-offset:.18em; }
+#main > #works .hub-note {
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  min-height:64px; margin-block:14px 18px; padding:8px 14px; background:#f1e8d8;
+}
+#works .hub-note > div,.refine-dialog .hub-note > div { display:flex; flex-wrap:wrap; gap:6px 12px; }
+.refine-dialog {
+  width:min(440px,calc(100% - 32px)); max-height:calc(85 * var(--vh, 1svh)); padding:18px;
+  border:1px solid #b69b7b; border-radius:8px; background:#faf8f1; color:#312c27;
+}
+.refine-dialog::backdrop { background:#27231d88; }
+.refine-dialog .hub-note { display:grid; gap:12px; margin-top:12px; padding:0; }
+#identity .skill-row { position:relative; padding-inline-end:24px; }
+#identity .skill-detail-trigger { position:absolute; inset:0; width:100%; text-align:right; color:#984935; padding-right:5px; }
+#philosophy .thought-media:is(:hover,:focus-visible) { outline:2px solid #a54d3d; outline-offset:2px; }
+#who .dialogue { background:#201a15ed; color:#fffdf7; font-size:clamp(15px,calc(1.2 * var(--vw, 1vw)),17px); }
+#who .dialogue b { color:#efd2a4; }
+#dungeon .game-hud > #dungeon-art { width:100%; height:230px; object-fit:scale-down; }
+#dungeon .system-duo > .refine-related { border-color:#a54d3d; box-shadow:inset 0 -2px #a54d3d; }
+#bot .account-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:0 0 12px; }
+#bot .account { min-height:64px; }
+#bot .bot-stage { display:grid; grid-template-columns:1.15fr .85fr; gap:10px; }
+#bot .bot-stage :is(.chat,.feed) { position:relative; inset:auto; width:auto; min-width:0; transform:none; }
+#bot .chat { grid-column:1; grid-row:1; }
+#bot .feed { grid-column:2; grid-row:1; }
+#bot .refine-bot-views { display:none; }
+#professional .blueprint .before { background:#efeee9; }
+#professional .blueprint .after { background:#fff8ec; }
+#professional [data-project] { min-height:56px; }
+#archive .book-art { aspect-ratio:16/9; object-fit:contain; }
+#archive .book-actions { margin-top:auto; gap:8px; }
+@media (max-width:800px) {
+  :root { --refine-gutter:18px; }
+  html:not(.fixed-stage) #main > section[data-v44] { padding-inline:18px; }
+  .stage-enabled .v45-journey nav { grid-template-columns:minmax(0,1fr) 98px minmax(0,1fr); }
+  #main > #works .hub-note { display:none; }
+  #main > #works .hub-groups { grid-template-columns:minmax(0,1fr); }
+  #main > :is(#who,#cats,#cats-play,#dungeon) > .refine-claim {
+    margin:10px 0 16px; font-size:23px; line-height:1.3; font-weight:750;
+  }
+  #main > #dungeon .game-hud > #dungeon-art { height:180px; }
+  #main > #dawn-quests .questpath { grid-template-columns:minmax(0,1fr); }
+  #bot .account-options,#bot .bot-stage { grid-template-columns:minmax(0,1fr); }
+  #bot .bot-stage :is(.chat,.feed) { grid-column:1; }
+  #bot .refine-bot-views { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-bottom:8px; }
+  #bot .refine-bot-views [aria-pressed=true] { background:#dbeee3; color:#244b40; border-color:#246852; }
+  #bot .bot-stage .refine-bot-inactive { display:none; }
+}
+@media (max-width:360px) {
+  #works .work-pair { grid-template-columns:minmax(0,1fr); }
+  #main > #dungeon .loop { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion:reduce) {
+  #main *,#main *::before,#main *::after,.v45-journey * { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+}
+#dungeon .dungeon-story-art > .refine-related { outline:2px solid #a54d3d; outline-offset:2px; }
+#player .game-examples { display:none; }
+#player .game-card::after { content:none; }
+#dawn .refine-observation { width:100%; text-align:left; min-height:44px; padding:4px; }
+#dawn .refine-observation[aria-pressed=true] { background:#f4e0d5; box-shadow:inset 3px 0 #a54d3d; }
+.refine-ending [aria-pressed=true] { background:#a54d3d; color:#fff; }
+.refine-ending [role=group] { display:flex; gap:8px; margin-bottom:8px; }
+.refine-survey label { display:block; }
+.refine-survey meter { display:block; width:100%; height:12px; }
+details[open] .refine-survey-summary { display:none; }
+#story .refine-edge { fill:none; stroke:#b87561; stroke-width:1.6; stroke-dasharray:5 4; }
+#story .relationship[data-person="0"] .refine-edge:not(.edge-1),
+#story .relationship[data-person="1"] .refine-edge:not(.edge-2),
+#story .relationship[data-person="2"] .refine-edge:not(.edge-0) {
+  stroke:#a54d3d; stroke-width:3; stroke-dasharray:none;
+}
+#player-social .party .dots { display:grid; grid-template-columns:repeat(4,5px); justify-content:center; gap:3px; }
+#player-social .party .dots i { width:5px; height:5px; border-radius:50%; background:currentColor; }
+@media (max-width:800px) {
+  #who .vn-screen .dialogue { position:relative; inset:auto; display:block; text-align:left; }
+  #who .vn-screen > .vn-bg { position:relative; height:auto; aspect-ratio:16/9; object-fit:cover; }
+}
+#player-social .parties { grid-template-columns:repeat(3,minmax(0,1fr)); }
+#player-social .raid-area .tags { display:flex; flex-wrap:wrap; gap:6px; }
+#player-social .raid-area .tags button[aria-pressed=true] { background:#f1dacc; border-color:#a54d3d; }
+#story .refine-relationship-note { display:none; }
+@media (max-width:800px) {
+  #story .refine-relationship-note { display:block; font-size:12px; line-height:1.65; }
+  #story .relationship svg text:nth-child(-n+3) { font-size:12px; }
+}
+.stage-enabled .v45-journey nav .nav-status {
+  display:block; position:static; transform:none; grid-column:2; grid-row:2;
+  text-align:center; line-height:12px; color:#685d50;
+}
+.stage-enabled .v45-journey nav { row-gap:0; }
+#main > #philosophy .thoughts {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px;
+}
+#main > #philosophy .thoughts .thought {
+  display:grid; grid-template-columns:36% minmax(0,1fr); gap:12px 18px;
+  min-height:0; align-items:start;
+}
+#main > #philosophy .thoughts .thought .thought-media { grid-column:1; grid-row:1; width:100%; margin:0; }
+#main > #philosophy .thoughts .thought .thought-copy { grid-column:2; grid-row:1; }
+#main > #philosophy .thoughts .thought .thought-reveal { grid-column:1/-1; }
+#main > #philosophy .thoughts .thought .thought-media img { height:auto; aspect-ratio:16/10; width:100%; object-fit:contain; }
+#main > #philosophy .thoughts .thought-0 .origin-quote { font-size:clamp(17px,calc(1.65 * var(--vw, 1vw)),23px); }
+#main > #bot .account[aria-pressed=true] { background:#dbeee3; color:#244b40; border-color:#246852; box-shadow:inset 3px 0 #246852; }
+#main > #bot .account[aria-pressed=true] small { color:#285b4b; }
+#main > #bot .account[aria-pressed=true]::after { color:#246852; }
+@media (max-width:800px) {
+  #main > #philosophy .thoughts { grid-template-columns:minmax(0,1fr); gap:16px; }
+  #main > #dawn .dawnintro { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+  #main > #dawn .dawnintro > * { grid-column:1; }
+  #main > #dawn-quests .questpath .questpoint { min-height:78px; padding:10px 12px; }
+  #main > #archive .shelf-books { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:360px) {
+  #main > #philosophy .thoughts .thought { grid-template-columns:minmax(0,1fr); }
+  #main > #philosophy .thoughts .thought .thought-copy { grid-column:1; grid-row:2; }
+  #main > #philosophy .thoughts .thought .thought-reveal { grid-row:3; }
+}
+
+body:has(.v45-journey) {
+  padding-bottom:max(var(--journey-clearance, 0px),calc(var(--v45-foot) + env(safe-area-inset-bottom))) ;
+}
+.stage-enabled .v45-journey nav { width:100%; max-width:none; }
+#main .doc-chip .ui-icon { width:16px; height:16px; flex:0 0 16px; }
+#main :is(.doc-chip,.refine-secondary):focus-visible { outline:2px solid #984935; outline-offset:3px; }
+#archive :is(.book-cover,.folder-card,.notebook) { min-width:0; }
+#archive .book-title { min-height:54px; }
+#archive .book-actions {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+  align-items:stretch; align-content:end;
+}
+#archive .book-actions > :only-child { grid-column:1/-1; }
+#main #archive .book-actions > .doc-chip {
+  min-height:44px; min-width:0; color:#654432; background:#fffaf0;
+  border-color:#a1846d; justify-content:center; overflow-wrap:anywhere;
+}
+#main #story [data-case].person-related { box-shadow:inset 0 -2px #a54d3d; }
+#main #story [data-case][aria-pressed=true] { border-color:#a54d3d; }
+@media (max-width:800px) {
+  #main #archive .notebooks { grid-template-columns:minmax(0,1fr); gap:8px; }
+  #main #archive .notebook {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    align-items:center; gap:6px; padding:6px 8px;
+  }
+  #main #archive .note-cover {
+    display:flex; flex-direction:row; align-items:center; gap:6px;
+    text-align:left; min-width:0; min-height:44px;
+  }
+  #main #archive .note-cover img { width:56px; height:56px; object-fit:contain; flex:none; }
+  #main #archive .notebook .book-actions { margin:0; padding:0; gap:4px; }
+}
+@media (max-width:360px) {
+  #main #archive .note-cover img { width:44px; height:44px; }
+  #main #archive .notebook .book-actions > .doc-chip { padding-inline:3px; gap:3px; }
+}
+
+#main > #philosophy .thoughts { grid-template-rows:none; }
+#main > #philosophy .thoughts > .thought {
+  grid-column:auto; grid-row:auto; min-width:0;
+}
+#main > #philosophy .thoughts > .thought .thought-copy { min-width:0; }
+
+/* V4.6 00–06-D handoff */
+#main > #map .atlas .r-works > .ribbon {
+  background: #f5e1cd url('assets/feedback-recovery/ribbon-accent.svg') center / 100% 100%;
+  color: #713c2b;
+}
+#main > #map .atlas :is(.region-icon,.landmark) img {
+  transform: scale(var(--optical, 1));
+}
+#main > #map .atlas a:is(:hover,:focus-visible) img {
+  transform: translateY(-3px) scale(calc(var(--optical, 1) * 1.04));
+}
+#map .r-works .refine-quick {
+  margin-top: 4px;
+  min-height: 32px;
+  border-color: #b87d62;
+  background: #f5e1cd;
+  color: #713c2b;
+}
+#map .r-works .refine-quick:is(:hover,:focus-visible) { background: #ebc6ae; }
+#map .refine-map-preview { margin-block: 8px 0; }
+
+.exhibit-switch {
+  display: flex;
+  gap: 16px;
+  margin-block: 8px 14px;
+  border-bottom: 1px solid #d6c5ae;
+}
+.exhibit-switch button {
+  min-height: 44px;
+  padding: 5px 10px;
+  border-bottom: 2px solid transparent;
+  color: #674a36;
+  font-weight: 700;
+}
+.exhibit-switch [aria-pressed=true] {
+  border-bottom-color: #a54d3d;
+  color: #984935;
+}
+#works .exhibit-inactive { display: none !important; }
+#main > #works img.cover {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: contain;
+  background: #292420;
+}
+#dungeon .exhibit-switch { display: none; }
+#proposal-dialog #case-img.case-item { max-width: 260px; margin-inline: auto; }
+#proposal-dialog img[src$="/ritual.webp"] { max-width: 256px; }
+#proposal-dialog .reunion-figure { margin: 12px 0; max-width: 440px; }
+#proposal-dialog .reunion-figure figcaption { font-size: .85em; }
+#who-design #clue-image { object-fit: contain; background: #28221f; }
+
+@media (max-width: 999px) {
+  #main > #map .atlas {
+    display: grid;
+    grid-template-columns: repeat(6,minmax(0,1fr));
+    gap: 7px;
+    width: min(100%,650px);
+    height: auto;
+    aspect-ratio: auto;
+    padding: 7px;
+    background: #fbf5e7;
+    border: 1px solid #d7c1a4;
+    border-radius: 8px;
+    --map-icon-size: clamp(42px,calc(14 * var(--vw, 1vw)),67px);
+  }
+  #main > #map .atlas .region {
+    position: relative;
+    inset: auto;
+    width: auto;
+    min-width: 0;
+    transform: none;
+    padding: 6px 3px;
+    gap: 3px;
+    background: url('assets/feedback-recovery/island-mobile.svg') center / 100% 100%;
+  }
+  #map .atlas .region::before { display: none; }
+  #map .atlas :is(.r-identity,.r-philosophy) { grid-column: span 3; }
+  #map .atlas :is(.r-works,.r-creative) { grid-column: 1 / -1; }
+  #map .atlas :is(.r-professional,.r-player,.r-archive) { grid-column: span 2; }
+  #main > #map .atlas .ribbon { padding: 4px 6px; font-size: 11px; white-space: normal; }
+  #map .atlas .landmarks { gap: 4px; }
+  #map .atlas .landmark { flex: 1; min-width: 0; min-height: 44px; }
+  #main > #map .atlas .landmark > span { font-size: 10px; white-space: normal; }
+  #map .atlas .region-icon > span { display: none; }
+  #map .r-works .refine-quick { min-height: 44px; }
+}
+@media (max-width: 800px) {
+  #dungeon .exhibit-switch { display: flex; }
+  #dungeon .exhibit-inactive { display: none !important; }
+  #main > #dungeon .dungeon-main { grid-template-columns: minmax(0,1fr); }
+  #main > #dawn-quests .questpath { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  #main > #dawn-quests .questpath button { overflow-wrap: anywhere; min-width: 0; }
+}
+
+.exhibit-switch[hidden] { display: none; }
+#main > #philosophy.thought-is-selected .thoughts {
+  grid-template-columns: minmax(0,1fr);
+}
+#philosophy.thought-is-selected .thought:not(.thought-selected) { display: none; }
+.team-handoff > .exhibit-switch { display: none; }
+@media (min-width:1000px) and (min-height:700px) {
+  #main > #map {
+    min-height: calc(calc(100 * var(--vh, 1dvh)) - 134px);
+    padding-block: 14px;
+  }
+  #main > #map .atlas {
+    width: min(100%, 1230px, calc((calc(100 * var(--vh, 1dvh)) - 335px) * 1600 / 650));
+  }
+  #main > #map .atlas { --map-icon-size: clamp(54px, calc(10 * var(--vh, 1vh)), 104px); }
+}
+@media (max-width:800px) {
+  .team-handoff > .exhibit-switch { display: flex; gap: 4px; }
+  .team-handoff .exhibit-inactive { display: none !important; }
+  #main > #identity .identity-paper[aria-hidden=false] {
+    max-height: 200px;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  #main > #philosophy .thought-selector { flex-wrap: wrap; gap: 4px; }
+  #main > #philosophy .thought-selector button { flex: 1 1 45%; }
+}
+
+#main > section .exhibit-switch button[aria-pressed=true] {
+  border-bottom: 2px solid #a54d3d;
+  color: #984935;
+}
+#main > #map .start {
+  min-height: 44px;
+  background: #a54d3d;
+  border-color: #8d4836;
+  color: #fffaf1;
+}
+@media (max-width: 999px) {
+  #main > #map .atlas {
+    min-height: 0;
+    margin-block: 8px 0;
+  }
+  #main > #map .atlas .region .ribbon {
+    min-width: 0;
+    padding: 5px 6px;
+  }
+  #main > #map .map-head h1 {
+    font-size: clamp(21px,calc(4.5 * var(--vw, 1vw)),32px);
+    line-height: 1.26;
+  }
+  #main > #map .map-head .eyebrow { margin-block: 0 5px; }
+}
+@media (min-width: 1000px) {
+  #main > #dungeon .game-hud {
+    grid-template-columns: minmax(112px, 1fr) minmax(0, 2.7fr);
+    align-items: start;
+  }
+  #main > #dungeon .game-hud > #dungeon-art {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    width: 100%;
+    height: auto;
+    align-self: center;
+    filter: none;
+  }
+  #main > #dungeon .game-hud .hud-left { grid-column: 1; grid-row: 1; }
+  #main > #dungeon .game-hud .hud-right { grid-column: 1; grid-row: 2; }
+  #main > #dungeon .game-hud .hud-bottom { grid-column: 1 / -1; grid-row: 3; }
+}
+@media (max-width: 800px) {
+  #cats-play .cat-evidence:has(> .kicker.exhibit-inactive):has(> .contrib-title.exhibit-inactive) {
+    display: none;
+  }
+}
+.v45-journey .journey-side span::before {
+  width: 32px;
+  height: 22px;
+  background-image: url('assets/feedback-recovery/journey-arrow.svg');
+  transform: scaleX(-1);
+}
+.v45-journey [data-stage-next] span::before { transform: none; }
+@media (max-width:999px) {
+  .v45-journey .journey-side span::before { width: 24px; height: 16px; }
+}

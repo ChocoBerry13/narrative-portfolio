@@ -1,0 +1,71 @@
+/* MAP_GEOMETRY.tsv: percentage positions relative to each inline map viewBox. */
+.editorial-atlas-region[data-region="0"] {
+  --d-x: 3.400000%;
+  --d-y: 5.217391%;
+  --d-width: 28.000000%;
+  --d-height: 30.000000%;
+  --m-x: 3.571429%;
+  --m-y: 1.754386%;
+  --m-width: 44.285714%;
+  --m-height: 15.789474%;
+}
+.editorial-atlas-region[data-region="1"] {
+  --d-x: 34.500000%;
+  --d-y: 4.057971%;
+  --d-width: 26.000000%;
+  --d-height: 29.420290%;
+  --m-x: 52.142857%;
+  --m-y: 1.754386%;
+  --m-width: 44.285714%;
+  --m-height: 15.789474%;
+}
+.editorial-atlas-region[data-region="2"] {
+  --d-x: 62.200000%;
+  --d-y: 6.376812%;
+  --d-width: 35.000000%;
+  --d-height: 54.347826%;
+  --m-x: 6.000000%;
+  --m-y: 19.883041%;
+  --m-width: 88.000000%;
+  --m-height: 26.315789%;
+}
+.editorial-atlas-region[data-region="3"] {
+  --d-x: 28.000000%;
+  --d-y: 37.681159%;
+  --d-width: 31.300000%;
+  --d-height: 31.159420%;
+  --m-x: 6.000000%;
+  --m-y: 48.245614%;
+  --m-width: 88.000000%;
+  --m-height: 15.789474%;
+}
+.editorial-atlas-region[data-region="4"] {
+  --d-x: 4.100000%;
+  --d-y: 42.028986%;
+  --d-width: 21.700000%;
+  --d-height: 26.376812%;
+  --m-x: 3.428571%;
+  --m-y: 66.374269%;
+  --m-width: 44.285714%;
+  --m-height: 15.789474%;
+}
+.editorial-atlas-region[data-region="5"] {
+  --d-x: 4.600000%;
+  --d-y: 70.144928%;
+  --d-width: 28.000000%;
+  --d-height: 25.652174%;
+  --m-x: 52.285714%;
+  --m-y: 66.374269%;
+  --m-width: 44.285714%;
+  --m-height: 15.789474%;
+}
+.editorial-atlas-region[data-region="6"] {
+  --d-x: 37.000000%;
+  --d-y: 70.144928%;
+  --d-width: 31.200000%;
+  --d-height: 25.652174%;
+  --m-x: 24.285714%;
+  --m-y: 84.210526%;
+  --m-width: 51.428571%;
+  --m-height: 14.035088%;
+}

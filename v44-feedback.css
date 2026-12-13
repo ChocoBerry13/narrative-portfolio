@@ -1,0 +1,129 @@
+/* V4.4 feedback patch — first-five-screen feedback. */
+#main > :is(.v44-identity,.v44-philosophy,.who-stage) .ribbon{background:transparent url('assets/ribbon-refined.svg') center/100% 100% no-repeat;clip-path:none;filter:none;color:#604733;padding:12px 28px 16px;min-width:156px;line-height:1.2;}
+#main > .v44-map .atlas .region .ribbon{background:transparent url('assets/ribbon-refined.svg') center/100% 100% no-repeat;min-width:142px;padding:10px 22px 13px;filter:none;}
+#main > .v44-map .region-icon>span,#main > .v44-map .landmark>span{display:inline-block;max-width:100%;width:max-content;background:#fffaf0;border:1px solid #d4bda0;border-radius:5px;padding:5px 9px;color:#514238;font-size:12px;font-weight:700;line-height:1.3;box-shadow:0 2px 0 #e7d9c5;}
+#main > .v44-map .region-icon,#main > .v44-map .landmark{gap:3px}
+#main > .v44-identity .scene-head{margin-bottom:18px}
+#main > .v44-identity .identity-layout{grid-template-columns:23% minmax(0,1fr);gap:5%;align-items:start}
+#main > .v44-identity .portrait h3{font-size:27px;margin:0 0 3px}
+#main > .v44-identity .portrait p{font-size:16px;color:var(--accent);margin-bottom:15px}
+#main > .v44-identity .photo{max-width:220px;margin:0 0 10px}
+#main > .v44-identity .identity-nav{margin:0 0 14px;gap:18px}
+#main > .v44-identity .identity-nav button{border-top:0;border-bottom:1px solid var(--line);padding:8px 0 10px}
+#main > .v44-identity .identity-nav small{font-size:12px}
+#main > .v44-identity .identity-content{min-height:238px;padding-top:8px}
+#main > .v44-identity .skill-overview{gap:20px;padding:6px 0;align-items:start}
+#main > .v44-identity .skill-row{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#main > .v44-identity .skill-illustration{width:85px;height:85px;object-fit:contain}
+#main > .v44-identity .skill-row b{font-size:clamp(17px,calc(1.6 * var(--vw, 1vw)),23px)}
+#main > .v44-identity .skill-row p{font-size:15px;line-height:1.65;margin-top:7px}
+#main > .v44-identity .identity-paper{inset:0 0 auto;min-height:0}
+#main > .v44-identity .flow-link{margin:0 0 12px}
+#main > .v44-identity .metrics{padding:12px 0 0;border-bottom:0;border-top:1px solid var(--line);gap:16px}
+#main > .v44-identity .metrics strong{font-size:clamp(19px,calc(2 * var(--vw, 1vw)),27px);color:#795d4c}
+#main > .v44-identity .metrics span{font-size:12px;color:var(--muted)}
+#main > .v44-philosophy .thoughts{grid-template-columns:1.02fr .98fr;gap:12px 38px}
+#main > .v44-philosophy .thought-0{gap:9px;justify-content:flex-start}
+#main > .v44-philosophy .thought-0 .origin-quote{margin:8px 0 5px;padding:2px 0 4px 0;border:0;font-size:clamp(21px,calc(2.15 * var(--vw, 1vw)),30px);color:var(--ink);line-height:1.38;text-decoration:underline;text-decoration-color:#c48e77;text-decoration-thickness:2px;text-underline-offset:5px}
+#main > .v44-philosophy .thought-0 h3{font-size:18px;color:var(--accent);margin:10px 0 3px}
+#main > .v44-philosophy .thought-0 .thought-media img{height:190px;object-fit:contain;background:#eee6d7}
+#main > .v44-philosophy .thought-0 .thought-media{max-width:100%;margin-top:4px}
+#main > .v44-philosophy .thought-0 .thought-reveal{inset:auto 0 0;min-height:0;max-height:180px;padding:12px 16px}
+#main > .v44-philosophy .thought-0 .thought-reveal p{font-size:14px}
+#main > .v44-philosophy .thought:not(.thought-0){grid-template-columns:34% minmax(0,1fr);min-height:124px;gap:15px}
+#main > .v44-philosophy .thought:not(.thought-0) .thought-media img{height:96px}
+#main > .v44-philosophy .thought-copy h3{font-size:clamp(15px,calc(1.45 * var(--vw, 1vw)),20px)}
+#main > .v44-philosophy .thought-0 h3{font-size:18px}
+#main > .v44-philosophy .thought-copy .evidence{font-size:12px}
+#main > .v44-philosophy .read-link{margin-top:6px;font-size:12px}
+#main > .v44-philosophy .process-mark{height:96px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;color:#684d3c;background:#eee6d7;font-size:12px;font-weight:700}
+#main > .v44-philosophy .process-mark i{font-style:normal;color:var(--accent)}
+#main > .v44-philosophy .essay-emphasis{font-weight:700;border-left:2px solid #b87561;padding:5px 0 5px 15px;text-decoration:underline;text-decoration-color:#c89582;text-underline-offset:4px;text-decoration-thickness:1px;color:#38332f}
+@media(min-width:901px) and (max-height:830px) and (orientation:landscape){
+ #main > :is(.v44-identity,.v44-philosophy,.who-stage) .ribbon{padding:9px 25px 12px}
+ #main > .v44-map .atlas .region .ribbon{padding:7px 18px 10px;min-width:125px}
+ #main > .v44-map .region-icon>span,#main > .v44-map .landmark>span{padding:3px 6px;font-size:11px}
+ #main > .v44-identity .identity-content{min-height:205px}
+ #main > .v44-identity .skill-illustration{width:65px;height:65px}
+ #main > .v44-philosophy .thought-0 .thought-media img{height:150px}
+ #main > .v44-philosophy .thought:not(.thought-0){min-height:105px}
+ #main > .v44-philosophy .thought:not(.thought-0) .thought-media img,#main > .v44-philosophy .process-mark{height:77px}
+}
+@media(max-width:900px),(orientation:portrait){
+ #main > :is(.v44-identity,.v44-philosophy,.who-stage) .ribbon,#main > .v44-map .atlas .region .ribbon{padding:8px 19px 11px;min-width:120px}
+ #main > .v44-map .region-icon>span,#main > .v44-map .landmark>span{font-size:11px;padding:3px 5px}
+ #main > .v44-identity .identity-layout{display:block}
+ #main > .v44-identity .portrait h3{grid-column:2;grid-row:1;margin:0}
+ #main > .v44-identity .portrait p{grid-column:2;grid-row:2;margin:0}
+ #main > .v44-identity .photo{grid-row:1/4;grid-column:1;width:100%;margin:0}
+ #main > .v44-identity .identity-nav{grid-template-columns:1fr 1fr}
+ #main > .v44-identity .skill-row{flex-direction:row;align-items:center;gap:12px}
+ #main > .v44-identity .skill-illustration{width:62px;height:62px}
+ #main > .v44-identity .identity-content{min-height:0}
+ #main > .v44-identity .identity-paper{position:relative;inset:auto}
+ #main > .v44-identity .metrics strong{font-size:20px}
+ #main > .v44-philosophy .thought-0 .thought-media img{height:185px}
+ #main > .v44-philosophy .thought-0 .thought-reveal{position:relative;max-height:none}
+ #main > .v44-philosophy .thought-0 .thought-copy{order:0}
+ #main > .v44-philosophy .thought-0 .thought-media{order:1}
+ #main > .v44-philosophy .thought-0 .thought-reveal{order:2}
+ #main > .v44-philosophy .thought:not(.thought-0){min-height:0}
+}
+
+#main > .v44-philosophy .thought-0 .evidence{display:none}
+@media(max-width:900px),(orientation:portrait){
+ #main > .v44-map .r-identity{top:1.5%}#main > .v44-map .r-philosophy{top:2.5%}
+ #main > .v44-map .r-works{top:23%}#main > .v44-map .r-creative{top:44%}
+ #main > .v44-map .r-professional{top:65%}#main > .v44-map .r-player{top:69%}#main > .v44-map .r-archive{top:85%}
+ #main > .v44-map .atlas .region .ribbon{min-width:112px;padding:6px 17px 9px}
+ #main > .v44-map .region-icon img,#main > .v44-map .landmark img{width:clamp(62px,calc(18 * var(--vw, 1vw)),93px);height:clamp(62px,calc(18 * var(--vw, 1vw)),93px)}
+ #main > .v44-map .region-icon>span,#main > .v44-map .landmark>span{font-size:10.5px}
+}
+
+#main > .v44-identity .portrait .v44-profile-link { position:static; }
+#main > .who-stage .ribbon { background-color:transparent; }
+#who .emotion-reply { font-size:12px; line-height:1.45; color:var(--muted); margin:2px 0 0; }
+#who .emotion-source { font-size:11px; color:var(--muted); }
+#who :is(.emotion-reply,.emotion-source):empty { display:none; }
+#who-design .name-secondary { font-size:12px; line-height:1.5; margin-top:5px; color:var(--muted); }
+#who .reveal-note { min-height:0; padding:7px 10px; font-size:14px; line-height:1.45; }
+#who .roleline { margin-top:8px; }
+#who .claim { font-size:clamp(22px,calc(2.4 * var(--vw, 1vw)),34px); line-height:1.28; }
+#who .right-copy { gap:6px; }
+#who .dialogue .line { font-size:clamp(14px,calc(1.35 * var(--vw, 1vw)),20px); line-height:1.45; }
+#who .nameflow button { min-width:70px; }
+#who #emotion-spoiler { font-size:12px; margin:0 0 0 .5em; }
+@media(max-width:900px),(orientation:portrait) {
+  #main > .v44-identity .portrait .v44-profile-link { grid-column:2; margin:0; }
+  #who .claim { font-size:25px; }
+  #who .nameflow button { min-width:0; }
+}
+
+#main > .v44-philosophy .thought-0 .thought-media { width:100%; max-width:480px; }
+#main > .v44-philosophy .thought-0 .thought-media img { object-fit:cover; object-position:center 76%; }
+@media(min-width:901px) and (max-height:830px) and (orientation:landscape) {
+  #main > .v44-philosophy .thought-0 .thought-media { max-width:370px; }
+}
+@media(max-width:480px) {
+  #main > .v44-philosophy .thought-0 .thought-media img { object-fit:contain; }
+}
+@media(max-width:430px) {
+  #main > .v44-map .atlas { min-height:calc(calc(130 * var(--vw, 1vw)) + 310px); }
+  #main > .v44-map .r-archive { top:83%; }
+  #main > .v44-map .r-player { top:67%; }
+}
+@media(min-width:901px) and (max-height:790px) and (orientation:landscape) {
+  #main > #who .right-copy { gap:2px; padding-block:2px; }
+  #main > #who .right-copy .eyebrow { margin-bottom:3px; }
+  #main > #who .vn-screen { max-height:223px; }
+  #main > #who .who-bottom > .read-link { margin-top:0; }
+  #main > #who .right-copy .claim { margin:3px 0 5px; font-size:26px; }
+  #main > #who .reveal-note { margin-top:3px; }
+  #main > #who .roleline { margin-top:4px; line-height:1.4; }
+  #main > #who .who-bottom { padding-block:3px; }
+  #main > #who .fold { margin-top:7px; }
+}
+@media(max-width:350px) {
+  #main > .v44-map .r-player { top:65%; }
+  #main > .v44-map .r-archive { top:83.5%; }
+}

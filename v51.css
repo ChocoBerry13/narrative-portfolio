@@ -1,0 +1,167 @@
+/* V5.1 painted UI layer. Load last, after existing book.css. */
+:root{--v51-ink:#392c24;--v51-rust:#a54d3d;--book-side:158px;--book-pad:clamp(14px,calc(1.5 * var(--vw, 1vw)),25px)}
+html body.book-study.book-v51{background:#eee6d9;color:var(--v51-ink);padding-inline:12px}
+
+html body.book-study.book-v51 main>.polish-stage:not([hidden]){padding:6px var(--book-pad) 8px!important;gap:7px!important;min-width:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable}
+.book-v51 .v51-titleband{width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,29%);align-items:center;gap:10px;flex:none;grid-column:1/-1;align-self:stretch;margin-bottom:4px}
+html body.book-study.book-v51 main .book-ribbon{font-size:clamp(28px,calc(2.5 * var(--vw, 1vw)),36px)!important;line-height:1.15;letter-spacing:-.035em;color:#fff8ec;background:url('assets/book51/ribbon.png') center/100% 100% no-repeat;min-height:60px;width:fit-content;max-width:100%;padding:10px 48px 15px!important;justify-content:center;margin:0!important;text-align:center;align-self:center;gap:8px;white-space:normal;flex:none;text-shadow:0 1px #75362655}
+.book-v51 .book-chapter-no{color:#fff1d9;font-size:.66em;white-space:nowrap}.book-v51 .book-chapter-title{overflow-wrap:break-word;word-break:keep-all}
+.book-v51 .v51-memo{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;min-height:62px;padding:13px 15px 8px;background:url('assets/book51/memo-wide.png') center/100% 100% no-repeat;color:#503b25;line-height:1.3;transform:none;pointer-events:none;text-align:left}
+.book-v51 .v51-memo-kicker{font-size:11px;font-weight:700;color:#8a5738}.book-v51 .v51-memo strong{font-size:14px;font-weight:700;word-break:keep-all;overflow-wrap:anywhere;line-height:1.38}
+.book-v51 .book-index{padding:2px 0 3px;gap:3px;scrollbar-width:thin}.book-v51 .book-index-caption{padding:0 8px 2px;font-size:11px;color:#74583e}.book-v51 .book-chapters{gap:3px}
+.book-v51 .book-tab,.book-v51 .book-mobile .book-tab{position:relative;display:block;min-height:44px;height:44px;min-width:0;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0 9px 0 -1px;padding:0!important;background:var(--v51-normal) center/100% 100% no-repeat!important;transition:transform .15s ease;flex:none}
+.book-v51 .book-tab:is(:hover,:focus-visible){background-image:var(--v51-hover)!important;transform:translateX(3px)}.book-v51 .book-tab.active,.book-v51 .book-tab[aria-current=location]{background-image:var(--v51-active)!important;transform:translateX(6px)}
+.book-v51 .book-tab span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.book-v51 .book-tab:focus-visible,.book-v51 .v51-index-arrow:focus-visible{outline:2px solid #7d402e;outline-offset:-2px}
+.book-v51 .book-subpages{margin-left:6px;padding-left:8px;gap:0}.book-v51 .book-subpages a{font-size:12px;line-height:1.35;min-height:24px;padding:3px 5px;color:#584631}.book-v51 .book-subpages a[aria-current=page]{font-weight:800;color:#8f3b2c;background:#f4e1ce}
+html body.book-study.book-v51 .journey{padding-top:5px!important;min-height:53px}
+html body.book-study.book-v51 main>.polish-stage :is(.head,.who-head,.scene-head,.heading,.map-head) :is(h1,h2){font-size:clamp(20px,calc(1.85 * var(--vw, 1vw)),25px)!important;line-height:1.3;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+html body.book-study.book-v51 main>.polish-stage :is(.head,.who-head,.scene-head,.heading) :is(p,.lead,.meta){font-size:14px;line-height:1.5}
+.book-v51 main :is(p,li,.meta,.lead,figcaption,.role,.card-copy,.case-body,.thought-copy,.questdetail){word-break:keep-all;overflow-wrap:anywhere;min-width:0}.book-v51 main :is(p,li){line-height:1.5}.book-v51 main :is(ul,ol){padding-inline-start:1.45em;text-indent:0}.book-v51 main li{padding-inline-start:.1em}.book-v51 main :is(.doc-chip,.primary,.secondary,.textlink){min-height:44px;white-space:normal;line-height:1.3}
+/* Fix actual V5.0 defects: auto-sized content, no overlap of grid rows. */
+.book-v51 #philosophy .thoughts{grid-auto-rows:auto!important;grid-template-rows:auto auto!important;align-content:start;flex:none!important;min-height:max-content!important}.book-v51 #philosophy:not(.case-open) .thought{min-height:max-content!important;align-content:start!important;align-items:start;grid-template-columns:minmax(100px,34%) minmax(0,1fr);height:auto!important}.book-v51 #philosophy .thought-copy{position:static!important;min-width:0;max-height:none;height:auto!important;overflow:visible!important;line-height:1.45}.book-v51 #philosophy .thought h3{font-size:16px;line-height:1.4;margin:4px 0}.book-v51 #philosophy.case-open .thought{height:auto!important;min-height:max-content;grid-template-rows:auto auto!important}.book-v51 #philosophy.case-open .thoughts{display:block;min-height:max-content!important}
+.book-v51 #works .hub-groups{flex:none!important;min-height:max-content!important;align-items:start;gap:14px}.book-v51 #works .work-summary{min-width:0;min-height:max-content;height:auto;overflow:visible;gap:4px}.book-v51 #works .work-summary .cover-btn{width:100%;max-width:none;aspect-ratio:16/9;max-height:none}.book-v51 #works .work-summary .cover{height:100%;width:100%;object-fit:contain;aspect-ratio:16/9}.book-v51 #works .work-summary h2{min-height:0;margin:0;font-size:18px;line-height:1.25}.book-v51 #works .work-summary .refine-work-title{min-height:36px;line-height:1.3;font-size:inherit;word-break:keep-all}.book-v51 #works .work-summary .role{min-height:0;font-size:13px;line-height:1.35}.book-v51 #works .work-summary p{min-height:0;font-size:13px;line-height:1.45}.book-v51 #works .hub-note{flex:none;min-height:52px}
+.book-v51 #who-design #inspect-photo{width:100%!important;max-width:100%;background:transparent}.book-v51 #who-design #inspect-photo img{width:100%;height:auto;aspect-ratio:16/9;max-height:none!important;object-fit:contain;display:block}.book-v51 #who-design .clue-figure{margin:5px 0}.book-v51 #who-design #inspect-photo .inspect-cue{padding:5px;line-height:1.3}
+/* Character area: separate grid cells, not text on heads. */
+html body.book-study.book-v51 main>#dawn .vn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto minmax(145px,1fr) auto;min-height:244px;height:auto!important;flex:1 0 244px;gap:3px 6px;padding:6px 10px;align-items:end;overflow:visible;isolation:isolate}
+.book-v51 #dawn .vn :is(.standing,.vntag,.dialogue,.quest-hud){position:relative!important;inset:auto!important;margin:0!important;transform:none!important;min-width:0;max-width:none!important;z-index:1}
+.book-v51 #dawn .vn .vntag{grid-row:1;justify-self:center;align-self:start;text-align:center;font-size:12px;line-height:1.3;white-space:normal;padding:3px 6px}.book-v51 #dawn .vn .vntag.l{grid-column:1}.book-v51 #dawn .vn .vntag.r{grid-column:3}
+.book-v51 #dawn .vn .standing{grid-row:2;align-self:stretch;width:100%!important;height:100%!important;min-height:0;display:flex;align-items:end;justify-content:center;padding:0;border:none;background:none}.book-v51 #dawn .vn .standing.left{grid-column:1}.book-v51 #dawn .vn .standing.right{grid-column:3}.book-v51 #dawn .vn .standing img{height:100%;max-height:clamp(145px,calc(26 * var(--vh, 1vh)),255px);width:100%;object-fit:contain;object-position:center bottom}
+html body.book-study.book-v51 main>#dawn .vn .dialogue,html body.book-study.book-v51 main>#dawn .vn .dialogue[data-side=right]{grid-column:2;grid-row:2;align-self:center;width:100%;min-width:0;max-width:none!important;max-height:none;inset:auto!important;font-size:14px;padding:7px 10px;overflow:visible;white-space:normal;line-height:1.45}.book-v51 #dawn .vn .dialogue span{font-size:14px;line-height:1.45;white-space:normal;overflow:visible;max-height:none;word-break:keep-all}
+.book-v51 #dawn .vn .quest-hud{grid-column:2;grid-row:3;width:100%;padding:4px 6px;align-self:end;justify-self:center;font-size:12px}.book-v51 #dawn .vn .quest-hud b{font-size:12px;line-height:1.35}.book-v51 #dawn .vn .quest-accept{min-height:32px;font-size:13px}.book-v51 #dawn .character-scroll{flex:none;min-height:max-content;max-height:none;overflow:visible}
+.book-v51 #dawn-quests .questpath{flex:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:4px 0}.book-v51 #dawn-quests .questpoint{min-height:76px;height:auto;word-break:keep-all;overflow-wrap:anywhere;align-content:center}.book-v51 #dawn-quests .questpoint :is(b,strong,small,span){line-height:1.35;white-space:normal}
+@media(min-width:801px) and (max-height:760px){.book-v51 .book-index .book-tab{height:40px;min-height:40px}.book-v51 .book-subpages a{font-size:12px;min-height:22px;padding:2px 4px}.book-v51 .v51-titleband{grid-template-columns:minmax(0,1fr) minmax(200px,26%)}html body.book-study.book-v51 main .book-ribbon{font-size:29px!important;min-height:53px;padding:8px 39px 12px!important}.book-v51 .v51-memo{min-height:54px;padding:11px 12px 6px}.book-v51 .v51-memo strong{font-size:13px}.book-v51 #works .cover-btn{max-height:145px}.book-v51 #dawn .vn .standing img{max-height:170px}}
+@media(max-width:800px){
+ :root{--book-side:0px;--book-pad:8px}.book-v51 .v51-mobile-index{display:grid;grid-template-columns:26px minmax(0,1fr) 26px;gap:2px;align-items:center}.book-v51 .v51-index-arrow{min-width:26px;min-height:44px;background:#f7eddb;border:1px solid #c4a984;border-radius:5px;color:#79543b;font-size:23px;font-weight:700;padding:0}.book-v51 .book-mobile .book-chapters{gap:3px;padding:0 0 2px;scrollbar-width:thin}.book-v51 .book-mobile .book-tab{width:142px;height:44px;min-height:44px;margin:0;transform:none!important}.book-v51 .book-mobile-subpages a{font-size:13px;min-height:40px;white-space:nowrap}
+ html body.book-study.book-v51{padding-inline:4px}html body.book-study.book-v51 main>.polish-stage:not([hidden]){padding:6px 8px 8px!important;gap:6px!important}
+ .book-v51 .v51-titleband{display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin-bottom:1px}html body.book-study.book-v51 main .book-ribbon{font-size:24px!important;min-height:48px;width:fit-content;max-width:100%;padding:8px 32px 12px!important;align-self:flex-start;line-height:1.2}
+ .book-v51 .v51-memo{min-height:44px;padding:9px 12px 5px;width:100%;display:flex;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:7px}.book-v51 .v51-memo-kicker{white-space:nowrap;font-size:11px}.book-v51 .v51-memo strong{font-size:12px;line-height:1.35}
+ html body.book-study.book-v51 main>.polish-stage :is(.head,.who-head,.scene-head,.heading,.map-head) :is(h1,h2){font-size:19px!important;line-height:1.33}html body.book-study.book-v51 main>.polish-stage :is(.head,.who-head,.scene-head,.heading) :is(p,.lead,.meta){font-size:13px;line-height:1.5}
+ .book-v51 #philosophy .thoughts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px}.book-v51 #philosophy:not(.case-open) .thought{display:flex!important;flex-direction:column;min-height:0!important;align-items:stretch;gap:5px;overflow:visible;position:relative;padding:5px 0}.book-v51 #philosophy .thought-media img,.book-v51 #philosophy .process-mark{height:72px;max-height:72px;width:100%;object-fit:contain}.book-v51 #philosophy .thought h3{font-size:14px;line-height:1.4}.book-v51 #philosophy .thought-selector{gap:3px 8px}.book-v51 #philosophy .thought-selector button{min-height:38px;font-size:13px}.book-v51 #philosophy.case-open .thought{display:grid!important;grid-template-columns:minmax(75px,30%) minmax(0,1fr);height:auto!important}.book-v51 #philosophy.case-open .thought-reveal{grid-column:1/-1;grid-row:2}
+ .book-v51 #works .hub-groups{gap:6px!important}.book-v51 #works .work-summary .cover-btn{height:77px;max-height:77px;aspect-ratio:16/9}.book-v51 #works .work-summary h2{font-size:15px}.book-v51 #works .work-summary .refine-work-title{min-height:34px}.book-v51 #works .work-summary .role{font-size:12px}.book-v51 #works .work-summary p{font-size:12px;line-height:1.4}.book-v51 #works .work-summary .meta,.book-v51 #works .work-summary small{font-size:11px;line-height:1.3}.book-v51 #works .section-label{margin:0 0 3px}.book-v51 #works .hub-note{min-height:44px}
+ html body.book-study.book-v51 main>#dawn .vn{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 130px auto auto;flex:none;min-height:0;gap:4px 6px;padding:6px}.book-v51 #dawn .vn .vntag.l{grid-column:1}.book-v51 #dawn .vn .vntag.r{grid-column:2}.book-v51 #dawn .vn .standing.right{grid-column:2}.book-v51 #dawn .vn .standing img{max-height:130px}.book-v51 #dawn .vn .vntag{font-size:11px}.book-v51 #dawn .vn .dialogue,html body.book-study.book-v51 main>#dawn .vn .dialogue[data-side=right]{grid-column:1/-1;grid-row:3;padding:6px 9px;font-size:13px}.book-v51 #dawn .vn .dialogue span{font-size:13px}.book-v51 #dawn .vn .dialogue::before{display:none}.book-v51 #dawn .vn .quest-hud{grid-column:1/-1;grid-row:4;width:100%;display:flex;gap:5px;align-items:center;justify-content:space-between}.book-v51 #dawn .vn .quest-accept{min-height:38px}.book-v51 #dawn .vn .quest-hud b{font-size:11px}
+ .book-v51 #dawn-quests .questpoint{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:88px;padding:6px 3px!important;text-align:center;gap:3px}.book-v51 #dawn-quests .questpoint :is(b,strong){font-size:13px!important}.book-v51 #dawn-quests .questpoint :is(small,span){font-size:11px!important;line-height:1.4}}
+@media(max-width:359px),(max-height:600px){.book-v51 .v51-titleband{grid-template-columns:1fr}.book-v51 .v51-memo{min-height:44px}.book-v51 .book-index .book-tab{min-height:44px}html body.book-study.book-v51>main{overflow:auto}}
+@media(prefers-reduced-motion:reduce){.book-v51 .book-tab{transition:none}}
+/* visual QA pass 2: no footer collision, no absolute speech over art, fixed summary slots. */
+.book-v51 .v51-dawn-tabs,.book-v51 .v51-work-source{display:none}
+@media(min-width:801px) and (max-height:760px){
+ html body.book-study.book-v51 main>#dawn .vn{min-height:207px;flex:1 0 207px;grid-template-rows:auto minmax(113px,1fr) auto;padding-block:3px}
+ .book-v51 #dawn .vn .standing img{max-height:140px}.book-v51 #dawn .vn .quest-hud{padding-block:2px}.book-v51 #dawn .vn .quest-accept{min-height:28px}
+ .book-v51 #player-social .social-grid{overflow:auto;min-height:0}.book-v51 #player-social .bottom-note{flex:none;margin-top:0}
+}
+@media(max-width:800px){
+ .book-v51 #philosophy .process-mark{display:flex;flex-direction:column;justify-content:center;gap:0!important;padding:2px!important;min-height:0;font-size:11px;line-height:1.12}.book-v51 #philosophy .process-mark :is(span,i){font-size:11px;line-height:1.1;margin:0!important;padding:0!important}
+ .book-v51 #works.v51-work-source-ready .work-summary>:is(p,small,.meta){display:none!important}.book-v51 #works .v51-work-source{display:block;font-size:12px;line-height:1.4;margin-top:4px;color:#67523d}.book-v51 #works .hub-note .note-main{min-width:0;overflow:visible}.book-v51 #works .hub-note{align-items:start;min-height:0;gap:6px}.book-v51 #works .work-summary .role{min-height:2.7em}.book-v51 #works .section-label small{font-size:10px}
+ .book-v51 .v51-dawn-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:none}.book-v51 .v51-dawn-tabs button{min-height:38px;font-size:14px;font-weight:700;color:#715a46;border:0;border-bottom:1px solid #cdb79e;background:transparent}.book-v51 .v51-dawn-tabs button[aria-pressed=true]{color:#9d4232;border-bottom:2px solid #a54d3d}
+ .book-v51 #dawn[data-v51-dawn=npc] .dawnintro{display:none!important}.book-v51 #dawn[data-v51-dawn=analysis] .vn{display:none!important}
+ html body.book-study.book-v51 main>#dawn .vn{grid-template-rows:auto 128px auto auto;min-height:0!important;height:auto!important;flex:none}
+ html body.book-study.book-v51 main>#dawn .vn .dialogue,html body.book-study.book-v51 main>#dawn .vn .dialogue[data-side=right]{grid-column:1/-1;grid-row:3;position:relative!important;align-self:stretch;inset:auto!important;max-width:none!important;width:100%;padding:6px 8px;font-size:13px;transform:none!important}
+ html body.book-study.book-v51 main>#dawn .vn .quest-hud{grid-row:4;grid-column:1/-1;position:relative!important;inset:auto!important}
+ .book-v51 #dawn .character-scroll{min-height:0;overflow:visible;max-height:none}.book-v51 #dawn #character-note{grid-template-columns:40px minmax(0,1fr);gap:4px 7px}.book-v51 #dawn #character-note p{grid-column:2;font-size:13px;line-height:1.4;margin:0}.book-v51 #dawn #character-note img{grid-row:1/3;max-height:60px}
+ html body.book-study.book-v51 main>#dungeon .dungeon-main{flex:none!important;min-height:max-content!important;overflow:visible!important}.book-v51 #dungeon .dungeon-left{min-height:max-content!important;overflow:visible!important;display:flex;flex-direction:column;gap:4px}.book-v51 #dungeon .game-hud{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;height:auto!important;min-height:0!important;gap:4px;padding:4px}.book-v51 #dungeon .hud-left,.book-v51 #dungeon .hud-right{grid-row:1;min-height:0!important;padding:3px 5px!important;line-height:1.2;font-size:11px}.book-v51 #dungeon .hud-left{grid-column:1}.book-v51 #dungeon .hud-right{grid-column:2;display:flex;flex-wrap:wrap;align-content:center;gap:2px 5px}.book-v51 #dungeon .hud-right small{width:100%}.book-v51 #dungeon #dungeon-art{grid-row:2;grid-column:1/-1;width:100%;height:115px!important;max-height:115px;object-fit:contain}.book-v51 #dungeon .hud-bottom{grid-row:3;grid-column:1/-1;position:static!important;line-height:1.2;font-size:11px;min-height:0!important;padding:3px}.book-v51 #dungeon .loop{flex:none;min-height:0;margin:3px 0}.book-v51 #dungeon .loop-step{min-height:44px}.book-v51 #dungeon .loop-caption{min-height:0;margin:2px 0;font-size:12px;line-height:1.4}.book-v51 #dungeon .docbar{position:static!important;flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:3px 0}.book-v51 #dungeon .docbar small{flex-basis:100%;line-height:1.35;font-size:11px}
+}
+.book-v51 .v51-dawn-scope{display:none}
+@media(max-width:800px){
+ .book-v51 #dawn[data-v51-dawn=npc] .head{display:none!important}.book-v51 #dawn[data-v51-dawn=npc] .v51-dawn-scope{display:block;margin:1px 0;color:#914b39;font-size:13px;font-weight:700;line-height:1.3}
+ .book-v51 #dawn[data-v51-dawn=analysis] .v51-dawn-scope{display:none}
+ .book-v51 #dawn .vn .quest-accept{min-height:38px}
+ .book-v51 #identity .portrait{margin:0;gap:0 10px}.book-v51 #identity .portrait .photo{max-width:70px}.book-v51 #identity .identity-layout{gap:5px!important}.book-v51 #identity .identity-main{gap:4px!important}.book-v51 #identity .skill-row{padding-block:3px;min-height:53px}.book-v51 #identity .metrics{padding-top:4px;gap:4px}.book-v51 #identity .metrics .metric{min-height:40px}
+ .book-v51 #dungeon .scene-head{padding-bottom:0!important;margin-bottom:0!important;gap:3px!important}.book-v51 #dungeon .stage06-tabs{margin-block:0!important;padding-block:0!important}.book-v51 #dungeon .stage06-tabs button{min-height:38px}
+ .book-v51 #dungeon .game-hud{grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto auto auto;align-items:stretch}.book-v51 #dungeon .hud-left{grid-column:1;grid-row:1}.book-v51 #dungeon .hud-right{grid-column:1;grid-row:2;display:block}.book-v51 #dungeon #dungeon-art{grid-column:2;grid-row:1/3;max-height:145px;height:auto!important;aspect-ratio:16/9;align-self:center}.book-v51 #dungeon .hud-bottom{grid-row:3;grid-column:1/-1}.book-v51 #dungeon .hud-left,.book-v51 #dungeon .hud-right{padding:3px 4px!important;font-size:11px}.book-v51 #dungeon .hud-left small,.book-v51 #dungeon .hud-right small{font-size:10px}.book-v51 #dungeon .docbar{padding-block:0}
+}
+
+/* Operating V5.0 integration: retain the original evidence modal and the single router. */
+@media(max-width:800px){
+ .book-v51 #works .v51-work-source{flex:none;min-width:0;overflow-wrap:anywhere;padding:4px 8px;border-left:2px solid var(--v51-rust);}
+ .book-v51 #works .refine-work-title,.book-v51 .v51-dawn-tabs button,.book-v51 #dawn .vn .quest-accept{min-height:44px;}
+ .book-v51 .book-mobile-subpages a{min-height:44px;}
+}
+.book-v51 .v51-index-arrow{min-width:26px;min-height:44px;}
+@media(prefers-reduced-motion:reduce){.book-v51 .book-tab{transition:none!important;}}
+
+/* Match the reference layout where the production scene selectors have higher specificity. */
+html body.book-study.book-v51 #main > #dawn .vn {
+  height: max-content!important;
+  min-height: max-content!important;
+  max-height: none;
+  flex: 0 0 auto;
+}
+html body.book-study.book-v51 #main > #dawn .vn .dialogue {
+  min-height: max-content;
+  height: auto;
+}
+@media (max-width: 800px) {
+  html body.book-study.book-v51 #main > #dawn .vn {
+    grid-template-rows: auto 128px max-content max-content;
+  }
+  .book-v51 #main > #dawn[data-v51-dawn=analysis] .character-scroll { display: none; }
+  .book-v51 #main > #dawn .character-scroll {
+    height: auto;
+    min-height: max-content;
+    max-height: none;
+    overflow: visible;
+  }
+  .book-v51 #main > #dungeon .game-hud {
+    grid-template-columns: 92px minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+  }
+  .book-v51 #main > #dungeon .game-hud .hud-right { grid-area: 2 / 1; }
+  .book-v51 #main > #dungeon .game-hud > #dungeon-art {
+    grid-area: 1 / 2 / 3 / 3;
+    width: 100%;
+    max-height: 145px;
+  }
+  .book-v51 #main > #works .work-summary .refine-work-title { min-height: 44px; }
+  .book-v51 #main > #dungeon .exhibit-switch button { min-height: 44px; }
+}
+
+@media (max-width: 280px) {
+  html body.book-study.book-v51 #main .book-ribbon {
+    min-width: 0;
+    padding-inline: 17px!important;
+  }
+  .book-v51 #main .book-ribbon .book-chapter-title { overflow-wrap: anywhere; }
+  .book-v51 #main :is(.exhibit-switch,.refine-bot-views) { flex-wrap: wrap; }
+  .book-v51 #main :is(.exhibit-switch,.refine-bot-views) > button {
+    min-width: 0;
+    min-height: 44px;
+    white-space: normal;
+  }
+  .book-v51 #main :is(#tarot,#bot,#story) .page {
+    width: 100%;
+    padding-inline: 0;
+    min-width: 0;
+  }
+  .book-v51 #main #bot .bot-stage { width: 100%; min-width: 0; }
+  .book-v51 #main #story #cast small { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (max-width: 280px) {
+  .book-v51 #main #works .work-summary .refine-work-title {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  .book-v51 #main #cats-play .contrib-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+/* Keep the full story card in the book scroller, including its lower action row. */
+.book-v51 #main > #story .page {
+  height: auto;
+  min-height: 100%;
+  flex: none;
+}
+.book-v51 #main > #story .story-layout {
+  min-height: max-content;
+  flex: none;
+}
+@media (max-width: 280px) {
+  .book-v51 #main > #cats-play .cat-modes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .book-v51 #main > #cats-play .cat-modes button {
+    min-width: 0;
+    padding-inline: 1px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,51 @@
+/* Stage 1: shared geometry, preserve genre-specific internal layouts. */
+html[data-v44-current] #main{width:min(100%,1440px);max-width:none;margin-inline:auto}
+html:not(.fixed-stage) #main > section[data-v44]{box-sizing:border-box;width:100%;max-width:none;margin-inline:0;padding:clamp(24px,calc(3 * var(--vw, 1vw)),44px) clamp(18px,calc(4 * var(--vw, 1vw)),64px) 40px;min-height:calc(calc(100 * var(--vh, 1svh)) - var(--v45-head,64px) - var(--v45-foot,76px));height:auto;overflow:visible;scroll-margin-top:var(--v45-head,64px)}
+#main > section[data-v44] > :is(.page,.scene-head,.head,.who-head,.map-head,.identity-layout,.thoughts,.hub-groups,.who-grid,.clue-grid,.catslayout,.dungeon-main,.library,.game-grid,.work-grid,.social-grid,.cat-grid,.questpath,.questdetail,.vn){width:100%;max-width:none;min-width:0;margin-inline:0;box-sizing:border-box}
+#main > section[data-v44] > *{min-width:0}
+#main > section[data-v44] .page{height:auto;overflow:visible}
+#main > section[data-v44] :is(h1,h2){text-wrap:balance;overflow-wrap:break-word}
+#main > section[data-v44] :is(.scene-head,.head,.who-head,.page > header) :is(h1,h2){font-size:clamp(28px,calc(3 * var(--vw, 1vw)),42px);line-height:1.24}
+#main > .stage-current > :is(.scene-head,.map-head,.head,.intro,.who-head){animation:none}
+@media(max-width:600px){html:not(.fixed-stage) #main > section[data-v44]{padding:24px 18px 32px;min-height:auto}}
+@media(prefers-reduced-motion:reduce){#main *, .v45-journey *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Shared navigation: keep destination labels visible, not icon-only. */
+.v45-journey .journey-side{min-height:44px;gap:4px;align-items:center}
+.v45-journey .journey-side::before{content:"";display:block;width:32px;height:20px;background:url('assets/v46/arrow.svg') center/contain no-repeat;flex:none}
+.v45-journey [data-stage-next]::before{transform:scaleX(-1)}
+.v45-journey .compass img{width:38px;height:38px;object-fit:contain}
+#map .start{background:linear-gradient(#fff1d8,#e5c7a0);border:1px solid #a78459;border-radius:5px;padding:10px 24px;color:#67482e;font-weight:700;min-height:44px}
+#map .landmark img,#map .region-icon img{transition:transform .18s ease,filter .18s ease}
+#map :is(.landmark,.region-icon):is(:hover,:focus-visible) img{transform:translateY(-4px) scale(1.05);filter:drop-shadow(0 3px 2px #79563744)}
+#pdf-viewport img{max-width:none;max-height:none}
+#pdf-reader .reader-zoom{flex-wrap:wrap;justify-content:center}
+#pdf-reader .reader-zoom button[aria-pressed=true]{background:#ead5b1;color:#67482e;border-color:#a78459}
+:where(button,a,[role=button]):focus-visible{outline:2px solid #a95743;outline-offset:3px}
+@media(max-width:600px){.v45-journey .journey-side::before{width:20px}.v45-journey .compass img{width:30px;height:30px}#pdf-reader .reader-tools{flex-wrap:wrap}}
+
+/* Stage 2: preserve original copy, improve reading hierarchy. */
+#identity .skill-row{display:flex;align-items:center;gap:16px;min-width:0}
+#identity .skill-row .skill-illustration{width:clamp(64px,calc(8 * var(--vw, 1vw)),110px);height:clamp(64px,calc(8 * var(--vw, 1vw)),110px);object-fit:contain;flex:none}
+#identity .identity-nav .topic{position:relative;padding-right:24px}
+#identity .expand-mark{position:absolute;right:6px;top:5px;color:#a95743;font-weight:bold}
+#identity .topic[aria-expanded=true] .expand-mark{transform:rotate(45deg)}
+#identity .essay-edge{display:flex;width:max-content;margin:12px 0 0 auto}
+#main #philosophy .thought-reveal{position:relative;inset:auto;grid-column:1/-1;max-height:none;padding:12px;box-sizing:border-box}
+#philosophy .thought-actions{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+#philosophy .thought-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px;background:#efe1c9;border-radius:5px;line-height:1.5}
+#philosophy .flow-node{padding:5px 8px;background:#fffaf0;border:1px solid #c5aa86;border-radius:4px}
+#philosophy .flow-arrow{color:#a95743}
+#philosophy .thought-media{cursor:pointer}
+@media(max-width:600px){#identity .skill-row .skill-illustration{width:64px;height:64px}#philosophy .thought-flow{font-size:13px}}
+
+@media (max-width:360px) {
+  #main > :is(#who-design,#cats-play,#player-social) .ribbon {
+    box-sizing:border-box;
+    min-width:0;
+    max-width:100%;
+    padding-inline:16px;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+}

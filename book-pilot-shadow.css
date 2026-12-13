@@ -1,0 +1,554 @@
+/* V53 보조 사실 메모지 (folio 셰도 DOM 내부)
+   용도: 원문 모달 삭제 후 남길 작은 보조 사실. 한 면에 1~2개까지
+   구분: 페이지 강조용 노란 메모(넓은 노란 종이·장 상단)와 달리 작은 하늘색 쪽지 + 압정, 본문 옆에 붙임 */
+.memo-note {
+  position: relative;
+  display: inline-grid;
+  gap: 1px;
+  max-width: 260px;
+  margin: 4px 0 0;
+  padding: 9px 12px 7px;
+  background: #e3eef3;
+  background-image: linear-gradient(transparent 0 21px, rgba(90, 130, 150, .18) 21px 22px);
+  background-size: 100% 22px;
+  border: 1px solid #b9cfd9;
+  box-shadow: 1px 3px 5px rgba(60, 70, 80, .2);
+  color: #2f4752;
+  transform: rotate(-1.5deg);
+  text-align: left;
+  line-height: 1.4;
+}
+.memo-note::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 14px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e27b62, #a3341f);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+}
+.memo-note small {
+  font-family: "BP Hand", cursive;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: #4f7384;
+}
+.memo-note span {
+  font-size: 14px;
+  font-weight: 700;
+  word-break: keep-all;
+}
+/* 게임 경험 MMORPG 대표 수치 옆 */
+.mmo-hero .memo-note { margin: 6px 0 0 6px; transform: rotate(1.5deg); }
+@media (max-width: 600px) {
+  .memo-note { max-width: none; transform: none; }
+}
+
+/* 전체 장 확산(2026-12-13 승인): 마스킹테이프 장 제목 + 3:2 강조 쪽지. PC 901px 이상만 */
+@font-face {
+  font-family: "BP Hand";
+  src: url("assets/fonts/Nanum_Pen_Script/NanumPenScript-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@media (min-width: 901px) {
+  .folio .top { position: relative !important; display: block !important; min-height: 74px; border: 0 !important; }
+  .folio .top > .ribbon {
+    display: inline-block !important;
+    width: auto !important; height: auto !important; min-height: 0 !important;
+    margin: 4px 0 0 4px !important;
+    padding: 6px 36px 4px 30px !important;
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0 10px, rgba(255, 255, 255, .18) 10px 11px),
+      rgba(226, 200, 140, .9) !important;
+    border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+    clip-path: polygon(0 6%, 2% 0, 4% 9%, 6% 1%, 94% 0, 96% 8%, 98% 0, 100% 7%, 99% 50%, 100% 93%, 98% 100%, 96% 92%, 94% 100%, 6% 99%, 4% 91%, 2% 100%, 0 94%, 1% 50%);
+    transform: rotate(-2deg);
+    filter: drop-shadow(0 2px 1px rgba(90, 60, 30, .18));
+    color: #4a3326 !important;
+    font-family: "BP Hand", cursive !important;
+    font-size: 50px !important; font-weight: 400 !important; line-height: 1 !important;
+    white-space: nowrap; text-shadow: none !important;
+  }
+  .folio .top > .ribbon::before, .folio .top > .ribbon::after { display: none !important; }
+  .folio .top > .memo {
+    position: absolute !important; right: 6px; top: -38px; z-index: 6;
+    width: 228px !important; height: auto !important; min-height: 136px !important;
+    display: flex !important; flex-direction: column; justify-content: center; align-items: flex-start;
+    padding: 16px 16px 12px !important;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 50% 40%, rgba(255, 250, 225, .35), transparent 70%),
+      linear-gradient(to top left, rgba(150, 120, 60, .14), transparent 22%),
+      #efdf9e !important;
+    border: 1px solid rgba(170, 140, 70, .25) !important;
+    box-shadow: 1px 3px 4px rgba(90, 70, 30, .18), 6px 9px 10px -8px rgba(90, 70, 30, .35) !important;
+    transform: rotate(2deg);
+    text-align: left !important;
+    color: #3f2c20 !important;
+    font-size: 18px !important; font-weight: 800 !important; line-height: 1.4 !important;
+    word-break: keep-all;
+  }
+  .folio .top > .memo::before {
+    content: ""; position: absolute; top: -9px; left: 50%;
+    width: 74px; height: 20px; margin-left: -37px;
+    background: rgba(226, 200, 140, .85); transform: rotate(-3deg);
+  }
+  .folio .top > .memo small {
+    display: block !important; margin-bottom: 6px;
+    font-size: 15px !important; font-weight: 800 !important; letter-spacing: .02em;
+    color: #8e3a25 !important; line-height: 1 !important;
+  }
+  .folio .top > .memo .memo-line { display: block; }
+  .folio .record-side > :is(.record-label, .tab-preview) { padding-right: 240px !important; }
+}
+
+/* ===== 3차 1묶음: 실무 경험 → 업무 장부·서식철 (2026-12-13 승인) ===== */
+@media (min-width: 901px) {
+  .folio[data-work="professional"] .fixed {
+    position: relative;
+    background: repeating-linear-gradient(0deg, transparent 0 25px, rgba(70, 110, 130, .09) 25px 26px), #fbf7ea !important;
+    border: 1px solid #c9b48a !important;
+    border-left: 10px solid #4f6b5a !important;
+    box-shadow: 3px 4px 8px rgba(70, 55, 30, .18) !important;
+    padding-top: 26px !important;
+  }
+  .folio[data-work="professional"] .fixed::before {
+    content: "업무 장부 · LEDGER";
+    position: absolute; top: 4px; right: 14px;
+    font-family: "BP Hand", cursive; font-size: 19px; color: #4f6b5a; line-height: 1;
+  }
+  .folio[data-work="professional"] .fixed > .features > div {
+    background: #fffdf5 !important;
+    border: 0 !important; border-bottom: 3px double #4f6b5a !important;
+  }
+  /* 프로젝트 7종: 장부 행 */
+  .folio[data-work="professional"] .project-sheet {
+    grid-template-columns: 1fr !important; gap: 0 !important;
+    border: 1px solid #c9b48a; background: #fffdf5;
+    position: relative;
+  }
+  .folio[data-work="professional"] .project-sheet::before {
+    content: "번호    프로젝트";
+    white-space: pre;
+    display: block; padding: 4px 10px 3px;
+    background: #e6ecdf; border-bottom: 2px solid #4f6b5a;
+    font-size: 12px; font-weight: 800; letter-spacing: .08em; color: #3d5546;
+  }
+  .folio[data-work="professional"] .project-sheet > button {
+    min-height: 0 !important; height: auto !important;
+    padding: 5px 10px !important; margin: 0 !important;
+    border: 0 !important; border-bottom: 1px solid rgba(79, 107, 90, .25) !important;
+    border-radius: 0 !important; box-shadow: none !important;
+    background: linear-gradient(90deg, transparent 38px, rgba(168, 65, 43, .45) 38px 39px, transparent 39px) !important;
+    text-align: left !important;
+  }
+  .folio[data-work="professional"] .project-sheet > button small { width: 30px; color: #4f6b5a !important; font-weight: 800; }
+  .folio[data-work="professional"] .project-sheet > button strong { font-size: 14px !important; color: #3f2c20 !important; }
+  .folio[data-work="professional"] .project-sheet > button[aria-pressed="true"] {
+    background:
+      linear-gradient(90deg, transparent 38px, rgba(168, 65, 43, .45) 38px 39px, transparent 39px),
+      rgba(239, 223, 158, .75) !important;
+  }
+  /* 선택 프로젝트: 업무 서식 1장 */
+  .folio[data-work="professional"] .project-detail {
+    position: relative;
+    background: #fffdf5 !important;
+    border: 1px solid #c9b48a !important; border-top: 4px solid #4f6b5a !important;
+    box-shadow: 2px 3px 6px rgba(70, 55, 30, .15) !important;
+  }
+  .folio[data-work="professional"] .project-detail > small::before { content: "업무 서식 · "; font-family: "BP Hand", cursive; font-size: 17px; color: #4f6b5a; }
+  .folio[data-work="professional"] .record-label > strong::before { content: "장부 · "; font-family: "BP Hand", cursive; font-size: 19px; font-weight: 400; color: #4f6b5a; }
+}
+
+/* ===== 3차 2묶음: 타로 창작 → 카드 도감 (2026-12-13 승인) ===== */
+@media (min-width: 901px) {
+  .folio[data-work="tarot"] .fixed {
+    position: relative;
+    background: repeating-linear-gradient(0deg, transparent 0 25px, rgba(90, 70, 120, .07) 25px 26px), #fbf8ef !important;
+    border: 1px solid #c7b48c !important;
+    box-shadow: 3px 4px 8px rgba(70, 55, 30, .18) !important;
+    padding-top: 26px !important;
+  }
+  .folio[data-work="tarot"] .fixed::before {
+    content: "CARD CATALOGUE · 카드 도감";
+    position: absolute; top: 4px; right: 14px;
+    font-family: "BP Hand", cursive; font-size: 19px; color: #5d4a78; line-height: 1;
+  }
+  .folio[data-work="tarot"] .record-label > strong::before { content: "도감 · "; font-family: "BP Hand", cursive; font-size: 19px; font-weight: 400; color: #5d4a78; }
+  .folio[data-work="tarot"] .question-note {
+    background: #fffdf5 !important; border: 1px solid #c7b48c !important; border-left: 4px solid #5d4a78 !important;
+  }
+  .folio[data-work="tarot"] .reading-table { background: #f6f1e4 !important; border: 1px dashed #b9a57c !important; }
+  .folio[data-work="tarot"] .reading-table .section-label::before { content: "도감 수록 · "; font-family: "BP Hand", cursive; font-size: 17px; color: #5d4a78; }
+}
+
+/* ===== 3차 3묶음 (2026-12-13 승인) ===== */
+@media (min-width: 901px) {
+  .folio:is([data-work="bot"], [data-work="story"], [data-work="player"], [data-work="player-social"], [data-work="archive"]) .fixed {
+    position: relative; padding-top: 26px !important;
+    box-shadow: 3px 4px 8px rgba(70, 55, 30, .18) !important;
+  }
+  .folio:is([data-work="bot"], [data-work="story"], [data-work="player"], [data-work="player-social"], [data-work="archive"]) .fixed::before {
+    position: absolute; top: 4px; right: 14px;
+    font-family: "BP Hand", cursive; font-size: 19px; line-height: 1;
+  }
+  .folio:is([data-work="bot"], [data-work="story"], [data-work="player"], [data-work="player-social"], [data-work="archive"]) .record-label > strong::before {
+    font-family: "BP Hand", cursive; font-size: 19px; font-weight: 400;
+  }
+
+  /* 콘셉트 봇 → 스크랩북: 크라프트지 + 붙인 대화 캡처 */
+  .folio[data-work="bot"] .fixed { background: #efe3c8 !important; border: 1px solid #c8b083 !important; }
+  .folio[data-work="bot"] .fixed::before { content: "SCRAPBOOK · 스크랩북"; color: #6b4a26; }
+  .folio[data-work="bot"] .record-label > strong::before { content: "스크랩 · "; color: #8e3a25; }
+  .folio[data-work="bot"] .bot-stage { position: relative; transform: rotate(-.6deg); box-shadow: 3px 4px 8px rgba(70, 55, 30, .2) !important; }
+  .folio[data-work="bot"] .bot-stage::before {
+    content: ""; position: absolute; top: -9px; left: 40px; z-index: 3;
+    width: 70px; height: 18px; background: rgba(226, 200, 140, .85); transform: rotate(-4deg);
+  }
+  .folio[data-work="bot"] .account-options > button { border-style: dashed !important; }
+
+  /* 창작 캐릭터 → 인물 사전 */
+  .folio[data-work="story"] .fixed {
+    background: #fbf6ea !important;
+    border: 1px solid #c7b48c !important;
+  }
+  .folio[data-work="story"] .fixed::before { content: "PERSONAE · 인물 사전"; color: #6b3f2c; }
+  .folio[data-work="story"] .record-label > strong::before { content: "사전 · "; color: #6b3f2c; }
+  .folio[data-work="story"] .cast-note { background: #fffdf5 !important; border: 1px solid #c7b48c !important; border-top: 3px double #6b3f2c !important; }
+  .folio[data-work="story"] .cast-top > span { font-weight: 800; letter-spacing: .04em; }
+
+  /* 게임 경험 → 플레이 일지 */
+  .folio[data-work="player"] .fixed {
+    background:
+      repeating-linear-gradient(0deg, transparent 0 25px, rgba(70, 100, 140, .1) 25px 26px), #fdfaf0 !important;
+    border: 1px solid #c9b48a !important;
+  }
+  .folio[data-work="player"] .fixed::before { content: "PLAY JOURNAL · 플레이 일지"; color: #3f5a7a; }
+  .folio[data-work="player"] .record-label > strong::before { content: "일지 · "; color: #3f5a7a; }
+  .folio[data-work="player"] .lens-detail { background: repeating-linear-gradient(0deg, transparent 0 25px, rgba(70, 100, 140, .08) 25px 26px), #fffdf5 !important; border-left: 4px solid #3f5a7a !important; }
+
+  /* 레이드·TRPG → 세션 로그 */
+  .folio[data-work="player-social"] .fixed { background: #f4efe2 !important; border: 1px solid #b9a982 !important; border-top: 8px solid #4d5a4a !important; }
+  .folio[data-work="player-social"] .fixed::before { content: "SESSION LOG · 세션 로그"; top: 6px; color: #4d5a4a; }
+  .folio[data-work="player-social"] .record-label > strong::before { content: "로그 · "; color: #4d5a4a; }
+  .folio[data-work="player-social"] .raid-note { background: #fffdf5 !important; border: 1px solid #b9a982 !important; border-left: 4px solid #4d5a4a !important; font-variant-numeric: tabular-nums; }
+
+  /* 서재: 소폭 손질 — 열람 카드 라벨 */
+  .folio[data-work="archive"] .fixed { background: #f7f0de !important; border: 1px solid #c7b48c !important; }
+  .folio[data-work="archive"] .fixed::before { content: "열람 카드"; color: #6b4a26; }
+  .folio[data-work="archive"] .record-label > strong::before { content: "서가 · "; color: #8e3a25; }
+}
+
+/* 테두리를 단 왼쪽 면 카드: 글자가 가장자리에 붙지 않도록 안쪽 여백 확보 */
+@media (min-width: 901px) {
+  .folio:is([data-work="professional"], [data-work="tarot"], [data-work="bot"], [data-work="story"], [data-work="player"], [data-work="player-social"], [data-work="archive"]) .fixed {
+    padding-left: 18px !important; padding-right: 16px !important; padding-bottom: 14px !important;
+  }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+  .folio .top { min-height: 52px; }
+  .folio .top > .ribbon { font-size: 38px !important; padding: 3px 30px 2px 24px !important; margin-top: 2px !important; }
+  .folio .top > .memo { top: -30px; min-height: 120px !important; padding: 12px 14px 10px !important; font-size: 16px !important; }
+  .folio:is([data-work="professional"], [data-work="tarot"], [data-work="bot"], [data-work="story"], [data-work="player"], [data-work="player-social"], [data-work="archive"]) .fixed { padding-top: 18px !important; padding-bottom: 6px !important; }
+  .folio .fixed::before { font-size: 16px !important; top: 3px !important; }
+}
+@media (min-width: 901px) and (max-width: 1199px), (min-width: 901px) and (max-height: 760px) {
+  .folio .top > .memo { width: 204px !important; min-height: 0 !important; top: -36px !important; padding: 9px 12px 8px !important; font-size: 15px !important; line-height: 1.35 !important; }
+  .folio .top > .memo small { font-size: 13px !important; margin-bottom: 3px !important; }
+  .folio .record-side > :is(.record-label, .tab-preview) { padding-right: 0 !important; }
+  .folio:is([data-work="professional"], [data-work="tarot"], [data-work="bot"], [data-work="story"], [data-work="player"], [data-work="player-social"], [data-work="archive"]) .fixed { padding: 16px 4px 2px 6px !important; }
+  .folio .fixed::before { font-size: 15px !important; top: 2px !important; }
+}
+@media (min-width: 901px) {
+  .folio .record-label > strong::before { font-size: 16px !important; line-height: 1 !important; }
+}
+@media (min-width: 901px) and (max-width: 1199px), (min-width: 901px) and (max-height: 760px) {
+  .folio[data-work="professional"] .project-sheet > button { padding: 2px 10px !important; }
+  .folio[data-work="professional"] .project-sheet > button strong { font-size: 13px !important; }
+  .folio[data-work="professional"] .project-sheet::before { padding: 2px 10px !important; }
+  .folio[data-work="professional"] .fixed .photo img { max-height: 150px !important; object-fit: contain; }
+  .folio .fixed .memo-note { padding: 6px 10px !important; }
+  .folio .fixed .memo-note span { font-size: 13px !important; line-height: 1.35 !important; }
+}
+@media (min-width: 901px) and (max-height: 940px) {
+  .folio .fixed .memo-note { padding: 6px 10px !important; }
+  .folio .fixed .memo-note span { font-size: 13px !important; line-height: 1.35 !important; }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .folio .mmo-hero .memo-note { display: inline-flex !important; flex-direction: row !important; align-items: baseline; gap: 8px; padding: 3px 10px 3px 22px !important; max-width: none !important; white-space: nowrap; margin-top: 2px !important; }
+  .mmo-hero .memo-note::before { top: 8px; left: 8px; }
+  .folio .mmo-hero { padding-block: 3px !important; row-gap: 0 !important; }
+}
+/* 인물 사전: 인물 스티커와 이름표, 사건 메모 연동 */
+@media (min-width: 901px) {
+  .folio[data-work="story"] .cast-stage { background: repeating-linear-gradient(0deg, transparent 0 23px, rgba(120, 90, 40, .09) 23px 24px), #f7efdc !important; border-radius: 3px; }
+  .folio[data-work="story"] .cast-person { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  .folio[data-work="story"] .cast-person img {
+    filter: drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 4px rgba(60, 40, 10, .35));
+    transition: transform .15s;
+  }
+  .folio[data-work="story"] .cast-person:nth-child(1) img { transform: rotate(-3deg); }
+  .folio[data-work="story"] .cast-person:nth-child(2) img { transform: rotate(2deg); }
+  .folio[data-work="story"] .cast-person:nth-child(3) img { transform: rotate(-1.5deg); }
+  .folio[data-work="story"] .cast-person b {
+    display: inline-block; margin-top: 4px; padding: 2px 12px; font-size: 15px !important; font-weight: 800;
+    background: #fffaf0; color: #3a2a1c; border: 1px solid rgba(120, 90, 40, .35); box-shadow: 0 2px 3px rgba(60, 40, 10, .18); transform: rotate(-1deg);
+  }
+  .folio[data-work="story"] .cast-person .person-tag { background: #e9dcc0 !important; color: #6b3f2c !important; font-weight: 700; }
+  .folio[data-work="story"] .cast-person[aria-pressed="true"] img { transform: rotate(0) scale(1.06); }
+  .folio[data-work="story"] .cast-person[aria-pressed="true"] b { background: #a8412b; color: #fff; border-color: #a8412b; }
+  .folio[data-work="story"] .event-detail p { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #3a2a1c; }
+  .folio[data-work="story"] .event-detail .event-link { color: #8e3a25; font-weight: 700; }
+  .folio[data-work="story"] .event-detail { display: block !important; }
+  .folio[data-work="story"] .event-detail small, .folio[data-work="story"] .event-detail strong { display: inline; margin-right: 8px; }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+  .folio[data-work="story"] .cast-person b { margin-top: 1px; padding: 0 10px; font-size: 13px !important; }
+}
+/* 버튼 3종 통일 (Shadow 장) */
+@media (min-width: 901px) {
+  .folio :is(a.doc, button.doc) {
+    display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important;
+    height: 36px !important; min-height: 0 !important; width: auto; padding: 0 14px 0 26px !important; margin: 0 !important; position: relative;
+    font-size: 13.5px !important; font-weight: 800 !important; line-height: 1 !important; white-space: nowrap; text-indent: 0 !important;
+    background: #fffaf0 !important; color: #5a2a18 !important; border: 1px solid #b98a5a !important; border-radius: 3px 18px 18px 3px !important;
+    box-shadow: 0 2px 3px rgba(60, 35, 10, .18) !important; clip-path: none !important; filter: none !important;
+  }
+  .folio :is(a.doc, button.doc) :is(img, svg) { display: none !important; }
+  .folio :is(a.doc, button.doc)::after { display: none !important; }
+  .folio :is(a.doc, button.doc)::before {
+    content: "" !important; display: block !important; position: absolute !important; left: 9px !important; top: 50% !important; width: 9px !important; height: 9px !important;
+    margin-top: -4.5px; border-radius: 50%; background: #e9dcc0 !important; border: 1.5px solid #8e6a40 !important; transform: none !important;
+  }
+  .folio :is(a.doc, button.doc):hover { background: #f3e3c0 !important; }
+  .folio :is(.record-prev, .record-next) {
+    height: 32px !important; min-height: 0 !important; padding: 0 12px !important; background: transparent !important; color: #7a3420 !important;
+    border: 1px solid #b98a5a !important; border-radius: 16px !important; box-shadow: none !important; font-size: 13px !important; font-weight: 800 !important; background-image: none !important;
+  }
+  .folio :is(.record-prev, .record-next):disabled { opacity: .4; }
+}
+/* 이미지 빈 공간 처리 */
+@media (min-width: 901px) {
+  .folio[data-work="player"] img[src*="assets/game-"], .folio[data-work="bot"] .photo img[src*="maze-runner"] { object-fit: cover !important; }
+  .folio[data-work="archive"] :is(.book-cover, .reading-book) img { object-fit: cover !important; }
+  .folio[data-work="story"] .photo:has(img[src*="ff14-original-work"]) { background: #fff !important; }
+  .folio:is([data-work="professional"], [data-work="archive"], [data-work="tarot"]) .photo { background: linear-gradient(135deg, #8e6a40 0 9px, transparent 9px) top left / 18px 18px no-repeat, linear-gradient(225deg, #8e6a40 0 9px, transparent 9px) top right / 18px 18px no-repeat, linear-gradient(45deg, #8e6a40 0 9px, transparent 9px) bottom left / 18px 18px no-repeat, linear-gradient(315deg, #8e6a40 0 9px, transparent 9px) bottom right / 18px 18px no-repeat, radial-gradient(rgba(120, 90, 40, .16) 1px, transparent 1.4px) 0 0 / 10px 10px, #f1e5c8 !important; }
+  .folio[data-work="tarot"] .tarot-card { background: radial-gradient(rgba(120, 90, 40, .14) 1px, transparent 1.4px) 0 0 / 10px 10px, #f3e8cc !important; }
+}
+/* 서재 왼쪽 그림: 실제 대표작 표지로 꾸린 책장 (1안) */
+@media (min-width: 901px) {
+  .folio[data-work="archive"] .fixed .photo {
+    position: relative; min-height: 128px; overflow: hidden;
+    background:
+      linear-gradient(#7a5530, #5a3a1c) left 10px bottom 14px / calc(100% - 20px) 9px no-repeat,
+      linear-gradient(#a8412b, #a8412b) 286px calc(100% - 23px) / 13px 74px no-repeat,
+      linear-gradient(#4d5a4a, #4d5a4a) 301px calc(100% - 23px) / 12px 68px no-repeat,
+      linear-gradient(#c9a874, #c9a874) 315px calc(100% - 23px) / 14px 76px no-repeat,
+      linear-gradient(#6b4a2b, #6b4a2b) 331px calc(100% - 23px) / 11px 64px no-repeat,
+      #efe2c4 !important;
+  }
+  .folio[data-work="archive"] .fixed .photo > img { visibility: hidden !important; height: 104px !important; }
+  .folio[data-work="archive"] .fixed .photo::before, .folio[data-work="archive"] .fixed .photo::after,
+  .folio[data-work="archive"] .fixed .photo > figcaption::before, .folio[data-work="archive"] .fixed .photo > figcaption::after {
+    content: "" !important; display: block !important; position: absolute !important; top: auto !important; right: auto !important; bottom: 23px !important; width: 56px !important; height: 80px !important; margin: 0 !important; opacity: 1 !important; background-size: cover !important; background-position: center !important; background-color: transparent !important;
+    border: 2px solid #fffaf0; box-shadow: 2px 3px 4px rgba(60, 35, 10, .35); border-radius: 2px 4px 4px 2px;
+  }
+  .folio[data-work="archive"] .fixed .photo::before { left: 20px; background-image: url("assets/who-exhibit/play-0030s.webp"); transform: rotate(-2deg); }
+  .folio[data-work="archive"] .fixed .photo::after { left: 84px; background-image: url("assets/cats-exhibit/title.webp"); }
+  .folio[data-work="archive"] .fixed .photo > figcaption::before { left: 148px; background-image: url("assets/feedback-recovery/dawn-cover-popup.webp"); transform: rotate(1.5deg); }
+  .folio[data-work="archive"] .fixed .photo > figcaption::after { left: 212px; background-image: url("assets/feedback-recovery/stage06/meal.webp"); }
+  .folio[data-work="archive"] .fixed .photo > figcaption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; font-size: 11px; text-align: center; }
+}
+/* 기록 보관소: 서가 아래 대출 카드 */
+@media (min-width: 901px) {
+  .folio[data-work="archive"] .record-content .book-detail {
+    position: relative; margin: 12px 0 0 !important; padding: 10px 14px 10px 16px !important;
+    background: repeating-linear-gradient(0deg, transparent 0 21px, rgba(120, 90, 40, .14) 21px 22px), #fbf4dc !important;
+    border: 1px solid #b98a5a !important; border-left: 6px solid #a8412b !important; border-radius: 2px !important; box-shadow: 0 4px 8px -5px rgba(60, 35, 10, .4) !important;
+  }
+  .folio[data-work="archive"] .record-content .book-detail::before {
+    content: ""; position: absolute; top: -9px; left: var(--loan-x, 40px); width: 16px; height: 16px; background: #fbf4dc;
+    border-left: 1px solid #b98a5a; border-top: 1px solid #b98a5a; transform: rotate(45deg);
+  }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book { display: grid !important; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book > img { width: 150px !important; height: 92px !important; object-fit: cover !important; border: 3px solid #fff; box-shadow: 0 2px 4px rgba(60, 35, 10, .3); }
+  .folio[data-work="archive"] .record-content .book-detail small { color: #8e3a25 !important; font-weight: 800; }
+  .folio[data-work="archive"] .record-content .book-detail small::before { content: "대출 카드 · "; }
+}
+@media (min-width: 901px) {
+  .folio[data-work="archive"] .record-content .book-detail { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 12px 8px 14px !important; }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book { grid-template-columns: 112px minmax(0, 1fr) !important; gap: 12px !important; }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book > img { width: 112px !important; height: 70px !important; }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book h3 { margin: 2px 0 0 !important; font-size: 16px !important; }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book p { margin: 0 !important; font-size: 12.5px !important; }
+  .folio[data-work="archive"] .record-content .book-detail > .links { display: flex !important; flex-direction: column !important; gap: 5px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+  .folio[data-work="archive"] .record-content .book-detail > .links > * { height: 30px !important; width: 100% !important; justify-content: flex-start !important; }
+  .folio[data-work="archive"] .record-content + .fine, .folio[data-work="archive"] .record-content > .fine { display: none; }
+  .folio[data-work="archive"] .shelf .book-cover img { max-height: 150px; }
+}
+@media (min-width: 901px) and (max-height: 940px) {
+  .folio[data-work="archive"] .shelf .book-cover img { max-height: 110px; }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .folio[data-work="archive"] .shelf .book-cover img { max-height: 78px; }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book > img { display: none !important; }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book { grid-template-columns: 1fr !important; }
+}
+@media (min-width: 901px) {
+  /* 기록 보관소 책 표지: 그림 아래 빈 세로 공간 줄이기 */
+  .folio[data-work="archive"] .shelf [data-act="book"] { height: auto !important; min-height: 0 !important; justify-content: flex-start !important; }
+  .folio[data-work="archive"] .shelf .book-cover { height: auto !important; min-height: 0 !important; flex: 0 0 auto !important; align-content: start !important; gap: 6px !important; padding-bottom: 8px !important; }
+  .folio[data-work="archive"] .shelf .book-cover .cover-ornament { margin: 0 !important; line-height: 1 !important; }
+}
+.shelf-guide { display: none; }
+@media (min-width: 901px) {
+  /* 기록 보관소 서가 안내도 */
+  .folio[data-work="archive"] .fixed .shelf-guide {
+    display: grid; gap: 0; margin: 14px 2px 0; padding: 10px 12px 8px; background: #fbf3df; border: 1px solid #c9a874; border-top: 5px solid #6b4422;
+    box-shadow: 0 3px 6px rgba(60, 35, 10, .18); position: relative;
+  }
+  .folio[data-work="archive"] .shelf-guide-title { margin: 0 0 6px; font-size: 13px; font-weight: 900; letter-spacing: .12em; color: #6b4422; text-align: center; border-bottom: 1px double #c9a874; padding-bottom: 5px; }
+  .folio[data-work="archive"] .shelf-guide button {
+    position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 8px; align-items: baseline; text-align: left;
+    padding: 7px 6px 7px 4px; background: none; border: 0; border-bottom: 1px dotted #c9a874; cursor: pointer; font: inherit; color: #3a2414; border-radius: 0;
+  }
+  .folio[data-work="archive"] .shelf-guide button:last-child { border-bottom: 0; }
+  .folio[data-work="archive"] .shelf-guide button:hover { background: rgba(201, 168, 116, .16); }
+  .folio[data-work="archive"] .shelf-guide .shelf-no { grid-row: 1 / 3; font-size: 15px; font-weight: 900; color: #a8412b; font-family: Georgia, serif; }
+  .folio[data-work="archive"] .shelf-guide .shelf-name { font-size: 14.5px; font-weight: 900; display: flex; gap: 8px; align-items: baseline; }
+  .folio[data-work="archive"] .shelf-guide .shelf-name small { font-size: 11.5px; font-weight: 700; color: #8a6a44; }
+  .folio[data-work="archive"] .shelf-guide .shelf-books { grid-column: 2; font-size: 12px; color: #6a5236; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .folio[data-work="archive"] .shelf-guide button[aria-current="true"] { background: rgba(168, 65, 43, .08); }
+  .folio[data-work="archive"] .shelf-guide button[aria-current="true"]::after {
+    content: ""; position: absolute; right: 8px; top: 50%; width: 11px; height: 11px; margin-top: -6px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #e0705a, #8e2a18); box-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+  .folio[data-work="archive"] .fixed .shelf-guide { margin-top: 8px; padding: 6px 10px 4px; }
+  .folio[data-work="archive"] .shelf-guide button { padding: 3px 6px 3px 4px; }
+  .folio[data-work="archive"] .shelf-guide .shelf-books { display: none; }
+  .folio[data-work="archive"] .shelf-guide .shelf-no { grid-row: 1; }
+}
+@media (min-width: 901px) and (max-height: 940px) {
+  .folio[data-work="archive"] .fixed .shelf-guide { margin-top: 10px; padding-top: 7px; padding-bottom: 4px; }
+  .folio[data-work="archive"] .shelf-guide button { padding-top: 4px; padding-bottom: 4px; }
+}
+@media (min-width: 901px) {
+  .folio[data-work="archive"] .shelf-guide button { padding-right: 24px; }
+}
+@media (min-width: 901px) and (min-height: 821px) {
+  /* 서가 안내도로 왼쪽 면이 길어진 만큼 오른쪽 표지·대출 카드 그림을 키워 높이 맞춤 */
+  .folio[data-work="archive"] .shelf .book-cover img { max-height: none !important; height: clamp(110px, calc(calc(100 * var(--vh, 1vh)) - 740px), 170px) !important; width: 100% !important; object-fit: cover !important; }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book { grid-template-columns: 150px minmax(0, 1fr) !important; }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book > img { width: 150px !important; height: 92px !important; }
+}
+@media (min-width: 901px) {
+  /* 사건과 설계: 핀으로 꽂은 사건 카드 + 붉은 실 */
+  .folio[data-work="story"] .record-content { position: relative; }
+  .folio[data-work="story"] svg.event-thread { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; overflow: visible; }
+  .folio[data-work="story"] svg.event-thread .thread { fill: none; stroke: #b3262b; stroke-width: 1.6; opacity: .85; filter: drop-shadow(0 1px .5px rgba(40, 10, 5, .35)); }
+  .folio[data-work="story"] svg.event-thread .thread-link { stroke-dasharray: 4 3; }
+  .folio[data-work="story"] svg.event-thread .pin { fill: #c9563c; stroke: #fff; stroke-width: 1.5; filter: drop-shadow(0 1.5px 1px rgba(40, 10, 5, .45)); }
+  .folio[data-work="story"] svg.event-thread .pin-on { fill: #8e1f12; }
+  .folio[data-work="story"] .event-route {
+    display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 14px 18px !important; padding: 12px 10px 8px !important;
+    background: radial-gradient(circle at 20% 30%, rgba(120, 80, 40, .06) 0 2px, transparent 3px) 0 0 / 14px 14px, #e8d6b2 !important;
+    border: 1px solid #c9a874; box-shadow: inset 0 0 18px rgba(90, 55, 20, .18); border-radius: 3px;
+  }
+  .folio[data-work="story"] .event-route [data-act="event"] {
+    position: relative; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px !important;
+    padding: 16px 8px 8px !important; background: #fffaf0 !important; border: 0 !important; border-radius: 1px !important;
+    box-shadow: 0 2px 4px rgba(60, 35, 10, .3) !important; color: #3a2414 !important; font-size: 12.5px !important; font-weight: 700; line-height: 1.3; text-align: center; word-break: keep-all;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .folio[data-work="story"] .event-route [data-act="event"]:nth-child(odd) { transform: rotate(-1.6deg); }
+  .folio[data-work="story"] .event-route [data-act="event"]:nth-child(even) { transform: rotate(1.4deg) translateY(4px); }
+  .folio[data-work="story"] .event-route [data-act="event"]:nth-child(3n) { transform: rotate(-.6deg) translateY(-2px); }
+  .folio[data-work="story"] .event-route [data-act="event"]:hover { transform: translateY(-2px) rotate(0); }
+  .folio[data-work="story"] .event-route [data-act="event"][aria-pressed="true"] { transform: translateY(-3px) rotate(0) scale(1.04) !important; box-shadow: 0 6px 10px rgba(60, 35, 10, .38), 0 0 0 2px #b3262b !important; background: #fff6e2 !important; }
+  .folio[data-work="story"] .event-route .event-node {
+    width: auto !important; height: auto !important; border: 0 !important; background: none !important; border-radius: 0 !important;
+    font: 900 18px/1 Georgia, serif !important; color: #8e3a25 !important;
+  }
+  /* 아래 설계 메모와 연결되는 사건 표시 */
+  .folio[data-work="story"] .event-route [data-act="event"]:is([data-i="2"], [data-i="5"], [data-i="6"])::after {
+    position: absolute; right: -4px; top: -6px; padding: 1px 6px; font-size: 10px; font-weight: 900; color: #fff; background: #6b4c8a; transform: rotate(4deg); box-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+  }
+  .folio[data-work="story"] .event-route [data-act="event"][data-i="5"]::after { content: "설정의 회수"; background: #8a5a2b; }
+  .folio[data-work="story"] .event-route [data-act="event"]:is([data-i="2"], [data-i="6"])::after { content: "기억의 역전"; }
+  .folio[data-work="story"] .event-detail { position: relative; margin-top: 16px !important; background: #fffaf0 !important; box-shadow: 0 2px 5px rgba(60, 35, 10, .25) !important; transform: rotate(-.4deg); }
+  .folio[data-work="story"] .case-notes [data-act="case"]::after { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 800; color: #8e3a25; }
+  .folio[data-work="story"] .case-notes [data-act="case"][data-i="0"]::after { content: "사건 06과 연결"; }
+  .folio[data-work="story"] .case-notes [data-act="case"][data-i="1"]::after { content: "사건 03 · 07과 연결"; }
+}
+@media (min-width: 901px) {
+  /* 사건 보드: 아래 줄은 오른쪽부터(뱀 모양) 이어서 실이 카드 글자를 가로지르지 않게 */
+  .folio[data-work="story"] .event-route [data-act="event"][data-i="4"] { grid-area: 2 / 4; }
+  .folio[data-work="story"] .event-route [data-act="event"][data-i="5"] { grid-area: 2 / 3; }
+  .folio[data-work="story"] .event-route [data-act="event"][data-i="6"] { grid-area: 2 / 2; }
+  .folio[data-work="story"] .event-route [data-act="event"][data-i="7"] { grid-area: 2 / 1; }
+  .folio[data-work="story"] .event-detail::before {
+    content: ""; position: absolute; top: -10px; left: var(--ex, 30px); width: 18px; height: 10px; background: #fffaf0; clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    filter: drop-shadow(0 -1px 0 #c9a874);
+  }
+}
+@media (min-width: 901px) and (max-height: 820px), (min-width: 901px) and (max-width: 1199px) {
+  .folio[data-work="story"] .event-route { gap: 10px 14px !important; padding: 8px 8px 6px !important; }
+  .folio[data-work="story"] .event-route [data-act="event"] { min-height: 46px !important; padding: 12px 6px 5px !important; font-size: 11.5px !important; gap: 2px; }
+  .folio[data-work="story"] .event-route .event-node { font-size: 15px !important; }
+  .folio[data-work="story"] .event-detail { margin-top: 12px !important; }
+}
+@media (min-width: 901px) {
+  /* 어떻게 분석했는가: 네 자료를 각각 확인한 자료 카드로 */
+  .folio[data-work="professional"] .method-tags { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px !important; margin: 8px 0 18px !important; padding: 0 4px 16px !important; position: relative; counter-reset: src; }
+  .folio[data-work="professional"] .method-tags::after { content: "네 자료를 대조"; position: absolute; left: 12%; right: 12%; bottom: 0; height: 10px; border: 2px solid #b98a5a; border-top: 0; border-radius: 0 0 8px 8px; font-size: 0; }
+  .folio[data-work="professional"] .method-tags > span { counter-increment: src; position: relative; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 92px; padding: 22px 6px 10px !important; background: #fffaf0 !important; border: 1px solid #c9a874 !important; border-radius: 3px !important; box-shadow: 0 2px 4px rgba(60, 35, 10, .2); font-size: 13.5px !important; font-weight: 800 !important; color: #3a2414 !important; }
+  .folio[data-work="professional"] .method-tags > span::before { content: ""; width: 34px; height: 34px; background: center / contain no-repeat; }
+  .folio[data-work="professional"] .method-tags > span::after { content: "자료 " counter(src) " · 확인"; position: absolute; top: 6px; left: 8px; right: 8px; display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 800; color: #a8412b; letter-spacing: .02em; }
+  .folio[data-work="professional"] .method-tags > span:nth-child(odd) { transform: rotate(-1deg); }
+  .folio[data-work="professional"] .method-tags > span:nth-child(even) { transform: rotate(1deg); }
+  .folio[data-work="professional"] .method-tags > span:nth-child(1)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%236b4422' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6h9a3 3 0 0 1 3 3v17a2 2 0 0 0-2-2H6z'/%3E%3Cpath d='M26 6h-6a3 3 0 0 0-3 3v17a2 2 0 0 1 2-2h7z'/%3E%3C/svg%3E"); }
+  .folio[data-work="professional"] .method-tags > span:nth-child(2)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%236b4422' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='6' width='24' height='16' rx='1.5'/%3E%3Cpath d='M16 22v4M11 27h10M9 17l4-4 3 3 5-5'/%3E%3C/svg%3E"); }
+  .folio[data-work="professional"] .method-tags > span:nth-child(3)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%236b4422' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='7' width='24' height='18' rx='2'/%3E%3Cpath d='M14 12v8l6-4z' fill='%236b4422'/%3E%3C/svg%3E"); }
+  .folio[data-work="professional"] .method-tags > span:nth-child(4)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%236b4422' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h14v9H11l-4 3v-3H5z'/%3E%3Cpath d='M22 12h5v9h-2v3l-4-3h-6v-2'/%3E%3C/svg%3E"); }
+}
+@media (min-width: 901px) and (max-height: 820px), (min-width: 901px) and (max-width: 1199px) {
+  .folio[data-work="professional"] .method-tags { margin: 4px 0 8px !important; padding-bottom: 10px !important; gap: 8px !important; }
+  .folio[data-work="professional"] .method-tags > span { flex-direction: row; min-height: 0; padding: 20px 4px 6px !important; gap: 5px; font-size: 12.5px !important; }
+  .folio[data-work="professional"] .method-tags > span::before { width: 20px; height: 20px; }
+  .folio[data-work="professional"] .method-tags > span::after { top: 4px; font-size: 10px; }
+}
+.folio .lens-subject { display: none; }
+@media (min-width: 901px) {
+  /* 게임 분석: 선택한 관점 = 왼쪽 주제(사진·테이프·메모) + 오른쪽 넓은 설명 */
+  .folio[data-work="player"] .lens-detail { display: grid !important; grid-template-columns: minmax(150px, 34%) minmax(0, 1fr); gap: 22px; align-items: center; padding: 14px 18px 12px 16px !important; }
+  .folio[data-work="player"] .lens-subject { display: block; position: relative; margin: 6px 0 0; padding: 6px 6px 22px; background: #fff; box-shadow: 0 3px 6px rgba(60, 35, 10, .3); transform: rotate(-2deg); }
+  .folio[data-work="player"] .lens-subject::before { content: ""; position: absolute; top: -9px; left: 50%; width: 70px; height: 18px; margin-left: -35px; background: rgba(214, 190, 140, .8); transform: rotate(3deg); }
+  .folio[data-work="player"] .lens-subject img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .folio[data-work="player"] .lens-subject figcaption { position: absolute; left: 8px; bottom: 3px; font-family: "BP Hand", cursive; font-size: 15px; color: #8e2f1c; }
+  .folio[data-work="player"] .lens-copy small { font-size: 11.5px !important; }
+  .folio[data-work="player"] .lens-copy h3 { font-size: 21px !important; margin: 2px 0 6px !important; }
+  .folio[data-work="player"] .lens-copy > p:not(.fine) { font-size: 15px !important; line-height: 1.55 !important; color: #3a2414 !important; margin: 0 0 6px !important; }
+  .folio[data-work="player"] .lens-copy .fine { font-size: 12.5px !important; margin: 0 0 8px !important; }
+  .folio[data-work="player"] .lens-copy .proof-row { gap: 10px; }
+  /* MMORPG: 총 시간과 시간 환산을 한 줄로 나란히 */
+  .folio[data-work="player"] .mmo-hero { display: grid !important; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 34px; row-gap: 4px; }
+  .folio[data-work="player"] .mmo-hero > strong { grid-area: 1 / 1; }
+  .folio[data-work="player"] .mmo-hero > span { grid-area: 2 / 1; text-align: center; }
+  .folio[data-work="player"] .mmo-hero > .memo-note { grid-area: 1 / 2 / 3 / 3; position: static !important; display: block !important; margin: 0 !important; transform: rotate(2deg) !important; padding: 10px 18px 10px !important; }
+  .folio[data-work="player"] .mmo-hero > .memo-note small { display: block; font-size: 13px !important; }
+  .folio[data-work="player"] .mmo-hero > .memo-note span { display: block; font-size: 26px !important; font-weight: 900 !important; line-height: 1.15 !important; color: #3a2414 !important; white-space: nowrap; }
+}
+@media (min-width: 901px) and (max-height: 820px), (min-width: 901px) and (max-width: 1199px) {
+  .folio[data-work="player"] .lens-detail { grid-template-columns: minmax(120px, 28%) minmax(0, 1fr); gap: 14px; padding: 5px 12px !important; }
+  .folio[data-work="player"] .lens-subject { padding: 4px 4px 16px; }
+  .folio[data-work="player"] .lens-subject figcaption { font-size: 13px; bottom: 1px; }
+  .folio[data-work="player"] .lens-copy h3 { font-size: 17px !important; margin: 0 0 3px !important; }
+  .folio[data-work="player"] .lens-copy > p:not(.fine) { font-size: 13.5px !important; margin: 0 0 3px !important; }
+  .folio[data-work="player"] .lens-copy .fine { font-size: 11.5px !important; margin: 0 0 4px !important; }
+  .folio[data-work="player"] .mmo-hero > .memo-note span { font-size: 21px !important; }
+}

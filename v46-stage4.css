@@ -1,0 +1,14 @@
+/* Stage 4: preserve city and quest HUD, refine live dialogue and selection. */
+#main > #dawn .standing img {filter:drop-shadow(1px 0 #fff8e8) drop-shadow(-1px 0 #fff8e8) drop-shadow(0 1px #fff8e8) drop-shadow(0 -1px #fff8e8);}
+#main > #dawn .standing:not([aria-pressed=true]) {filter:brightness(.88);}
+#main > #dawn .standing[aria-pressed=true] {filter:brightness(1.06);transform:translateY(-5px);}
+#main > #dawn #character-note {grid-template-columns:80px minmax(100px,.7fr) minmax(0,2fr);background:transparent;border:0;border-top:1px solid #d7bda1;border-radius:0;gap:16px;padding:12px 0;}
+#main > #dawn #character-note img {width:80px;height:92px;object-fit:contain;}
+#main > #dawn-quests .questpath::before {content:none;}
+#main > #dawn-quests .questpoint {background:#f8eddb;border:1px solid #bd9875;border-radius:9px;box-shadow:0 3px 0 #d9bfa1;position:relative;transform-origin:50% 0;padding:16px 12px 12px;}
+#main > #dawn-quests .questpoint::before {content:'';position:absolute;top:-5px;left:20%;right:20%;height:8px;border:1px solid #a37d59;border-radius:5px;background:#e7d2b5;}
+#main > #dawn-quests .questpoint.active {background:#ffe0cd;border:2px solid #b65d47;box-shadow:0 4px 0 #c98d72;}
+#main > #dawn-quests .questpoint.active.pop {animation:v46-sign-shake 320ms ease both;}
+#main > #dawn-quests #quest-quote {padding:12px 16px;line-height:1.55;}
+@media(max-width:600px){#main > #dawn #character-note {grid-template-columns:64px 1fr;gap:8px;}#main > #dawn #character-note img {width:64px;height:72px;}#main > #dawn #character-note p {grid-column:1/-1;}#main > #dawn-quests .questpoint {padding:12px 5px 8px;}}
+@media(prefers-reduced-motion:reduce){#main > #dawn-quests .questpoint.active.pop {animation:none;}}
