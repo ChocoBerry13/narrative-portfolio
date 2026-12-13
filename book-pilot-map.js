@@ -107,11 +107,11 @@ function nature(g, pts, c, rand) {
 // 지도 낙서 (사용자 요청 2026-12-14): 손글씨 권유 + 보물 X 표시. 들어올 때마다 써지듯 나타남
 function doodle(svg) {
   const g = el('g', {class: 'bp-doodle', 'aria-hidden': 'true'}, svg);
-  const note = el('g', {class: 'bp-doodle-note', transform: 'translate(598 430) rotate(-6)'}, g);
+  const note = el('g', {class: 'bp-doodle-note', transform: 'translate(728 486) rotate(-7)'}, g);
   const t = el('text', {x: 0, y: 0}, note);
   t.textContent = '게임처럼 탐색해보세요!';
-  el('path', {class: 'bp-doodle-under', d: 'M-2 10 C 80 16, 180 4, 290 12'}, note);
-  el('path', {class: 'bp-doodle-arrow', d: 'M 846 450 C 850 520, 720 540, 614 562'}, g);
+  el('path', {class: 'bp-doodle-under', d: 'M-2 9 C 70 14, 150 4, 232 10'}, note);
+  el('path', {class: 'bp-doodle-arrow', d: 'M 724 500 C 690 520, 660 540, 622 560'}, g);
   el('path', {class: 'bp-doodle-head', d: 'M 626 546 L 610 564 L 632 572'}, g);
   const x = el('g', {class: 'bp-doodle-x', transform: 'translate(590 576)'}, g);
   el('path', {d: 'M -11 -11 L 11 11 M 11 -11 L -11 11'}, x);

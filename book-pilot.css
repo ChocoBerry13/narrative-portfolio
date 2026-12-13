@@ -1997,3 +1997,6 @@ html body.book-v51 #main#main > #who #dialogue-next:hover { filter: brightness(1
 @media (prefers-reduced-motion: reduce) { .bp-hint, .bp-wiggle, .bp-ink { animation: none !important; } }
 .bp-hint.is-inside { top: auto; bottom: 8px; right: 14px; transform: rotate(-3deg); }
 .bp-hint.is-inside::after { content: " \2190"; }
+svg.bp-map .bp-doodle-note text { font-size: 30px; }
+svg.bp-map .bp-doodle.is-drawn .bp-doodle-under { stroke-dasharray: 240; }
+@keyframes bp-draw { from { stroke-dashoffset: 240; } to { stroke-dashoffset: 0; } }
