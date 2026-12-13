@@ -1936,3 +1936,27 @@ svg.bp-map .bp-doodle-note text { font-size: 37px; stroke: #a8302a; stroke-width
 svg.bp-map .bp-doodle-hint { font-size: 20px; stroke: #7a3a24; stroke-width: .3px; }
 svg.bp-map .bp-doodle.is-drawn .bp-doodle-under { stroke-dasharray: 300; }
 @keyframes bp-draw { from { stroke-dashoffset: 300; } to { stroke-dashoffset: 0; } }
+/* 대표작 우측 제목 띠 (사용자 선택 A, 2026-12-14): 사례 라벨·이름·요약·작품 보기를 한 덩어리로 */
+html body.book-v51 #main > #works.s03 .s03-proof { grid-template-columns: minmax(0, 1fr) auto !important; grid-template-areas: "plate plate" "stamp case" "copy case" !important; row-gap: 0 !important; column-gap: 14px !important; }
+html body.book-v51 #main > #works.s03 .s03-proof::before {
+  content: "" !important; display: block !important; grid-row: 2 / 4; grid-column: 1 / -1; z-index: 0; margin: 10px 0 0;
+  background: linear-gradient(#fbf2dc, #f3e4c0) !important; border: 1px solid #d3bb94; border-left: 5px solid #a8402a; border-radius: 2px;
+  box-shadow: 0 3px 7px -4px rgba(60, 35, 10, .4);
+}
+html body.book-v51 #main > #works.s03 .s03-proof > :not(.bp-plate):not(.bp-strengths) { position: relative; z-index: 1; }
+html body.book-v51 #main > #works.s03 .s03-proof-stamp { flex-direction: column; align-items: flex-start !important; gap: 0 !important; padding: 20px 0 0 18px !important; border-bottom: 0 !important; }
+html body.book-v51 #main > #works.s03 .s03-proof-stamp small { font-size: 11.5px !important; color: #a8402a !important; font-weight: 800; }
+html body.book-v51 #main > #works.s03 .s03-proof-stamp strong { font-size: 24px !important; line-height: 1.2; color: #3a2416 !important; }
+html body.book-v51 #main > #works.s03 .s03-proof > p { align-self: start !important; padding: 2px 0 12px 18px !important; font-size: 14.5px !important; color: #5a3a24 !important; }
+html body.book-v51 #main > #works.s03 .s03-proof > a.s03-label:not(.bp-plate-exhibit) { grid-area: case !important; align-self: center !important; justify-self: end !important; margin: 10px 14px 0 0 !important; }
+html body.book-v51 #main > #works.s03 .s03-proof > a.s03-label:not(.bp-plate-exhibit)::before { content: none !important; display: none !important; }
+html body.book-v51 #main > #works.s03 .bp-plate { margin-bottom: 0 !important; }
+@media (max-width: 1199px) {
+  html body.book-v51 #main > #works.s03 .s03-proof { grid-template-areas: "plate plate" "stamp stamp" "copy copy" "case case" !important; }
+  html body.book-v51 #main > #works.s03 .s03-proof::before { grid-row: 2 / 5; }
+  html body.book-v51 #main > #works.s03 .s03-proof-stamp { padding: 14px 0 0 14px !important; }
+  html body.book-v51 #main > #works.s03 .s03-proof-stamp strong { font-size: 19px !important; }
+  html body.book-v51 #main > #works.s03 .s03-proof > p { padding: 0 10px 4px 14px !important; font-size: 13px !important; }
+  html body.book-v51 #main > #works.s03 .s03-proof > a.s03-label:not(.bp-plate-exhibit) { margin: 0 10px 10px 0 !important; }
+}
+html body.book-v51 #main > #works.s03 .s03-proof::before { height: auto !important; min-height: 0 !important; align-self: stretch !important; justify-self: stretch !important; position: static !important; width: auto !important; }
