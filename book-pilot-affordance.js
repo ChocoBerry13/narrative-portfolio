@@ -15,6 +15,8 @@
     { key: 'dawn-stage', box: '#dawn .vn.dawn-popup', item: '.standing', hint: '인물을 눌러 대사 바꾸기', changed: '#dawn [data-panel="npc"]:not([hidden]) .field-notes', inside: true },
     { key: 'dawn-road', box: '#dawn .questpath.dawn-road', item: '.questpoint', hint: '팻말을 눌러 퀘스트 보기', changed: '#dawn [data-panel="quest"]:not([hidden])' },
     { key: 'dawn-slips', box: '#dawn .diagnoses', item: '.observation-slip', hint: "쪽지를 눌러 대응 인물 찾기", hintIn: '.observation-slip', inside: true },
+    { key: 'dungeon-loop', box: '#dungeon .choices[data-group="loop"]', item: ':scope > button', hint: '단계를 눌러 하루 넘기기', changed: '#dungeon [data-panel="loop"]:not([hidden])', dots: true },
+    { key: 'dungeon-case', box: '#dungeon .choices[data-group="case"]', item: ':scope > button', hint: '사례를 눌러 바꿔 보기', changed: '#dungeon [data-panel="case"]:not([hidden])', dots: true },
     { key: 'phil-cards', box: '#philosophy .bp-phil-cards', item: '.bp-phil-card', hint: '카드를 눌러 펼쳐 읽기' }
   ];
 

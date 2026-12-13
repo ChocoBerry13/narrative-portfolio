@@ -421,7 +421,13 @@ function configureDawn(scene, [analysis, npc, route], links) {
 }
 
 function configureDungeon(scene, [routine, story, cases], links) {
-  materials(links, [[one(scene, '[data-pdf="dungeon"]'), '제안서 PDF'], [one(scene, '[data-pdf="dungeon-original"]'), '기획 원안']]);
+  // 기획 원안 버튼은 노출하지 않음 (사용자 결정 2026-12-14). 원안 파일·경로는 보존.
+  materials(links, [[one(scene, '[data-pdf="dungeon"]'), '제안서 PDF']]);
+  const proposal = one(links, '[data-pdf="dungeon"]');
+  proposal.classList.add('bp-doc-hero');
+  proposal.replaceChildren(node('span', 'bp-doc-hero-kicker', '최종 제안서'), node('b', '', '제안서 원본 보기'), node('small', '', 'PDF'), node('i', '', '↗'));
+  proposal.setAttribute('aria-label', '던전밥 제안서 원본 PDF 보기');
+  links.classList.add('bp-doc-hero-wrap');
   const hud = node('div', 'record-native-hud');
   hud.append(one(scene, '.game-hud'), one(scene, '#loop-caption'));
   const steps = all(scene, '[data-loop]');
