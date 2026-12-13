@@ -2314,3 +2314,10 @@ svg.bp-map .bp-doodle .bp-star path { fill: none !important; stroke: #d0201a !im
   html body.book-v51 #map .editorial-atlas-region[data-region="3"] .editorial-map-label::after { content: " ☆☆"; }
   html body.book-v51 #map .editorial-atlas-region .editorial-map-label::after { color: #d0201a !important; font-size: 1.15em !important; }
 }
+/* 기획 관점: 행선지 명시 버튼 */
+html body.book-v51 #main a.bp-phil-go { display: inline-flex !important; align-items: center; gap: 10px; width: auto !important; height: auto !important; min-height: 42px; padding: 6px 16px 6px 14px !important; text-decoration: none; }
+html body.book-v51 #main a.bp-phil-go::before, html body.book-v51 #main a.bp-phil-go::after { content: none !important; display: none !important; }
+html body.book-v51 #main a.bp-phil-go small { font-size: 11px; font-weight: 700; opacity: .85; padding-right: 10px; border-right: 1px solid rgba(255, 250, 240, .55); }
+html body.book-v51 #main a.bp-phil-go b { font-size: 15px; font-weight: 900; }
+html body.book-v51 #main a.bp-phil-go i { font-style: normal; font-size: 16px; transition: transform .15s; }
+html body.book-v51 #main a.bp-phil-go:hover i { transform: translateX(3px); }

@@ -121,7 +121,13 @@ export function mountPhilosophy(scene, openEssay) {
       flow.append(node);
     });
     const related = make('div', 's03-actions bp-phil-actions');
-    related.append(link('관련 사례 보기', item.link), essayButton(index, openEssay, '자기소개서 원문'));
+    // 행선지 명시 (사용자 요청 2026-12-14): '관련 사례 보기' 대신 어디로 가는지 적는다. 링크 주소는 그대로.
+    const goTo = [['관련 경험', '06 게임 경험 · MMORPG'], ['관련 대표작', 'Who Am I'], ['관련 대표작', 'FF14 : 황금의 유산'], ['관련 경험', '05 실무 경험 · 엔가든']][index];
+    const go = link('', item.link);
+    go.classList.add('bp-phil-go');
+    go.append(make('small', '', goTo[0]), make('b', '', goTo[1]), make('i', '', '→'));
+    go.setAttribute('aria-label', goTo[0] + ' ' + goTo[1] + '(으)로 이동');
+    related.append(go, essayButton(index, openEssay, '자기소개서 원문'));
     prose.append(flow, related);
     const curl = link('', '#philosophy', 'bp-phil-curl');
     curl.append(make('span', '', '목록으로'));
