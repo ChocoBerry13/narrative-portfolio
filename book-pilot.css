@@ -1612,3 +1612,9 @@ html body.book-v51 #main > #works .bp-extra-fold .s03-extra { display: grid !imp
 html body.book-v51 #main > #works .bp-extra-fold .s03-extra > :not(.s03-disclosure):not(.s03-actions) { grid-column: 1 / -1; }
 html body.book-v51 #main > #works .bp-extra-fold .s03-extra > .s03-disclosure { grid-column: 1; align-self: center; }
 html body.book-v51 #main > #works .bp-extra-fold .s03-extra > .s03-actions { grid-column: 2; justify-content: flex-end !important; margin: 0 !important; }
+/* Who Am I 첨부 증거물: 개별 배경 규칙이 호버를 덮던 문제 수정 */
+html body.book-v51 #main#main > #who .fixed > .links > .record-action:is(:hover, :focus-visible) {
+  background: #f0dcb2 !important; border-color: #8e6a40 !important; color: #3a2416 !important;
+  box-shadow: 0 3px 6px rgba(60, 35, 10, .25) !important; transform: translateY(-1px) !important;
+}
+html body.book-v51 #main#main > #who .fixed > .links > .record-action:active { transform: translateY(0) !important; box-shadow: 0 1px 0 rgba(90, 65, 30, .25) !important; }
