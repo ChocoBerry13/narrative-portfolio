@@ -1580,3 +1580,30 @@ html body.book-v51 #main .bp-phil .bp-phil-curl::before {
   background: linear-gradient(315deg, transparent 0 50%, #d9c49c 50%, #efe2c4 70%, #fbf4e2 100%) !important;
   filter: drop-shadow(3px 3px 4px rgba(60, 35, 10, .35));
 }
+/* 대표작: 추가 기획 제안 = 아래 펼치기 영역 (2026-12-14) */
+html body.book-v51 #main > #works > nav.s03-tabs, html body.book-v51 #main > #works .s03-page-tag { display: none !important; }
+.bp-extra-fold { margin-top: 10px; border-top: 1px dashed rgba(140, 110, 60, .45); }
+.bp-extra-summary {
+  display: flex; align-items: baseline; gap: 12px; padding: 10px 16px; cursor: pointer; list-style: none;
+  background: linear-gradient(180deg, rgba(240, 223, 189, .55), rgba(240, 223, 189, .2)); border: 1px solid rgba(140, 110, 60, .35); border-top: 0;
+  border-radius: 0 0 10px 10px; color: #4a3626;
+}
+.bp-extra-summary::-webkit-details-marker { display: none; }
+.bp-extra-summary:hover { background: rgba(240, 223, 189, .75); }
+.bp-extra-kicker { font-size: 11px; letter-spacing: .08em; color: #8a6a4a; }
+.bp-extra-summary > strong { font-size: 18px; font-weight: 800; color: #5a3b29; }
+.bp-extra-hint { font-size: 13.5px; color: #6a4a30; }
+.bp-extra-toggle { margin-left: auto; font-family: "BP Hand", cursive; font-size: 20px; color: #a8402a; white-space: nowrap; }
+.bp-extra-toggle::after { content: "펼쳐 보기 ▾"; }
+.bp-extra-fold[open] .bp-extra-toggle::after { content: "접기 ▴"; }
+.bp-extra-fold[open] > .bp-extra-summary { border-radius: 0; }
+html body.book-v51 #main > #works .bp-extra-fold > .s03-extra-grid { margin-top: 10px; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 18px !important; }
+@media (min-width: 901px) {
+  html body.book-v51 #main > #works.s03 > .s03-paper:not(.s03-extra-grid) { flex: 1 1 0 !important; min-height: 0 !important; }
+  html body.book-v51 #main > #works.s03 > .bp-extra-fold[open] { flex: none; }
+  html body.book-v51 #main > #works.s03:has(> .bp-extra-fold[open]) > .s03-paper:not(.s03-extra-grid) { flex: none !important; min-height: auto !important; }
+}
+@media (max-width: 900px) {
+  html body.book-v51 #main > #works .bp-extra-fold > .s03-extra-grid { grid-template-columns: 1fr !important; }
+  .bp-extra-hint { display: none; }
+}

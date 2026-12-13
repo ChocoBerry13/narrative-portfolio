@@ -308,6 +308,27 @@ export function mountWorks(scene) {
   for (const selector of ['.hub-groups', '.archive-label', '.supp-grid', '.hub-note']) {
     scene.querySelector(selector).remove();
   }
-  mountSpreads(scene, ['대표작 4편', '추가 기획 제안 2편'], ['#works', '#works-extra'],
-    [main, extras], '작품 전시');
+  // V5.3 (사용자 요청 2026-12-14): 추가 기획 제안은 탭이 아니라 대표작 아래 '펼치기' 영역으로.
+  // 추가 기획안의 '원안' PDF 버튼은 숨김(파일은 보존). #works-extra 경로는 펼친 상태로 이동.
+  extras.querySelectorAll('[data-pdf$="-original"]').forEach(chip => chip.remove());
+  const header = scene.querySelector('.scene-head');
+  scene.prepend(header.querySelector('.v51-titleband'));
+  header.classList.add('s03-heading');
+  header.querySelector('.book-original-label')?.remove();
+  main.id = 'editorial-works-1';
+  extras.id = 'editorial-works-2';
+  const fold = make('details', 'bp-extra-fold');
+  const summary = make('summary', 'bp-extra-summary');
+  summary.append(make('span', 'bp-extra-kicker', 'CONCEPT PROPOSALS'), make('strong', '', '추가 기획 제안 2편'),
+    make('span', 'bp-extra-hint', '사이퍼즈 신규 캐릭터 · FF14 신규 필드'), make('span', 'bp-extra-toggle'));
+  fold.append(summary, extras);
+  header.after(main, fold);
+  scene.classList.add('editorial-ready', 's03');
+  const reveal = () => setTimeout(() => fold.scrollIntoView({behavior: 'smooth', block: 'start'}), 80);
+  fold.addEventListener('toggle', () => { if (fold.open) reveal(); });
+  document.addEventListener('portfolio:editorial-spread', event => {
+    if (event.detail.chapter !== scene.id) return;
+    if (event.detail.spread === 1) { fold.open = true; reveal(); }
+  });
+  if (location.hash === '#works-extra') fold.open = true;
 }

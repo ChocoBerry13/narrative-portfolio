@@ -137,11 +137,6 @@ export const stage03 = {
           "label": "기획서",
           "title": "사이퍼즈 · 최종 제안서",
           "href": "docs/jane/source.pdf"
-        },
-        {
-          "label": "원안",
-          "title": "사이퍼즈 · 가공 전 원안",
-          "href": "docs/jane-original/source.pdf"
         }
       ],
       "gallery": [
@@ -165,11 +160,6 @@ export const stage03 = {
           "label": "기획서",
           "title": "FF14 신규 필드 · 최종 제안서",
           "href": "docs/field/source.pdf"
-        },
-        {
-          "label": "원안",
-          "title": "FF14 신규 필드 · 가공 전 원안",
-          "href": "docs/field-original/source.pdf"
         }
       ],
       "gallery": [
