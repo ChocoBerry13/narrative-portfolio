@@ -552,3 +552,7 @@
   .folio[data-work="player"] .lens-copy .fine { font-size: 11.5px !important; margin: 0 0 4px !important; }
   .folio[data-work="player"] .mmo-hero > .memo-note span { font-size: 21px !important; }
 }
+@media (min-width: 901px) {
+  /* 기록 보관소: 서가 안내도가 같은 이동을 하므로 위쪽 분류 탭은 숨김(중복 버튼 정리) */
+  .folio[data-work="archive"] .record-side:has(.shelf-guide) > .tabs, .folio[data-work="archive"] .spread-main:has(.shelf-guide) .record-side > .tabs { display: none !important; }
+}

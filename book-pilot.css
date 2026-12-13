@@ -1378,6 +1378,11 @@
   }
   html body.book-v51 #main#main > #philosophy > .s03-case-grid > .bp-back:hover { background: #f6e9cf; }
 
+  /* 주제 전달력: 장 안의 핵심 소제목 키우기 */
+  html body.book-v51 #main#main > #identity .editorial-skill-panel > h3.editorial-panel-title { font-size: 22px !important; }
+  html body.book-v51 #main#main > #philosophy .s03-index-card .s03-index-copy > h3 { font-size: 19px !important; line-height: 1.4 !important; }
+  @media (max-width: 1199px), (max-height: 760px) { html body.book-v51 #main#main > #philosophy .s03-index-card .s03-index-copy > h3 { font-size: 16px !important; line-height: 1.3 !important; } }
+
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
     html body.book-v51 > .book-index .book-tab { transition: none !important; }
