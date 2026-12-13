@@ -103,6 +103,30 @@ function nature(g, pts, c, rand) {
   }
 }
 
+
+// 지도 낙서 (사용자 요청 2026-12-14): 손글씨 권유 + 보물 X 표시. 들어올 때마다 써지듯 나타남
+function doodle(svg) {
+  const g = el('g', {class: 'bp-doodle', 'aria-hidden': 'true'}, svg);
+  const note = el('g', {class: 'bp-doodle-note', transform: 'translate(598 430) rotate(-6)'}, g);
+  const t = el('text', {x: 0, y: 0}, note);
+  t.textContent = '게임처럼 탐색해보세요!';
+  el('path', {class: 'bp-doodle-under', d: 'M-2 10 C 80 16, 180 4, 290 12'}, note);
+  el('path', {class: 'bp-doodle-arrow', d: 'M 846 450 C 850 520, 720 540, 614 562'}, g);
+  el('path', {class: 'bp-doodle-head', d: 'M 626 546 L 610 564 L 632 572'}, g);
+  const x = el('g', {class: 'bp-doodle-x', transform: 'translate(590 576)'}, g);
+  el('path', {d: 'M -11 -11 L 11 11 M 11 -11 L -11 11'}, x);
+  const hint = el('text', {class: 'bp-doodle-hint', x: 614, y: 606, transform: 'rotate(5 614 606)'}, g);
+  hint.textContent = '보물은 여기에…?';
+  return g;
+}
+function replayDoodle(svg) {
+  const g = svg.querySelector('.bp-doodle');
+  if (!g) return;
+  g.classList.remove('is-drawn');
+  void g.getBoundingClientRect();
+  g.classList.add('is-drawn');
+}
+
 function decorate(svg) {
   if (svg.dataset.bpMap) return;
   const regions = [...svg.querySelectorAll('g.land-region')];
@@ -190,6 +214,8 @@ function decorate(svg) {
     const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
     el('path', {d: 'M-11 -9 L7 0 L-11 9 L-6 0 Z', class: 'bp-arrow', transform: `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${ang.toFixed(1)})`}, arrows);
   }
+  doodle(svg);
+  requestAnimationFrame(() => replayDoodle(svg));
   // 번호 인장: 섬 윤곽 왼쪽 위
   const seals = el('g', {class: 'bp-seals', 'aria-hidden': 'true'}, svg);
   centers.forEach((c, i) => {
@@ -211,5 +237,8 @@ const timer = setInterval(() => {
   run();
   if (document.querySelector('svg.editorial-atlas-desktop[data-bp-map]')) clearInterval(timer);
 }, 400);
-addEventListener('hashchange', () => setTimeout(run, 300));
+addEventListener('hashchange', () => setTimeout(() => {
+  run();
+  if (location.hash === '#map' || location.hash === '') document.querySelectorAll('svg.editorial-atlas-desktop').forEach(replayDoodle);
+}, 300));
 addEventListener('resize', () => setTimeout(run, 300));

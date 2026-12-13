@@ -1911,3 +1911,28 @@ html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button[dat
 html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button { background-origin: border-box !important; background-clip: border-box !important; }
 html body.book-v51 #main#main > #who .choices[data-group="emotion"]::before { top: 14px !important; height: 16px !important; border-bottom: 2.5px solid #5e3e1c !important; opacity: .9 !important; filter: drop-shadow(0 1px 0 rgba(255, 250, 240, .7)); }
 html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button[data-choice="2"]::after { top: 64% !important; }
+/* 월드맵 낙서: 손글씨 권유 + 보물 X (2026-12-14) */
+svg.bp-map .bp-doodle { pointer-events: none; }
+svg.bp-map .bp-doodle text { font-family: "BP Hand", cursive; fill: #a8302a; }
+svg.bp-map .bp-doodle-note text { font-size: 30px; }
+svg.bp-map .bp-doodle-hint { font-size: 19px; fill: #7a3a24 !important; }
+svg.bp-map .bp-doodle path { fill: none; stroke: #a8302a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+svg.bp-map .bp-doodle-arrow { stroke-dasharray: 6 7; }
+svg.bp-map .bp-doodle-x path { stroke-width: 4.5; stroke: #b3261a; }
+svg.bp-map .bp-doodle.is-drawn .bp-doodle-note text { animation: bp-write 1.3s steps(14, end) .3s both; }
+svg.bp-map .bp-doodle.is-drawn .bp-doodle-under { stroke-dasharray: 260; animation: bp-draw .5s ease-out 1.6s both; }
+svg.bp-map .bp-doodle.is-drawn .bp-doodle-arrow { animation: bp-fade .6s ease-out 2s both; }
+svg.bp-map .bp-doodle.is-drawn .bp-doodle-head { animation: bp-fade .2s ease-out 2.5s both; }
+svg.bp-map .bp-doodle.is-drawn .bp-doodle-x { animation: bp-stamp .35s cubic-bezier(.3, 1.6, .5, 1) 2.7s both; transform-box: fill-box; transform-origin: center; }
+svg.bp-map .bp-doodle.is-drawn .bp-doodle-hint { animation: bp-fade .5s ease-out 3s both; }
+svg.bp-map .bp-doodle-note { animation: bp-wobble 4s ease-in-out 4s infinite; transform-box: fill-box; transform-origin: left center; }
+@keyframes bp-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes bp-draw { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
+@keyframes bp-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bp-stamp { from { opacity: 0; transform: scale(2.2) rotate(-20deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes bp-wobble { 0%, 100% { rotate: 0deg; } 50% { rotate: -1.2deg; } }
+@media (prefers-reduced-motion: reduce) { svg.bp-map .bp-doodle * { animation: none !important; } }
+svg.bp-map .bp-doodle-note text { font-size: 37px; stroke: #a8302a; stroke-width: .6px; }
+svg.bp-map .bp-doodle-hint { font-size: 20px; stroke: #7a3a24; stroke-width: .3px; }
+svg.bp-map .bp-doodle.is-drawn .bp-doodle-under { stroke-dasharray: 300; }
+@keyframes bp-draw { from { stroke-dashoffset: 300; } to { stroke-dashoffset: 0; } }
