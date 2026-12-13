@@ -19,7 +19,7 @@
   /* 공통 문법 4 정정(2026-12-13 사용자 확인): 노란 메모는 위치 표시가 아니라 페이지별 강조용. 기존 형태 유지 */
 
   /* ================= 대표작 허브: 차례(목차) 펼침면 ================= */
-  html body.book-v51 #main > #works.s03 > .s03-paper:not(.s03-extra-grid) {
+  html body.book-v51 #main > #works.s03 > .s03-paper:not(.s03-extra-grid):not([hidden]) {
     display: grid !important;
     grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
     gap: 0;
@@ -1353,8 +1353,47 @@
     html body.book-v51.v51-shell-repair #main #map .editorial-atlas-spread { width: 100% !important; max-width: none !important; justify-self: stretch !important; justify-content: center; grid-template-columns: minmax(0, calc((100 * var(--vh, 1vh) - 356px) * 1000 / 690)) minmax(300px, 400px) !important; }
   }
 
+  /* 자기소개 인용: 닫는 따옴표 */
+  html body.book-v51 #main#main > #identity .editorial-profile > p::after {
+    content: "”"; display: inline-block; margin-left: 4px; font-family: Georgia, serif; font-size: 1.45em; line-height: 0; vertical-align: -.45em; color: rgba(168, 65, 43, .55);
+  }
+
+  /* 경력 탭 '실무와 개발 협업' 링크: 글씨 축소, 아이콘과 겹치지 않게 */
+  html body.book-v51 #main#main > #identity .editorial-actions > a.editorial-document { font-size: 13px !important; padding-left: 34px !important; padding-right: 14px !important; min-height: 34px !important; white-space: nowrap; }
+
+  /* 대표작 목차: 행 전체 클릭 표시와 행 사이 여유 */
+  html body.book-v51 #main > #works article { cursor: pointer; }
+  html body.book-v51 #main > #works article:hover { background-color: rgba(233, 207, 159, .22); }
+
+  @media (min-height: 821px) {
+    html body.book-v51 #main > #works article { margin-top: 8px !important; margin-bottom: 8px !important; }
+    html body.book-v51 #main > #works .s03-paper:not(.s03-extra-grid) section + section { margin-top: 12px !important; }
+  }
+
+  /* 기획 관점: 세부 사례를 별도 탭으로 나누지 않고 '사례 펼치기'로만 열기 */
+  html body.book-v51 #main#main > #philosophy > nav.s03-tabs { display: none !important; }
+  html body.book-v51 #main#main > #philosophy > .s03-case-grid > .bp-back {
+    grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; margin: 0 0 6px; padding: 6px 14px; border: 1px solid #c9a874; border-radius: 999px;
+    background: #fffaf0; color: #8e3a25; font-weight: 800; font-size: 13.5px; text-decoration: none; box-shadow: 0 1px 2px rgba(60, 35, 10, .15);
+  }
+  html body.book-v51 #main#main > #philosophy > .s03-case-grid > .bp-back:hover { background: #f6e9cf; }
+
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
     html body.book-v51 > .book-index .book-tab { transition: none !important; }
   }
 }
+/* 월드맵 섬 장식: 태블릿 폭(601~900)에서도 같은 지도를 쓰므로 장식 스타일을 폭과 무관하게 적용 */
+html body.book-v51 svg.bp-map .bp-ripple { fill: none; stroke: #5f7d78; stroke-width: 1.2; stroke-dasharray: 7 5; opacity: .5; vector-effect: non-scaling-stroke; }
+html body.book-v51 svg.bp-map .bp-ripple-far { stroke-dasharray: 3 7; opacity: .32; }
+html body.book-v51 svg.bp-map .bp-shore { fill: none; stroke: #4a2e16; stroke-width: 1; opacity: .35; vector-effect: non-scaling-stroke; pointer-events: none; }
+html body.book-v51 svg.bp-map .bp-contour { fill: none; stroke: #b08a55; stroke-width: 1; stroke-dasharray: 10 4 2 4; opacity: .38; vector-effect: non-scaling-stroke; pointer-events: none; }
+html body.book-v51 svg.bp-map .bp-islet { fill: #f8eed3; stroke: #4a2e16; stroke-width: 2; vector-effect: non-scaling-stroke; pointer-events: none; }
+html body.book-v51 svg.bp-map .bp-route { fill: none; stroke: #a8412b; stroke-width: 5; stroke-dasharray: 2 11; stroke-linecap: round; opacity: .95; }
+html body.book-v51 svg.bp-map .bp-arrow { fill: #a8412b; stroke: #fbf3df; stroke-width: 1.5; }
+html body.book-v51 svg.bp-map .bp-seal circle { fill: #a8412b; stroke: #fbf3df; stroke-width: 2; filter: drop-shadow(0 1px 1.5px rgba(40, 20, 5, .45)); }
+html body.book-v51 svg.bp-map .bp-seal .bp-seal-ring { fill: none; stroke: rgba(255, 240, 220, .55); stroke-width: 1; filter: none; }
+html body.book-v51 svg.bp-map .bp-seal text { fill: #fff; font: 900 15px Georgia, serif; pointer-events: none; }
+html body.book-v51 svg.bp-map .bp-seals { pointer-events: none; }
+html body.book-v51 #main details.record-original[hidden] { display: none !important; }
+html body.book-v51 #main#main > #philosophy .s03-page-tag { display: none !important; }
